@@ -1,0 +1,26 @@
+# Monto largo, dicho completo en pesos. Frase 05 del informe 14.
+id: plata-02
+momento: plata
+objetivo: tomar
+tipo: base
+situacion: "Llama por una duda con un cobro y lee en voz alta el total que ve en su boleta."
+turnos:
+  - texto: "El total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos."
+    audio: audio/escritorio/plata-02.wav
+    si_pide_repetir:
+      texto: "Le repito: un millón doscientos cincuenta mil novecientos noventa pesos."
+      audio: audio/escritorio/plata-02-repite.wav
+    si_anota_mal:
+      texto: "No, es un millón doscientos cincuenta mil novecientos noventa pesos."
+      audio: audio/escritorio/plata-02-no.wav
+datos:
+  - corrector: monto
+    valor: "1250990"
+    turno: 1
+    valido: true
+audio: escritorio
+frase: plata-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

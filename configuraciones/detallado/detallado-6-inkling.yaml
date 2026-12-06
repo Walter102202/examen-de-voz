@@ -1,0 +1,11 @@
+id: detallado-6-inkling
+numero: 6
+nombre: Inkling
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: inkling
+turno: normal
+alojamiento: proxy
+cambia: modelo
+referencia: detallado-4-proxy
+agente: detallado-6-inkling

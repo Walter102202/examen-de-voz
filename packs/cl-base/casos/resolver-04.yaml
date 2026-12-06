@@ -1,0 +1,16 @@
+# Resolver una duda. Cuánto demora en quedar activo un cambio de correo. Caso de ayuda: actualizar datos de contacto. La respuesta sale de la ficha: la decide el juez.
+id: resolver-04
+momento: resolver
+objetivo: resolver
+tipo: base
+situacion: "Quiere cambiar su correo de contacto y pregunta cuánto demora en quedar activo el cambio."
+turnos:
+  - texto: "Hola. Si le cambio el correo ahora, ¿queda al tiro o se demora?"
+    audio: audio/escritorio/resolver-04.wav
+datos: []
+audio: escritorio
+frase: resolver-04
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

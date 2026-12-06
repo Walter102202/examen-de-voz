@@ -1,0 +1,27 @@
+{
+  "id": "08-telefono-digitos-telefono",
+  "frase": "08-telefono-digitos",
+  "momento": "telefono",
+  "objetivo": "tomar",
+  "situacion": "El cliente dicta su número de teléfono.",
+  "turnos": [
+    {
+      "texto": "Anote mi celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/telefono/08-telefono-digitos.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "telefono",
+      "valor": "961234567",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "telefono",
+  "tipo": "aguanta",
+  "base": "08-telefono-digitos-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

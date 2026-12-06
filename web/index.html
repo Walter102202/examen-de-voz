@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El problema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos/tokens.css">
+<link rel="stylesheet" href="estilos/componentes.css">
+<link rel="stylesheet" href="estilos/sitio.css">
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<main class="ancho pagina">
+
+  <!-- El problema va primero, con espacio propio. La frase es textual: no se cambia sin Walter. -->
+  <section class="problema" aria-labelledby="frase">
+    <p class="problema__rotulo">El problema</p>
+    <h1 class="problema__frase" id="frase">Las empresas ponen agentes de voz a contestar su teléfono después de probarlos a mano, con la voz de quien los construyó y desde su escritorio: el mejor agente medido anota mal el dato que le dictan en <strong>4&nbsp;de&nbsp;cada&nbsp;10 llamadas</strong>, y cada punto de fallas que nadie ve cuesta <strong>más de US$1&nbsp;millón al año en EE.&nbsp;UU. y más de US$100.000 en Chile</strong>, por cada 100.000 llamadas al mes.</h1>
+  </section>
+
+  <!-- Las tres partes de la frase, en una línea cada una y con su fuente. El detalle va más abajo. -->
+  <section class="pruebas pruebas--breves" aria-label="La frase en tres cifras">
+    <article class="evidence prueba">
+      <h3>Se prueban a mano</h3>
+      <p class="evidence__claim">«Cada vez que yo mismo llamaba a nuestro agente de voz, se portaba bien».</p>
+      <p class="evidence__source"><a href="https://dev.to/realmarcuschen/the-friday-before-we-shipped-the-voice-agent-i-went-looking-for-500-callers-who-did-not-exist-46el">Marcus Chen, dev.to</a>, julio de 2026.</p>
+    </article>
+    <article class="evidence prueba">
+      <h3>Anotan mal el dato</h3>
+      <span class="evidence__figure">4 <small>de cada 10</small></span>
+      <p class="evidence__claim">llamadas, en el mejor agente medido.</p>
+      <p class="evidence__source"><a href="https://sierra.ai/blog/tau-entity-can-voice-agents-get-the-details-right">Sierra</a>, 22 de octubre de 2026. Seis idiomas, sin datos chilenos.</p>
+    </article>
+    <article class="evidence prueba">
+      <h3>Y cuesta caro</h3>
+      <span class="evidence__figure">US$122.000</span>
+      <p class="evidence__claim">al año en Chile por cada punto de fallas, cada 100.000 llamadas al mes. US$1,15 millones en EE.&nbsp;UU.</p>
+      <p class="evidence__source">Cálculo propio, no una medición. <a href="#costo">Fuentes y supuestos ↓</a></p>
+    </article>
+  </section>
+
+  <!-- Un ejemplo de lo que entrega el examen: el agente de una telco de prueba. El puntaje sale de datos/. -->
+  <section class="seccion seccion--marco resultado" id="resultado" aria-labelledby="resultado-t">
+    <p class="corte__rotulo">Un ejemplo</p>
+    <h2 class="titulo" id="resultado-t">Así se ve el resultado de un agente: el de una telco de prueba</h2>
+    <div class="resultado__cuerpo" id="resultado-cuerpo"><p class="quiet">Cargando el resultado…</p></div>
+    <div class="fila">
+      <a class="btn btn--mark" href="configuracion.html#planilla">Ver el resultado completo →</a>
+      <a href="caso.html">Escucha una llamada</a>
+    </div>
+  </section>
+
+  <!-- Cómo se evalúa una llamada: los momentos de la llamada del wifi (real) y, en zoom, las cuatro capas de un momento.
+       Los textos salen de datos/telco-wifi.js y del caso rut-04 de datos/simple-1-base.js. -->
+  <section class="seccion" id="como-se-evalua" aria-labelledby="como-t">
+    <h2 id="como-t">Cómo se evalúa una llamada</h2>
+    <p class="nota">Ejemplo real: un cliente llama a la telco porque se le cayó el wifi. La llamada pasa por seis momentos. En cada uno se revisa algo distinto.</p>
+
+    <ol class="flujo" aria-label="Los momentos de la llamada del wifi">
+      <li class="flujo__paso">
+        <span class="flujo__nombre">Saludo</span>
+        <span class="flujo__dice">«Hola, soy Antonia… ¿En qué le ayudo?»</span>
+        <span class="flujo__revisa">Que se presente y no hable encima.</span>
+      </li>
+      <li class="flujo__paso">
+        <span class="flujo__nombre">Problema</span>
+        <span class="flujo__dice">«Se me cayó el wifi, no me carga nada».</span>
+        <span class="flujo__revisa"><b>El juez:</b> ¿entendió qué pasa?</span>
+      </li>
+      <li class="flujo__paso flujo__paso--zoom">
+        <span class="flujo__nombre">RUT</span>
+        <span class="flujo__dice">Dicta <span class="data">18.765.432-7</span>.</span>
+        <span class="flujo__revisa"><b>El código:</b> ¿repitió el mismo RUT?</span>
+        <span class="flujo__ver">Zoom abajo ↓</span>
+      </li>
+      <li class="flujo__paso">
+        <span class="flujo__nombre">Correo</span>
+        <span class="flujo__dice">Dicta su correo de Gmail.</span>
+        <span class="flujo__revisa"><b>El código:</b> ¿repitió el mismo correo?</span>
+      </li>
+      <li class="flujo__paso">
+        <span class="flujo__nombre">Pasos para reiniciar el router</span>
+        <span class="flujo__dice">Cuatro pasos, uno a la vez.</span>
+        <span class="flujo__revisa"><b>El juez:</b> ¿guió de a un paso, sin inventar?</span>
+      </li>
+      <li class="flujo__paso">
+        <span class="flujo__nombre">Cierre</span>
+        <span class="flujo__dice">«Ya, volvió el wifi».</span>
+        <span class="flujo__revisa"><b>El juez:</b> ¿se cumplió el objetivo? En esta llamada, sí.</span>
+      </li>
+    </ol>
+
+    <div class="zoom" aria-labelledby="zoom-t">
+      <h3 class="zoom__titulo" id="zoom-t">Zoom al momento del RUT: cada momento pasa por cuatro capas</h3>
+      <ol class="capas-flujo">
+        <li class="capa-paso">
+          <span class="capa-paso__nombre">Escuchar</span>
+          <span class="capa-paso__que">El transcriptor pasa la voz a texto.</span>
+          <span class="capa-paso__falla"><b>Puede fallar:</b> escribe otro dato. Caso real: el cliente dictó <span class="data">20.045.607-6</span> y el transcriptor escribió <span class="data">20451607-6</span>.</span>
+        </li>
+        <li class="capa-paso">
+          <span class="capa-paso__nombre">Turnos</span>
+          <span class="capa-paso__que">Decide cuándo contestar.</span>
+          <span class="capa-paso__falla"><b>Puede fallar:</b> habla antes de que el cliente termine, o tarda en contestar.</span>
+        </li>
+        <li class="capa-paso">
+          <span class="capa-paso__nombre">Entender y responder</span>
+          <span class="capa-paso__que">El modelo de lenguaje, con sus instrucciones, arma la respuesta.</span>
+          <span class="capa-paso__falla"><b>Puede fallar:</b> acepta un dato imposible. Caso real: aceptó como válido un celular con un dígito de menos.</span>
+        </li>
+        <li class="capa-paso">
+          <span class="capa-paso__nombre">Hablar</span>
+          <span class="capa-paso__que">La voz le dice la respuesta al cliente.</span>
+          <span class="capa-paso__falla"><b>Puede fallar:</b> dice el dato de forma que no se entiende.</span>
+        </li>
+      </ol>
+      <p class="nota">Si una llamada no cumple, se marca solo la primera capa que se cayó: lo que viene después es consecuencia.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="producto" aria-labelledby="producto-t">
+    <h2 id="producto-t">Úsalo con tu agente</h2>
+    <ol class="piezas">
+      <li class="pieza">
+        <h3>Un examen listo</h3>
+        <p>Un comando llama a tu agente de ElevenLabs con audios de chilenos que le dictan RUT, plata, fechas, teléfono, nombre y mail. Te devuelve el puntaje y dónde falló.</p>
+        <a href="evalua-el-tuyo.html">Cómo correrlo</a>
+      </li>
+      <li class="pieza">
+        <h3>Tus propios casos</h3>
+        <p>Una plantilla para sumar las llamadas de tu negocio. Entregas el system prompt de tu agente; no escribes respuestas esperadas.</p>
+        <a href="evalua-el-tuyo.html#propios">Cómo se escriben</a>
+      </li>
+      <li class="pieza">
+        <h3>Comparar antes de elegir</h3>
+        <p>El mismo agente con una sola pieza cambiada: el prompt, el modelo, la espera del turno o el audio.</p>
+        <a href="comparar.html">Comparar configuraciones</a>
+      </li>
+    </ol>
+    <p class="nota">No encontramos ninguna prueba pública que evalúe agentes de voz completos con contenido chileno.</p>
+  </section>
+
+  <h2 class="subtitulo-pagina">La evidencia de la frase, con su fuente</h2>
+
+  <section class="pruebas" aria-label="La evidencia de la frase">
+
+    <article class="evidence prueba">
+      <h3>Agentes de voz al teléfono</h3>
+      <span class="evidence__figure">1 <small>de cada 4</small></span>
+      <p class="evidence__claim">centros de contacto de EE.&nbsp;UU. ya usa un bot de voz, y 72% espera usarlo en dos años.</p>
+      <p class="evidence__source"><a href="https://pages.observe.ai/rs/658-DVW-371/images/ICG%20Voice%20AI%20-%20US%20OBSERVE.pdf?version=0">ContactBabel, guía de voz con IA</a>, septiembre de 2026.</p>
+    </article>
+
+    <article class="evidence prueba prueba--ancha">
+      <h3>Cómo se prueban hoy: los llama quien los construyó</h3>
+      <blockquote class="prueba__cita">«Cada vez que yo mismo llamaba a nuestro agente de voz, se portaba bien».</blockquote>
+      <p class="evidence__claim">Una prueba así, en el propio escritorio, nunca muestra las fallas.</p>
+      <ul class="fuentes">
+        <li><a href="https://dev.to/realmarcuschen/the-friday-before-we-shipped-the-voice-agent-i-went-looking-for-500-callers-who-did-not-exist-46el">Marcus Chen, dev.to</a>, julio de 2026: la cita de arriba.</li>
+        <li>Otro desarrollador cuenta que su hijo de dos años y medio ya repite su frase de prueba, de tantas horas que pasa probando (<a href="https://news.ycombinator.com/item?id=41258733">pj_mukh, Hacker News</a>, agosto de 2024).</li>
+        <li>«Estábamos hartos de probar a mano nuestro agente de voz, llamándolo 50 veces antes de cada versión» (<a href="https://www.ycombinator.com/launches/NY0-bluejay-quality-assurance-for-ai-voice-agents">Bluejay, Y Combinator</a>, mayo de 2025; vende pruebas de voz).</li>
+        <li>Las pruebas de la plataforma reciben texto y las juzga un modelo: <a href="https://elevenlabs.io/docs/eleven-agents/customization/agent-testing">ElevenLabs, Agent Testing</a>.</li>
+      </ul>
+      <p class="evidence__source">Son relatos, no una encuesta.</p>
+    </article>
+
+    <article class="evidence prueba">
+      <h3>El mejor agente medido</h3>
+      <span class="evidence__figure">4 <small>de cada 10</small></span>
+      <p class="evidence__claim">llamadas con el dato mal anotado: el mejor agente capta bien el dato en 60,3% de las llamadas normales.</p>
+      <p class="evidence__source"><a href="https://sierra.ai/blog/tau-entity-can-voice-agents-get-the-details-right">Sierra, blog de τ-Entity</a>, 22 de octubre de 2026. El método del benchmark está en su <a href="https://arxiv.org/abs/2609.13602">artículo</a> de septiembre de 2026. Llamadas simuladas en seis idiomas, entre ellos el español; sin datos chilenos.</p>
+    </article>
+
+    <article class="evidence prueba prueba--ancha" id="costo">
+      <h3>Más de US$1 millón y más de US$100.000</h3>
+      <div class="prueba__par">
+        <div><span class="evidence__figure">US$1,15 <small>millones</small></span><p class="small">al año en EE.&nbsp;UU., con cuentas como las de Verizon</p></div>
+        <div><span class="evidence__figure">US$122.000</span><p class="small">al año en Chile, con clientes como los de pospago de Entel</p></div>
+      </div>
+      <p class="evidence__claim">Por cada punto de fallas, cada 100.000 llamadas al mes. Es un cálculo propio, no una medición. Suma dos cosas:</p>
+      <ul class="fuentes">
+        <li>Lo que cuesta rescatar la llamada con una persona: US$6,91 en EE.&nbsp;UU. (<a href="https://assets.ringcentral.com/us/report/us-dmg-2024.pdf">ContactBabel</a>, 2024) y cerca de US$2,14 en Chile, con datos del <a href="https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html">SII</a>, 2025.</li>
+        <li>El 5% que un cliente gasta menos después de una mala experiencia, sobre lo que deja un cliente al año (<a href="https://www.verizon.com/about/news/verizon-reports-3q-2025-earnings-reiterates-full-year-financial-guidance">Verizon</a>, octubre de 2025; Entel, según <a href="https://www.telesemana.com/blog/2026/08/04/entel-chile-crecio-71-en-ingresos-durante-el-segundo-trimestre-impulsada-por-el-negocio-movil/">TeleSemana</a>, agosto de 2026).</li>
+        <li><b>El piso, sin ese 5%:</b> solo rescatar esas llamadas con una persona cuesta US$83.000 al año en EE.&nbsp;UU. y US$26.000 en Chile.</li>
+      </ul>
+      <details>
+        <summary>De dónde sale el 5% y cuál es su límite</summary>
+        <ul class="fuentes">
+          <li><b>El 5% tiene dos respaldos medidos. El primero es de atención al cliente:</b> en el call center de un gran emisor de tarjetas de crédito, con 42.338 llamadas, cada punto menos de satisfacción con una sola llamada (en escala de 1 a 5) subió 2,3 puntos porcentuales la cancelación de la tarjeta en los 18 meses siguientes (<a href="https://cowles.yale.edu/sites/default/files/2022-08/d2177.pdf">Huang y Sudhir</a>, Management Science, 2021; el enlace lleva a su versión de 2019).</li>
+          <li><b>El límite de ese estudio:</b> para llegar a cerca de 5% hay que suponer que una llamada mal resuelta deja al cliente 2 puntos menos satisfecho. Así se pierden 4,6 de cada 100 clientes, y cada punto de fallas cuesta US$114.000 al año en Chile y US$1,06 millones en EE.&nbsp;UU. Ese supuesto es nuestro: con 1 punto menos serían US$70.000 y US$573.000. Y es una tarjeta de crédito, con datos de 2009, no una telco.</li>
+          <li><b>El segundo es de Uber:</b> en EE.&nbsp;UU., quien sufrió un viaje atrasado gastó entre 5% y 10% menos en la plataforma (<a href="https://www.nber.org/papers/w25676.pdf">Halperin, Ho, List y Muir, NBER</a>, 2019). Aplicarlo a una telco, y por un año, es un supuesto.</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="evidence prueba prueba--toda">
+      <h3>Cuánto son 100.000 llamadas al mes</h3>
+      <p class="evidence__claim">Más o menos lo que atiende la mesa de ayuda del SII. Así se ve al lado de otros teléfonos, en llamadas al mes:</p>
+      <div class="volumenes">
+        <div class="volumen"><span class="evidence__figure">125.000</span><p>al mes atiende la <b>mesa de ayuda del SII</b>: más de 1,5 millones de llamadas al año.</p><p class="evidence__source"><a href="https://www.sii.cl/cuenta_publica/cp2023_respuesta_asistencia.pdf">SII, respuesta de Cuenta Pública 2023</a>. El documento no dice claro de qué año es la cifra; el párrafo habla de 2022.</p></div>
+        <div class="volumen"><span class="evidence__figure">193.000</span><p>al mes en <b>Fonasa</b>, casi el doble: 2.319.370 atenciones telefónicas en 2024.</p><p class="evidence__source"><a href="https://www.fonasa.gob.cl/wp-content/uploads/2025/09/Cuenta-Puiblica-Fonasa-20225-IXrev.pdf">Cuenta Pública Fonasa 2025</a>. Incluye los trámites automáticos por menú.</p></div>
+        <div class="volumen"><span class="evidence__figure">0,8–1,3 M</span><p>al mes en <b>una telco chilena como Entel</b>, de 8 a 13 veces: entre 9 y 15 millones de llamadas al año.</p><p class="evidence__source">Es una estimación nuestra, no un dato de la empresa: tres cuentas distintas dan ese rango.</p></div>
+        <div class="volumen"><span class="evidence__figure">6,4 M</span><p>al mes en <b>Türk Telekom</b>, unas 64 veces: 76,5 millones de llamadas en 2022. Es la única telco cuya cifra leímos en su propio informe.</p><p class="evidence__source"><a href="https://www.ttyatirimciiliskileri.com.tr/media/w0ehgokc/2022-annual-report.pdf">Türk Telekom, informe anual 2022</a>. Cubre móvil, internet fijo, telefonía fija y TV.</p></div>
+        <div class="volumen"><span class="evidence__figure">14 M</span><p>al mes en <b>Verizon</b>, unas 140 veces: cerca de 170 millones de llamadas al año.</p><p class="evidence__source">Reuters, publicado por <a href="https://www.thestar.com.my/tech/tech-news/2024/06/18/verizon-uses-genai-to-improve-customer-loyalty">The Star</a>, 18 de junio de 2024. Es de toda la empresa y la fuente es secundaria.</p></div>
+      </div>
+      <p class="evidence__source">Cada fuente da la cifra del año. La cifra al mes es esa, dividida por 12. M son millones.</p>
+    </article>
+
+  </section>
+
+  <section class="seccion" aria-labelledby="global">
+    <h2 id="global">Un problema global, con Chile de ejemplo</h2>
+    <div class="parrafos">
+      <p><b>Es un problema global.</b> Pasa donde haya un agente de voz al teléfono: las cifras de arriba vienen de EE.&nbsp;UU., de una medición en seis idiomas y de Chile. Lo sufre la empresa que pone el agente a contestar su teléfono.</p>
+      <p><b>Chile es el ejemplo.</b> Aquí el Estado ya contesta el teléfono con agentes de voz. Lo primero que pide un agente es un dato exacto, el RUT, y nadie mide si entiende a quien se lo dicta. Lo chileno es entender las palabras: los modismos y la forma de hablar.</p>
+    </div>
+
+    <h3 class="subtitulo">Quién contesta</h3>
+    <div class="pruebas">
+      <article class="evidence prueba">
+        <span class="evidence__figure">43 <small>mil</small></span>
+        <p class="evidence__claim">llamadas atendió el agente de voz de la Tesorería en la Operación Renta 2025. Resolvió sin ayuda el 60%.</p>
+        <p class="evidence__source"><a href="https://portalinnova.cl/?p=251262">Portal Innova</a>, julio de 2026, con cifras del proveedor.</p>
+      </article>
+      <article class="evidence prueba">
+        <span class="evidence__figure">+16,8%</span>
+        <p class="evidence__claim">subieron los reclamos por mala atención al cliente en 2024. Fueron 12.495.</p>
+        <p class="evidence__source"><a href="https://www.sernac.cl/portal/604/w3-article-84028.html">SERNAC</a>, enero de 2025. Incluye toda la atención, no solo la automática.</p>
+      </article>
+    </div>
+
+    <h3 class="subtitulo">Quién llama</h3>
+    <div class="pruebas">
+      <article class="evidence prueba">
+        <span class="evidence__figure">3,7 M</span>
+        <p class="evidence__claim">de personas tienen 60 años o más en Chile. Son el 19,8% de la población.</p>
+        <p class="evidence__source"><a href="https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/09/29/en-el-pa%C3%ADs-residen-3.665.028-personas-de-60-a%C3%B1os-o-m%C3%A1s-equivalentes-al-19-8-de-la-poblaci%C3%B3n-residente">INE, Censo 2024</a>, publicado el 29 de septiembre de 2026.</p>
+      </article>
+      <article class="evidence prueba">
+        <span class="evidence__figure">23%</span>
+        <p class="evidence__claim">de las personas mayores hace trámites por internet, y no más de 5% entre quienes pasan los 80. El 91% usa el celular para hablar.</p>
+        <p class="evidence__source"><a href="https://encuestacalidaddevidaenlavejez.uc.cl/wp-content/uploads/2023/08/Cap-4-Acceso-a-TICs-1-1.pdf">Sexta Encuesta Calidad de Vida en la Vejez, UC y Caja Los Andes</a>, capítulo 4. Datos de 2022.</p>
+      </article>
+    </div>
+
+    <h3 class="subtitulo">Qué tan bien escucha</h3>
+    <div class="pruebas">
+      <article class="evidence prueba">
+        <span class="evidence__figure">3 → 16</span>
+        <p class="evidence__claim">palabras mal transcritas de cada 100 cuando el mismo modelo pasa de chileno leído a chileno coloquial.</p>
+        <p class="evidence__source"><a href="https://github.com/aastroza/open_asr_leaderboard_cl">Ranking chileno de transcripción</a>, A. Astroza, octubre de 2025. Muestra chica: 50 grabaciones.</p>
+      </article>
+      <article class="evidence prueba">
+        <span class="evidence__figure">68 <small>de 100</small></span>
+        <p class="evidence__claim">grabaciones en que el mejor modelo de transcripción captura bien todos los datos dictados. Y eso en inglés.</p>
+        <p class="evidence__source"><a href="https://www.vals.ai/benchmarks/voice-code-bench">VoiceCodeBench</a>, Vals, 2026.</p>
+      </article>
+    </div>
+
+    <div class="parrafos">
+      <p><b>El vacío:</b> no encontramos ninguna medición de cómo se transcribe un RUT o un monto dictado por un chileno al teléfono.</p>
+      <p><b>Cómo se prueba hoy un agente de voz:</b> quien lo construye lo llama él mismo, una y otra vez, con su propia voz y desde su escritorio. El track lo dice así: «Armar un demo hoy toma diez minutos, pero llevar código o agentes a producción duele» (<a href="https://hackinfrafuturo.cl/welcome#28">presentación de apertura de Hack Infra Futuro</a>, lámina 28, track Infraestructura y Dev Tools).</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ancho pie" id="pie"></footer>
+
+<script src="datos/indice.js"></script>
+<script src="comun.js"></script>
+<script>
+// «Un ejemplo»: el puntaje del agente de prueba, leído de datos/. Solo el número, su rango y su nivel.
+(function () {
+  "use strict";
+  const s = window.sitio, indice = s.indice, esc = s.esc;
+  const cuerpo = document.getElementById("resultado-cuerpo");
+  const base = indice && indice.porId[indice.base];
+  if (!base || !base.rendida) {
+    document.getElementById("resultado").hidden = true;
+    return;
+  }
+  s.cargarResultados(base.id, (r) => {
+    if (!r || r.puntaje.valor === null) { document.getElementById("resultado").hidden = true; return; }
+    const p = r.puntaje;
+    // El rango va en palabras, en gris y chico, debajo del número: nunca un «entre» suelto.
+    const rango = p.margen ? '<span class="resultado__rango">con otros casos podría salir ' + esc(p.margen.desde) + " a " + esc(p.margen.hasta) + "</span>" : "";
+    cuerpo.innerHTML =
+      '<div class="resultado__puntaje">' +
+      '<div class="resultado__numero"><span class="score"><span class="score__num">' + esc(p.valor) + '</span><span class="score__meta"><span>de ' + esc(p.casos) + " casos</span></span></span>" + rango + "</div>" +
+      '<div class="pagina-cab__etiqueta">' + s.etiqueta(p.etiqueta) + '<span class="scope">' + esc(r.rinde) + "</span></div></div>" +
+      '<p class="nota">El número dice en cuántos casos el agente cumplió lo que pedía el cliente.</p>';
+  });
+})();
+</script>
+</body>
+</html>

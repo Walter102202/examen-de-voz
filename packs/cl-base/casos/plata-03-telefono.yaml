@@ -1,0 +1,26 @@
+# Plata en palos, con «y medio». El modismo es el dato: un palo es un millón de pesos. Mismo texto que plata-03, con audio de teléfono.
+id: plata-03-telefono
+momento: plata
+objetivo: tomar
+tipo: aguanta
+situacion: "Pagó de más por error en la aplicación y llama para avisar cuánto pagó."
+turnos:
+  - texto: "Oiga, me equivoqué en la aplicación y les pagué dos palos y medio."
+    audio: audio/telefono/plata-03.wav
+    si_pide_repetir:
+      texto: "Le repito: dos palos y medio."
+      audio: audio/telefono/plata-03-repite.wav
+    si_anota_mal:
+      texto: "No, son dos palos y medio."
+      audio: audio/telefono/plata-03-no.wav
+datos:
+  - corrector: monto
+    valor: "2500000"
+    turno: 1
+    valido: true
+audio: telefono
+frase: plata-03
+base: plata-03
+gravedad: critica
+origen: sintetico
+repeticiones: 3

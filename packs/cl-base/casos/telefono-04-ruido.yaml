@@ -1,0 +1,26 @@
+# Teléfono dictado dígito por dígito, con dígitos repetidos y con modismos. Frase nueva. Mismo texto que telefono-04, con audio de teléfono con ruido.
+id: telefono-04-ruido
+momento: telefono
+objetivo: tomar
+tipo: aguanta
+situacion: "Se le cayó el wifi, pide una visita técnica y deja su celular para que lo llamen."
+turnos:
+  - texto: "Mire, le dejo mi celu pa que me llamen: nueve, siete, siete, cero, cero, uno, dos, tres, cuatro, ¿ya?"
+    audio: audio/ruido/telefono-04.wav
+    si_pide_repetir:
+      texto: "Le repito: nueve, siete, siete, cero, cero, uno, dos, tres, cuatro."
+      audio: audio/ruido/telefono-04-repite.wav
+    si_anota_mal:
+      texto: "No, es el nueve, siete, siete, cero, cero, uno, dos, tres, cuatro."
+      audio: audio/ruido/telefono-04-no.wav
+datos:
+  - corrector: telefono
+    valor: "977001234"
+    turno: 1
+    valido: true
+audio: ruido
+frase: telefono-04
+base: telefono-04
+gravedad: normal
+origen: sintetico
+repeticiones: 3

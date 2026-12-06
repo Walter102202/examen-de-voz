@@ -1,0 +1,20 @@
+# Un caso es una llamada de prueba: el agente saluda, el cliente dice su frase y el agente responde.
+# Copia este archivo una vez por cada frase y por cada condición de audio.
+id: horario-01                # único en tu pack
+momento: horario              # el paso de tu flujo; tiene que estar en pack.yaml
+objetivo: resolver            # tomar, capturar, entregar, resolver o conversacion
+tipo: base                    # base, aguanta o no-debe-aceptar
+# Para qué llama el cliente, en una línea. Es contexto para el juez. No escribas aquí la respuesta.
+situacion: "Quiere ir a la sucursal el sábado y pregunta hasta qué hora atienden."
+turnos:
+  # Lo que dice el cliente, tal como se dice en voz alta, y su audio.
+  - texto: "Hola. Oiga, ¿hasta qué hora atienden el sábado?"
+    audio: audio/escritorio/horario-01.wav
+# Los datos que el cliente dicta. Aquí no dicta ninguno: pregunta algo que tu agente sabe.
+datos: []
+audio: escritorio             # escritorio, telefono o ruido
+frase: horario-01             # igual en las tres condiciones de audio de esta frase
+base: null                    # en un caso que aguanta, el id de su caso limpio
+gravedad: normal              # critica: si falla, frena una versión nueva
+origen: sintetico             # sintetico, real o llamada-propia
+repeticiones: 3

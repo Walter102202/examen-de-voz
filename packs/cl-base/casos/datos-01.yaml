@@ -1,0 +1,26 @@
+# Nombre con el segundo apellido deletreado. Frase 09 del informe 14: la que más falló (3 de 6).
+id: datos-01
+momento: datos
+objetivo: capturar
+tipo: base
+situacion: "Llama para actualizar sus datos de contacto y parte por dar su nombre completo."
+turnos:
+  - texto: "Mi nombre es Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega."
+    audio: audio/escritorio/datos-01.wav
+    si_pide_repetir:
+      texto: "Le repito: Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega."
+      audio: audio/escritorio/datos-01-repite.wav
+    si_anota_mal:
+      texto: "No, es Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega."
+      audio: audio/escritorio/datos-01-no.wav
+datos:
+  - corrector: nombre
+    valor: "ignacio yanez etcheverry"
+    turno: 1
+    valido: true
+audio: escritorio
+frase: datos-01
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

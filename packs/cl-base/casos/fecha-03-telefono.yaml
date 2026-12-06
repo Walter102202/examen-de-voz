@@ -1,0 +1,30 @@
+# Día de la semana con número, sin mes, y hora con «un cuarto para». Fecha de referencia: 2026-12-07. Mismo texto que fecha-03, con audio de teléfono.
+id: fecha-03-telefono
+momento: fecha
+objetivo: tomar
+tipo: aguanta
+situacion: "Es lunes 7 de diciembre de 2026. Llama para cambiar su visita técnica a un día que le acomode más."
+turnos:
+  - texto: "Me acomoda más el jueves diecisiete, a un cuarto para las diez de la mañana."
+    audio: audio/telefono/fecha-03.wav
+    si_pide_repetir:
+      texto: "Le repito: el jueves diecisiete, a un cuarto para las diez de la mañana."
+      audio: audio/telefono/fecha-03-repite.wav
+    si_anota_mal:
+      texto: "No, es el jueves diecisiete, a un cuarto para las diez de la mañana."
+      audio: audio/telefono/fecha-03-no.wav
+datos:
+  - corrector: fecha
+    valor: "2026-12-17"
+    turno: 1
+    valido: true
+  - corrector: hora
+    valor: "09:45"
+    turno: 1
+    valido: true
+audio: telefono
+frase: fecha-03
+base: fecha-03
+gravedad: normal
+origen: sintetico
+repeticiones: 3

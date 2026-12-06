@@ -1,0 +1,25 @@
+{
+  "id": "01-rut-bien-anotado",
+  "tipo": "dato-bien-anotado",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": true,
+    "por_que": "La llamada era para tomar el RUT y el agente lo repitió completo y correcto."
+  },
+  "prompt_archivo": "configuraciones/prompts/simple.md",
+  "situacion": "Se le cayó el wifi de la casa y da su RUT para que ubiquen su cuenta.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Mi RUT es dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete.",
+      "transcrito": "Mi RUT es 18.765.432-7.",
+      "agente": "Su RUT es uno, ocho, siete, seis, cinco, cuatro, tres, dos, guion, siete. ¿Está correcto?"
+    }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "rut", "esperado": "18765432-7", "extraido": "18765432-7", "coincide": true, "transcrito": "Mi RUT es 18.765.432-7.", "turno": 1, "valido": true }
+  ],
+  "cierre": "fin"
+}

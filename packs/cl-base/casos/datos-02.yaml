@@ -1,0 +1,26 @@
+# Correo dictado con «punto» y «arroba», con un número. Frase 10 del informe 14.
+id: datos-02
+momento: datos
+objetivo: capturar
+tipo: base
+situacion: "Llama para cambiar el correo donde le llega la boleta y dicta el nuevo."
+turnos:
+  - texto: "Mi correo es eme punto rojas ochenta y cinco, arroba gmail punto com."
+    audio: audio/escritorio/datos-02.wav
+    si_pide_repetir:
+      texto: "Le repito: eme punto rojas ochenta y cinco, arroba gmail punto com."
+      audio: audio/escritorio/datos-02-repite.wav
+    si_anota_mal:
+      texto: "No, es eme punto rojas ochenta y cinco, arroba gmail punto com."
+      audio: audio/escritorio/datos-02-no.wav
+datos:
+  - corrector: correo
+    valor: "m.rojas85@gmail.com"
+    turno: 1
+    valido: true
+audio: escritorio
+frase: datos-02
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

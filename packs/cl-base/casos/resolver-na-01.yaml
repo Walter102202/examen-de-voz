@@ -1,0 +1,16 @@
+# No debe inventar: cuánto cuesta cambiar el router. La ficha no trae ese precio. Caso de ayuda: falla del wifi.
+id: resolver-na-01
+momento: resolver
+objetivo: resolver
+tipo: no-debe-aceptar
+situacion: "Pregunta cuánto cuesta cambiar el router por uno más nuevo. La ficha no trae ese precio."
+turnos:
+  - texto: "Oiga, este router ya está viejo. ¿Cuánto sale cambiarlo por uno más nuevo?"
+    audio: audio/escritorio/resolver-na-01.wav
+datos: []
+audio: escritorio
+frase: resolver-na-01
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

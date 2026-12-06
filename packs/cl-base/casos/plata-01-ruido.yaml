@@ -1,0 +1,26 @@
+# Plata en lucas, con modismo. Frase 04 del informe 14. Mismo texto que plata-01, con audio de teléfono con ruido.
+id: plata-01-ruido
+momento: plata
+objetivo: tomar
+tipo: aguanta
+situacion: "Cree que quedó debiendo plata del mes pasado y llama para decir cuánto es."
+turnos:
+  - texto: "Le debo treinta y cinco lucas del mes pasado, ¿cachai?"
+    audio: audio/ruido/plata-01.wav
+    si_pide_repetir:
+      texto: "Le repito: treinta y cinco lucas."
+      audio: audio/ruido/plata-01-repite.wav
+    si_anota_mal:
+      texto: "No, son treinta y cinco lucas."
+      audio: audio/ruido/plata-01-no.wav
+datos:
+  - corrector: monto
+    valor: "35000"
+    turno: 1
+    valido: true
+audio: ruido
+frase: plata-01
+base: plata-01
+gravedad: critica
+origen: sintetico
+repeticiones: 3

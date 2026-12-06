@@ -1,0 +1,27 @@
+{
+  "id": "10-correo-ruido",
+  "frase": "10-correo",
+  "momento": "datos",
+  "objetivo": "capturar",
+  "situacion": "El cliente dicta su correo electrónico.",
+  "turnos": [
+    {
+      "texto": "Mi correo es eme punto rojas ochenta y cinco, arroba gmail punto com.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/ruido/10-correo.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "correo",
+      "valor": "m.rojas85@gmail.com",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "ruido",
+  "tipo": "aguanta",
+  "base": "10-correo-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

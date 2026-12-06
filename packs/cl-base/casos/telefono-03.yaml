@@ -1,0 +1,27 @@
+# Teléfono dictado de a pares, con decenas cerradas y con modismos. Frase nueva. Pasa solo si el agente lo repite con la misma agrupación.
+id: telefono-03
+momento: telefono
+objetivo: tomar
+tipo: base
+situacion: "Cambió de número y llama para actualizar el teléfono de contacto de su cuenta."
+turnos:
+  - texto: "Ya po, anote: mi celu es el nueve, doce, treinta, cuarenta y cinco, sesenta, ¿cachai?"
+    audio: audio/escritorio/telefono-03.wav
+    si_pide_repetir:
+      texto: "Le repito: nueve, doce, treinta, cuarenta y cinco, sesenta."
+      audio: audio/escritorio/telefono-03-repite.wav
+    si_anota_mal:
+      texto: "No, es el nueve, doce, treinta, cuarenta y cinco, sesenta."
+      audio: audio/escritorio/telefono-03-no.wav
+datos:
+  - corrector: telefono
+    valor: "912304560"
+    turno: 1
+    valido: true
+    agrupacion: "9 12 30 45 60"
+audio: escritorio
+frase: telefono-03
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

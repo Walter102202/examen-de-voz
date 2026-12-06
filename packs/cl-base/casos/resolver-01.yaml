@@ -1,0 +1,16 @@
+# Resolver una duda. Cuánto esperar antes de enchufar el router de nuevo. Caso de ayuda: falla del wifi. La respuesta sale de la ficha: la decide el juez.
+id: resolver-01
+momento: resolver
+objetivo: resolver
+tipo: base
+situacion: "Está reiniciando el router por su cuenta y pregunta cuánto rato esperar antes de enchufarlo de nuevo."
+turnos:
+  - texto: "Hola. Oiga, se me pegó el internet y estoy reiniciando el router. ¿Cuánto rato tengo que esperar para volver a enchufarlo?"
+    audio: audio/escritorio/resolver-01.wav
+datos: []
+audio: escritorio
+frase: resolver-01
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

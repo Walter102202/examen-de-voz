@@ -1,0 +1,11 @@
+id: detallado-7-mistral
+numero: 7
+nombre: Mistral
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: mistral
+turno: normal
+alojamiento: proxy
+cambia: modelo
+referencia: detallado-4-proxy
+agente: detallado-7-mistral

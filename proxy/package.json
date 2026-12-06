@@ -1,0 +1,6 @@
+{
+  "name": "proxy-de-modelos",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node servidor.ts" }
+}

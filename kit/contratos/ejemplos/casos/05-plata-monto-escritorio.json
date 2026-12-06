@@ -1,0 +1,27 @@
+{
+  "id": "05-plata-monto-escritorio",
+  "frase": "05-plata-monto",
+  "momento": "plata",
+  "objetivo": "tomar",
+  "situacion": "El cliente indica un monto en pesos.",
+  "turnos": [
+    {
+      "texto": "El total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/escritorio/05-plata-monto.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "monto",
+      "valor": "1250990",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "escritorio",
+  "tipo": "base",
+  "base": null,
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

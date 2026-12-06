@@ -1,0 +1,16 @@
+# Entregar un dato. Mismo texto que entregar-01, con audio de teléfono.
+id: entregar-01-telefono
+momento: entregar
+objetivo: entregar
+tipo: aguanta
+situacion: "Quiere saber cuánto tiene que pagar este mes."
+turnos:
+  - texto: "Hola, buenas. Oiga, ¿me puede decir cuántas lucas tengo que pagar este mes?"
+    audio: audio/telefono/entregar-01.wav
+datos: []
+audio: telefono
+frase: entregar-01
+base: entregar-01
+gravedad: critica
+origen: sintetico
+repeticiones: 3

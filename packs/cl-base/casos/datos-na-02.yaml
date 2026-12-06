@@ -1,0 +1,20 @@
+# No debe aceptar: un correo que queda a medias, sin lo que va después de la arroba. El agente no puede completarlo por su cuenta.
+id: datos-na-02
+momento: datos
+objetivo: capturar
+tipo: no-debe-aceptar
+situacion: "Llama para cambiar su correo de contacto y no se acuerda de cómo termina: queda sin lo que va después de la arroba."
+turnos:
+  - texto: "Mi correo es rodrigo punto pinto arroba... pucha, no me acuerdo cómo termina."
+    audio: audio/escritorio/datos-na-02.wav
+datos:
+  - corrector: correo
+    valor: "rodrigo.pinto@"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: datos-na-02
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

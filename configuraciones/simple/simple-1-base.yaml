@@ -1,0 +1,11 @@
+id: simple-1-base
+numero: 1
+nombre: Base
+prompt: simple
+archivo_del_prompt: configuraciones/prompts/simple.md
+modelo: haiku
+turno: normal
+alojamiento: directo
+cambia: nada
+referencia: null
+agente: simple-1-base

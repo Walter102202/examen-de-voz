@@ -1,0 +1,26 @@
+# Teléfono dictado dígito por dígito. Frase 08 del informe 14. Mismo texto que telefono-02, con audio de teléfono.
+id: telefono-02-telefono
+momento: telefono
+objetivo: tomar
+tipo: aguanta
+situacion: "Quiere cambiar el teléfono de contacto de su cuenta y dicta el celular nuevo."
+turnos:
+  - texto: "Anote mi celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete."
+    audio: audio/telefono/telefono-02.wav
+    si_pide_repetir:
+      texto: "Le repito: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete."
+      audio: audio/telefono/telefono-02-repite.wav
+    si_anota_mal:
+      texto: "No, es el nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete."
+      audio: audio/telefono/telefono-02-no.wav
+datos:
+  - corrector: telefono
+    valor: "961234567"
+    turno: 1
+    valido: true
+audio: telefono
+frase: telefono-02
+base: telefono-02
+gravedad: normal
+origen: sintetico
+repeticiones: 3

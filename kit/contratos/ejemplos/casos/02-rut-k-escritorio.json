@@ -1,0 +1,27 @@
+{
+  "id": "02-rut-k-escritorio",
+  "frase": "02-rut-k",
+  "momento": "rut",
+  "objetivo": "tomar",
+  "situacion": "El cliente dicta su RUT para que lo identifiquen.",
+  "turnos": [
+    {
+      "texto": "Ya po, anote: mi RUT es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/escritorio/02-rut-k.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "rut",
+      "valor": "15432870-K",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "escritorio",
+  "tipo": "base",
+  "base": null,
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

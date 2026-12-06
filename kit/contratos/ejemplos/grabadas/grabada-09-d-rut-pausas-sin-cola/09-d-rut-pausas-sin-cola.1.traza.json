@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-d-rut-pausas-sin-cola",
+  "configuracion": "grabada-09-d-rut-pausas-sin-cola",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 0,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "cliente-rut-con-pausas.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 338,
+      "dur_ms": 9566.625,
+      "fin_voz_ms": null,
+      "transcrito": null,
+      "respuesta": null,
+      "primer_audio_t_ms": null,
+      "adelantado": false,
+      "rapidez_ms": null
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 336,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 338,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 338,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 9566.625,
+        "ritmo": 1,
+        "trozoMs": 100,
+        "cola": "nada"
+      }
+    },
+    {
+      "t_ms": 9947,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 9609
+      }
+    },
+    {
+      "t_ms": 21953,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 21615
+      }
+    },
+    {
+      "t_ms": 22149,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 21811,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 21953
+  }
+}

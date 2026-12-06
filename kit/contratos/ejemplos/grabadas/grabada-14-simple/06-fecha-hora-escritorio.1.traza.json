@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "06-fecha-hora-escritorio",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 13840,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "06-fecha-hora.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 367,
+      "dur_ms": 4133.1875,
+      "fin_voz_ms": 3810.1875,
+      "transcrito": "Quiero la hora para el 18 de diciembre a las 3:15 p.m.",
+      "respuesta": "Entendido, usted quiere hora para el dieciocho de diciembre a las tres y quince de la tarde. Para continuar, ¿me puede indicar su nombre completo y un número de teléfono de contacto? Con esos datos podré avanzar con su solicitud.",
+      "primer_audio_t_ms": 6948,
+      "adelantado": false,
+      "rapidez_ms": 2770.8125
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 366,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 367,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 367,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 4133.1875
+      }
+    },
+    {
+      "t_ms": 4575,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 4208
+      }
+    },
+    {
+      "t_ms": 6948,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Quiero la hora para el 18 de diciembre a las 3:15 p.m.",
+      "detalle": {
+        "t_audio_ms": 6581
+      }
+    },
+    {
+      "t_ms": 6948,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6581
+      }
+    },
+    {
+      "t_ms": 6964,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6597
+      }
+    },
+    {
+      "t_ms": 6999,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 6632
+      }
+    },
+    {
+      "t_ms": 7027,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 6660
+      }
+    },
+    {
+      "t_ms": 7034,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6667
+      }
+    },
+    {
+      "t_ms": 7084,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 6717
+      }
+    },
+    {
+      "t_ms": 7199,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 6832
+      }
+    },
+    {
+      "t_ms": 7199,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, usted quiere hora para el dieciocho de diciembre a las tres y quince de la tarde. Para continuar, ¿me puede indicar su nombre completo y un número de teléfono de contacto? Con esos datos podré avanzar con su solicitud.",
+      "detalle": {
+        "t_audio_ms": 6832
+      }
+    },
+    {
+      "t_ms": 7311,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 6944
+      }
+    },
+    {
+      "t_ms": 7371,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 7004
+      }
+    },
+    {
+      "t_ms": 7419,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7052
+      }
+    },
+    {
+      "t_ms": 7468,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7101
+      }
+    },
+    {
+      "t_ms": 7565,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7198
+      }
+    },
+    {
+      "t_ms": 7579,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 7212
+      }
+    },
+    {
+      "t_ms": 7607,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7240
+      }
+    },
+    {
+      "t_ms": 7674,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 7307
+      }
+    },
+    {
+      "t_ms": 7746,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 7379
+      }
+    },
+    {
+      "t_ms": 7752,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 7385
+      }
+    },
+    {
+      "t_ms": 7831,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7464
+      }
+    },
+    {
+      "t_ms": 7920,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 7553
+      }
+    },
+    {
+      "t_ms": 7999,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 7632
+      }
+    },
+    {
+      "t_ms": 8008,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 7641
+      }
+    },
+    {
+      "t_ms": 8107,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 7740
+      }
+    },
+    {
+      "t_ms": 8196,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7829
+      }
+    },
+    {
+      "t_ms": 8251,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7884
+      }
+    },
+    {
+      "t_ms": 8253,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 7886
+      }
+    },
+    {
+      "t_ms": 8359,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 7992
+      }
+    },
+    {
+      "t_ms": 8363,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 196,
+      "detalle": {
+        "t_audio_ms": 7996
+      }
+    },
+    {
+      "t_ms": 12389,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 12022
+      }
+    },
+    {
+      "t_ms": 12576,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 12209,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 12389
+  }
+}

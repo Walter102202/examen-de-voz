@@ -1,0 +1,8 @@
+﻿data: {"choices":[{"delta":{"content":[{"type":"thinking","thinking":[{"type":"text","text":"NO DECIR"}]},{"type":"text","text":"Señora, "}]}}]}
+
+data: {"choices":[{"delta":{"content":"dijo \"sí\"\n"}}]}
+
+data: {"choices":[{"delta":{"content":[{"type":"text","text":"gracias."}]}}]}
+
+data: [DONE]
+

@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "02-rut-k-ruido",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 9200,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "02-rut-k.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 372,
+      "dur_ms": 6501.625,
+      "fin_voz_ms": 6139.625,
+      "transcrito": "Ya, po. Anote. Mi RUT es 15432870-K.",
+      "respuesta": "Anotado, su RUT es uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, ka. ¿Está correcto?",
+      "primer_audio_t_ms": 8955,
+      "adelantado": false,
+      "rapidez_ms": 2443.375
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 371,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 372,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 372,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 6501.625
+      }
+    },
+    {
+      "t_ms": 6979,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 6607
+      }
+    },
+    {
+      "t_ms": 8954,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Ya, po. Anote. Mi RUT es 15432870-K.",
+      "detalle": {
+        "t_audio_ms": 8582
+      }
+    },
+    {
+      "t_ms": 8955,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8583
+      }
+    },
+    {
+      "t_ms": 8968,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8596
+      }
+    },
+    {
+      "t_ms": 8986,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 8614
+      }
+    },
+    {
+      "t_ms": 8997,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8625
+      }
+    },
+    {
+      "t_ms": 9041,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 8669
+      }
+    },
+    {
+      "t_ms": 9205,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 8833
+      }
+    },
+    {
+      "t_ms": 9321,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 8949
+      }
+    },
+    {
+      "t_ms": 9356,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 8984
+      }
+    },
+    {
+      "t_ms": 9423,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 9051
+      }
+    },
+    {
+      "t_ms": 9507,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 9135
+      }
+    },
+    {
+      "t_ms": 9557,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 9185
+      }
+    },
+    {
+      "t_ms": 9582,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 9210
+      }
+    },
+    {
+      "t_ms": 9645,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 9273
+      }
+    },
+    {
+      "t_ms": 9751,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 9379
+      }
+    },
+    {
+      "t_ms": 9762,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 9390
+      }
+    },
+    {
+      "t_ms": 9884,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 9512
+      }
+    },
+    {
+      "t_ms": 9949,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 767,
+      "detalle": {
+        "t_audio_ms": 9577
+      }
+    },
+    {
+      "t_ms": 9949,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Anotado, su RUT es uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, ka. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 9577
+      }
+    },
+    {
+      "t_ms": 13993,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 13621
+      }
+    },
+    {
+      "t_ms": 14179,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 13807,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 13993
+  }
+}

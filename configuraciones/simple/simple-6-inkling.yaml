@@ -1,0 +1,11 @@
+id: simple-6-inkling
+numero: 6
+nombre: Inkling
+prompt: simple
+archivo_del_prompt: configuraciones/prompts/simple.md
+modelo: inkling
+turno: normal
+alojamiento: proxy
+cambia: modelo
+referencia: simple-4-proxy
+agente: simple-6-inkling

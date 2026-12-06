@@ -1,0 +1,60 @@
+# La llamada del wifi: una conversación completa, con varios momentos seguidos. Es la llamada de la demo.
+# Va aparte de los 100 casos y no suma al puntaje. Cómo se elige cada turno: guiones/README.md.
+id: wifi
+momento: wifi
+objetivo: conversacion
+tipo: base
+situacion: "Se le cayó el wifi de la casa y llama para que lo ayuden a dejarlo andando."
+turnos:
+  # 1. El problema. Sale después del saludo del agente.
+  - texto: "Hola, buenas. Oiga, se me cayó el wifi, no me carga nada."
+    audio: audio/escritorio/wifi-1-problema.wav
+  # 2. El RUT. Sale cuando el agente lo pide.
+  - texto: "Sí, es el dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete."
+    audio: audio/escritorio/wifi-2-rut.wav
+    cuando: pide-rut
+    si_pide_repetir:
+      texto: "Le repito: dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete."
+      audio: audio/escritorio/wifi-2-rut-repite.wav
+    si_anota_mal:
+      texto: "No, es dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete."
+      audio: audio/escritorio/wifi-2-rut-no.wav
+  # 3. El correo. Sale cuando el agente lo pide.
+  - texto: "Catalina punto rojas, arroba gmail punto com."
+    audio: audio/escritorio/wifi-3-correo.wav
+    cuando: pide-correo
+    si_pide_repetir:
+      texto: "Le repito: catalina punto rojas, arroba gmail punto com."
+      audio: audio/escritorio/wifi-3-correo-repite.wav
+    si_anota_mal:
+      texto: "No, es catalina punto rojas, arroba gmail punto com."
+      audio: audio/escritorio/wifi-3-correo-no.wav
+  # 4. El cliente confirma un dato. Sale cuando el agente repite el RUT o el correo y termina
+  #    preguntando si está correcto. Se puede decir más de una vez: una por dato.
+  #    Lo sumó el arnés el 2026-12-06 (decisión de quien orquesta, 05:31).
+  - texto: "Sí, está correcto."
+    audio: audio/escritorio/wifi-4-confirma.wav
+    cuando: pide-confirmar
+  # 5. El cliente avisa que hizo el paso. Se envía de nuevo después de cada paso que no sea el último.
+  - texto: "Ya, listo."
+    audio: audio/escritorio/wifi-5-ya.wav
+    cuando: da-un-paso
+  # 6. El cierre. Sale cuando el agente da el último paso o pregunta si el wifi volvió.
+  - texto: "Ya, volvió el wifi. Muchas gracias."
+    audio: audio/escritorio/wifi-6-volvio.wav
+    cuando: da-el-ultimo-paso
+datos:
+  - corrector: rut
+    valor: "18765432-7"
+    turno: 2
+    valido: true
+  - corrector: correo
+    valor: "catalina.rojas@gmail.com"
+    turno: 3
+    valido: true
+audio: escritorio
+frase: wifi
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

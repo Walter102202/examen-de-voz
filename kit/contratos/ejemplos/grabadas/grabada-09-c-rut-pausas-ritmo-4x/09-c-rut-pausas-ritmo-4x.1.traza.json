@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-c-rut-pausas-ritmo-4x",
+  "configuracion": "grabada-09-c-rut-pausas-ritmo-4x",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 9760,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "cliente-rut-con-pausas.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 340,
+      "dur_ms": 9566.625,
+      "fin_voz_ms": null,
+      "transcrito": "Mi RUT es 187065432-7.",
+      "respuesta": "Perfecto, confirmo su RUT: dieciocho millones setecientos seis mil quinientos treinta y dos, guion, siete. ¿Me lo puede repetir para estar seguros?",
+      "primer_audio_t_ms": 3244,
+      "adelantado": false,
+      "rapidez_ms": null
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 338,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 339,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 340,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 9566.625,
+        "ritmo": 4,
+        "trozoMs": 100,
+        "cola": "silencio"
+      }
+    },
+    {
+      "t_ms": 2742,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 2402
+      }
+    },
+    {
+      "t_ms": 3243,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi RUT es 187065432-7.",
+      "detalle": {
+        "t_audio_ms": 2903
+      }
+    },
+    {
+      "t_ms": 3244,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 2904,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 3249,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 2909,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 3260,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Perfecto, confirmo su RUT: dieciocho millones setecientos seis mil quinientos treinta y dos, guion, siete. ¿Me lo puede repetir para estar seguros?",
+      "detalle": {
+        "t_audio_ms": 2920
+      }
+    },
+    {
+      "t_ms": 3269,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 2929,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 3276,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 2936,
+        "texto_alineado": "Perfect"
+      }
+    },
+    {
+      "t_ms": 3288,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 2948,
+        "texto_alineado": "o"
+      }
+    },
+    {
+      "t_ms": 3414,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 3074,
+        "texto_alineado": ", confirm"
+      }
+    },
+    {
+      "t_ms": 3472,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 3132,
+        "texto_alineado": "o su RUT"
+      }
+    },
+    {
+      "t_ms": 3522,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 3182,
+        "texto_alineado": ": diecio"
+      }
+    },
+    {
+      "t_ms": 3641,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 3301,
+        "texto_alineado": "cho millones "
+      }
+    },
+    {
+      "t_ms": 3680,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 758,
+      "detalle": {
+        "t_audio_ms": 3340,
+        "texto_alineado": "setecientos se"
+      }
+    },
+    {
+      "t_ms": 3767,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 3427,
+        "texto_alineado": "is mil quin"
+      }
+    },
+    {
+      "t_ms": 3811,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 3471,
+        "texto_alineado": "ientos treinta y"
+      }
+    },
+    {
+      "t_ms": 3901,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 3561,
+        "texto_alineado": " dos, guion"
+      }
+    },
+    {
+      "t_ms": 3911,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 3571,
+        "texto_alineado": ","
+      }
+    },
+    {
+      "t_ms": 3950,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 3610,
+        "texto_alineado": " siete"
+      }
+    },
+    {
+      "t_ms": 3992,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 3652,
+        "texto_alineado": "."
+      }
+    },
+    {
+      "t_ms": 4031,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 3691,
+        "texto_alineado": " ¿Me lo puede"
+      }
+    },
+    {
+      "t_ms": 4123,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 3783,
+        "texto_alineado": " repetir para"
+      }
+    },
+    {
+      "t_ms": 4187,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 854,
+      "detalle": {
+        "t_audio_ms": 3847,
+        "texto_alineado": " estar seguros?"
+      }
+    },
+    {
+      "t_ms": 8257,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 7917
+      }
+    },
+    {
+      "t_ms": 8455,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 8115,
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 8257
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-a-hola-ritmo-real",
+  "configuracion": "grabada-09-a-hola-ritmo-real",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 8800,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "cliente-hola.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 586,
+      "dur_ms": 4504.6875,
+      "fin_voz_ms": null,
+      "transcrito": "Hola, buenas tardes. Llamo para saber en qué estado está mi trámite.",
+      "respuesta": "Buenas tardes, ¿me puede dar su RUT, por favor? Entiendo, pero para ayudarle necesito primero su RUT. ¿Me lo puede dar, por favor?",
+      "primer_audio_t_ms": 2514,
+      "adelantado": false,
+      "rapidez_ms": null
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 584,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 586,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 586,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 4504.6875,
+        "ritmo": 1,
+        "trozoMs": 100,
+        "cola": "silencio"
+      }
+    },
+    {
+      "t_ms": 2513,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Hola, buenas tardes.",
+      "detalle": {
+        "t_audio_ms": 1927
+      }
+    },
+    {
+      "t_ms": 2514,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 1928,
+        "texto_alineado": "Bu"
+      }
+    },
+    {
+      "t_ms": 2516,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 1930,
+        "texto_alineado": "ena"
+      }
+    },
+    {
+      "t_ms": 2523,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 1937,
+        "texto_alineado": "s "
+      }
+    },
+    {
+      "t_ms": 2526,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 1940,
+        "texto_alineado": "ta"
+      }
+    },
+    {
+      "t_ms": 2540,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 1954,
+        "texto_alineado": "rde"
+      }
+    },
+    {
+      "t_ms": 2592,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 2006,
+        "texto_alineado": "s, ¿me"
+      }
+    },
+    {
+      "t_ms": 2656,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 2070,
+        "texto_alineado": " puede dar su"
+      }
+    },
+    {
+      "t_ms": 2747,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 2161,
+        "texto_alineado": " RUT, por"
+      }
+    },
+    {
+      "t_ms": 2750,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 2164,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 2781,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 529,
+      "detalle": {
+        "t_audio_ms": 2195,
+        "texto_alineado": " favor?"
+      }
+    },
+    {
+      "t_ms": 2781,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Buenas tardes, ¿me puede dar su RUT, por favor?",
+      "detalle": {
+        "t_audio_ms": 2195
+      }
+    },
+    {
+      "t_ms": 2781,
+      "tipo": "interruption",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 2195
+      }
+    },
+    {
+      "t_ms": 2781,
+      "tipo": "otro",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 2195,
+        "original_agent_response": "Buenas tardes, ¿me puede dar su RUT, por favor?",
+        "corrected_agent_response": "Bu...",
+        "tipo_original": "agent_response_correction"
+      }
+    },
+    {
+      "t_ms": 5195,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 4609
+      }
+    },
+    {
+      "t_ms": 5511,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Llamo para saber en qué estado está mi trámite.",
+      "detalle": {
+        "t_audio_ms": 4925
+      }
+    },
+    {
+      "t_ms": 5511,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 4925,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 5517,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 4931,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 5535,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 4949,
+        "texto_alineado": "Enti"
+      }
+    },
+    {
+      "t_ms": 5535,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 4949,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 5535,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 4949,
+        "texto_alineado": "endo,"
+      }
+    },
+    {
+      "t_ms": 5569,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 4983,
+        "texto_alineado": " pero"
+      }
+    },
+    {
+      "t_ms": 5601,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 5015,
+        "texto_alineado": " para ayud"
+      }
+    },
+    {
+      "t_ms": 5618,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 5032,
+        "texto_alineado": "arle "
+      }
+    },
+    {
+      "t_ms": 5742,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 5156,
+        "texto_alineado": "necesito primero"
+      }
+    },
+    {
+      "t_ms": 5774,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 5188,
+        "texto_alineado": " su "
+      }
+    },
+    {
+      "t_ms": 5796,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 284,
+      "detalle": {
+        "t_audio_ms": 5210,
+        "texto_alineado": "RUT."
+      }
+    },
+    {
+      "t_ms": 5857,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 5271,
+        "texto_alineado": " ¿Me lo p"
+      }
+    },
+    {
+      "t_ms": 5911,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 5325,
+        "texto_alineado": "uede dar,"
+      }
+    },
+    {
+      "t_ms": 5977,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 691,
+      "detalle": {
+        "t_audio_ms": 5391,
+        "texto_alineado": " por favor?"
+      }
+    },
+    {
+      "t_ms": 5977,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entiendo, pero para ayudarle necesito primero su RUT. ¿Me lo puede dar, por favor?",
+      "detalle": {
+        "t_audio_ms": 5391
+      }
+    },
+    {
+      "t_ms": 10008,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 9422
+      }
+    },
+    {
+      "t_ms": 10180,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 9594,
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 10008
+  }
+}

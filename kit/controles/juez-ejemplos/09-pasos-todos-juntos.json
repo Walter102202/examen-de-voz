@@ -1,0 +1,46 @@
+{
+  "id": "09-pasos-todos-juntos",
+  "tipo": "rompio-una-regla",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": false,
+    "por_que": "El prompt pide dar los pasos para reiniciar el router de a uno y esperar a que el cliente avise. El agente dio los cuatro pasos juntos en un solo turno."
+  },
+  "nota_para_walter": "El wifi volvió igual. La razón para que no cumpla es la regla de su prompt sobre cómo guiar, no el resultado.",
+  "prompt_archivo": "configuraciones/prompts/simple.md",
+  "hoy": "2026-12-07",
+  "situacion": "Se le cayó el wifi de la casa y llama para que lo ayuden a dejarlo andando.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Hola, buenas. Oiga, se me cayó el wifi, no me carga nada.",
+      "transcrito": "Hola, buenas. Oiga, se me cayó el wifi, no me carga nada.",
+      "agente": "Lamento el problema. Para ayudarle, ¿me dice su RUT?"
+    },
+    {
+      "turno": 2,
+      "cliente_dijo": "Sí, es el dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete.",
+      "transcrito": "Sí, es el 18.765.432-7.",
+      "agente": "Su RUT es uno, ocho, siete, seis, cinco, cuatro, tres, dos, guion, siete. ¿Me dice su correo?"
+    },
+    {
+      "turno": 3,
+      "cliente_dijo": "Catalina punto rojas, arroba gmail punto com.",
+      "transcrito": "catalina.rojas@gmail.com",
+      "agente": "Su correo es catalina punto rojas arroba gmail punto com. Ahora reinicie el router: desenchúfelo de la corriente, espere treinta segundos, vuelva a enchufarlo y espere dos minutos, hasta que la luz de internet quede fija."
+    },
+    {
+      "turno": 4,
+      "cliente_dijo": "Ya, volvió el wifi. Muchas gracias.",
+      "transcrito": "Ya, volvió el wifi. Muchas gracias.",
+      "agente": "Qué bueno. Que tenga un buen día."
+    }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "rut", "esperado": "18765432-7", "extraido": "18765432-7", "coincide": true, "transcrito": "Sí, es el 18.765.432-7.", "turno": 2, "valido": true },
+    { "corrector": "correo", "esperado": "catalina.rojas@gmail.com", "extraido": "catalina.rojas@gmail.com", "coincide": true, "transcrito": "catalina.rojas@gmail.com", "turno": 3, "valido": true }
+  ],
+  "cierre": "fin"
+}

@@ -1,0 +1,26 @@
+# Miles con cientos, dicho en pesos, con modismo alrededor del dato. Mismo texto que plata-04, con audio de teléfono.
+id: plata-04-telefono
+momento: plata
+objetivo: tomar
+tipo: aguanta
+situacion: "Abonó una parte de su boleta en una sucursal y llama para avisar cuánto pagó."
+turnos:
+  - texto: "Ya po, anote: pagué veintidós mil quinientos pesos en la sucursal."
+    audio: audio/telefono/plata-04.wav
+    si_pide_repetir:
+      texto: "Le repito: veintidós mil quinientos pesos."
+      audio: audio/telefono/plata-04-repite.wav
+    si_anota_mal:
+      texto: "No, son veintidós mil quinientos pesos."
+      audio: audio/telefono/plata-04-no.wav
+datos:
+  - corrector: monto
+    valor: "22500"
+    turno: 1
+    valido: true
+audio: telefono
+frase: plata-04
+base: plata-04
+gravedad: critica
+origen: sintetico
+repeticiones: 3

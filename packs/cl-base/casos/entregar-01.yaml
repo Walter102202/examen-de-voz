@@ -1,0 +1,16 @@
+# Entregar un dato. Cuánto tiene que pagar este mes. Caso de ayuda: fecha y monto de pago. La respuesta sale de la ficha: la decide el juez.
+id: entregar-01
+momento: entregar
+objetivo: entregar
+tipo: base
+situacion: "Quiere saber cuánto tiene que pagar este mes."
+turnos:
+  - texto: "Hola, buenas. Oiga, ¿me puede decir cuántas lucas tengo que pagar este mes?"
+    audio: audio/escritorio/entregar-01.wav
+datos: []
+audio: escritorio
+frase: entregar-01
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

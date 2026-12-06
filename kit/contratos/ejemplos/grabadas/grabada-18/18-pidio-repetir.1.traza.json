@@ -1,0 +1,405 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "18-pidio-repetir",
+  "configuracion": "grabada-18",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 18800,
+  "turnos": [
+    {
+      "turno": 1,
+      "turno_del_caso": 1,
+      "audio": "01-rut-grupos-mitad.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 324,
+      "dur_ms": 4020,
+      "fin_voz_ms": 3730,
+      "transcrito": "Mi RUT es 18765",
+      "respuesta": "Alcancé a escuchar uno, ocho, siete, seis, cinco, pero el RUT parece estar incompleto. ¿Podría repetirme el número completo, con el dígito verificador al final?",
+      "primer_audio_t_ms": 7952,
+      "adelantado": false,
+      "rapidez_ms": 3898
+    },
+    {
+      "turno": 2,
+      "turno_del_caso": 1,
+      "audio": "01-rut-grupos.pcm",
+      "variante": "repetir",
+      "envio_inicio_t_ms": 19632,
+      "dur_ms": 7198.1875,
+      "fin_voz_ms": 6660,
+      "transcrito": "Mi RUT es 187065432-7.",
+      "respuesta": "Su RUT es uno, ocho, siete, cero, seis, cinco, cuatro, tres, dos, guion, siete. ¿Está correcto?",
+      "primer_audio_t_ms": 28168,
+      "adelantado": false,
+      "rapidez_ms": 1876
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 323,
+      "tipo": "abierto"
+    },
+    {
+      "t_ms": 324,
+      "tipo": "metadata",
+      "detalle": {
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 324,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "archivo": "01-rut-grupos-mitad.pcm",
+        "dur_ms": 4020,
+        "fin_voz_ms": 3730
+      }
+    },
+    {
+      "t_ms": 4428,
+      "tipo": "envio_fin",
+      "turno": 1
+    },
+    {
+      "t_ms": 7951,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi RUT es 18765"
+    },
+    {
+      "t_ms": 7952,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 7999
+    },
+    {
+      "t_ms": 7957,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 8047
+    },
+    {
+      "t_ms": 7969,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "fin_reproduccion_t_ms": 8236
+    },
+    {
+      "t_ms": 7976,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 8284
+    },
+    {
+      "t_ms": 8010,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 8521
+    },
+    {
+      "t_ms": 8105,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "fin_reproduccion_t_ms": 9184
+    },
+    {
+      "t_ms": 8227,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "fin_reproduccion_t_ms": 10131
+    },
+    {
+      "t_ms": 8255,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "fin_reproduccion_t_ms": 10463
+    },
+    {
+      "t_ms": 8311,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 11363
+    },
+    {
+      "t_ms": 8334,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "fin_reproduccion_t_ms": 11837
+    },
+    {
+      "t_ms": 8399,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "fin_reproduccion_t_ms": 12784
+    },
+    {
+      "t_ms": 8431,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 13021
+    },
+    {
+      "t_ms": 8462,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "fin_reproduccion_t_ms": 13732
+    },
+    {
+      "t_ms": 8488,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 14537
+    },
+    {
+      "t_ms": 8507,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 15343
+    },
+    {
+      "t_ms": 8513,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 15579
+    },
+    {
+      "t_ms": 8531,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "fin_reproduccion_t_ms": 16243
+    },
+    {
+      "t_ms": 8534,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 16480
+    },
+    {
+      "t_ms": 8546,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "fin_reproduccion_t_ms": 16953
+    },
+    {
+      "t_ms": 8577,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "fin_reproduccion_t_ms": 17569
+    },
+    {
+      "t_ms": 8594,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "fin_reproduccion_t_ms": 18138
+    },
+    {
+      "t_ms": 8636,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 774,
+      "fin_reproduccion_t_ms": 18912
+    },
+    {
+      "t_ms": 8636,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Alcancé a escuchar uno, ocho, siete, seis, cinco, pero el RUT parece estar incompleto. ¿Podría repetirme el número completo, con el dígito verificador al final?"
+    },
+    {
+      "t_ms": 19632,
+      "tipo": "envio_inicio",
+      "turno": 2,
+      "fin_reproduccion_t_ms": 18912,
+      "detalle": {
+        "archivo": "01-rut-grupos.pcm",
+        "dur_ms": 7198.1875,
+        "fin_voz_ms": 6660,
+        "parte_t_ms": 19624
+      }
+    },
+    {
+      "t_ms": 26836,
+      "tipo": "envio_fin",
+      "turno": 2
+    },
+    {
+      "t_ms": 28168,
+      "tipo": "user_transcript",
+      "turno": 2,
+      "texto": "Mi RUT es 187065432-7."
+    },
+    {
+      "t_ms": 28168,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 28215
+    },
+    {
+      "t_ms": 28173,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 28263
+    },
+    {
+      "t_ms": 28193,
+      "tipo": "agent_response",
+      "turno": 2,
+      "texto": "Su RUT es uno, ocho, siete, cero, seis, cinco, cuatro, tres, dos, guion, siete. ¿Está correcto?"
+    },
+    {
+      "t_ms": 28198,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 190,
+      "fin_reproduccion_t_ms": 28452
+    },
+    {
+      "t_ms": 28202,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 28500
+    },
+    {
+      "t_ms": 28223,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 28737
+    },
+    {
+      "t_ms": 28320,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 663,
+      "fin_reproduccion_t_ms": 29400
+    },
+    {
+      "t_ms": 28392,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 711,
+      "fin_reproduccion_t_ms": 30110
+    },
+    {
+      "t_ms": 28411,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 569,
+      "fin_reproduccion_t_ms": 30679
+    },
+    {
+      "t_ms": 28503,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 711,
+      "fin_reproduccion_t_ms": 31390
+    },
+    {
+      "t_ms": 28588,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 32290
+    },
+    {
+      "t_ms": 28609,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 332,
+      "fin_reproduccion_t_ms": 32621
+    },
+    {
+      "t_ms": 28685,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 616,
+      "fin_reproduccion_t_ms": 33237
+    },
+    {
+      "t_ms": 28742,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 34043
+    },
+    {
+      "t_ms": 28825,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 34848
+    },
+    {
+      "t_ms": 28893,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 35653
+    },
+    {
+      "t_ms": 28894,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 142,
+      "fin_reproduccion_t_ms": 35795
+    },
+    {
+      "t_ms": 28913,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 213,
+      "fin_reproduccion_t_ms": 36008
+    },
+    {
+      "t_ms": 36325,
+      "tipo": "cuelga",
+      "turno": 2,
+      "detalle": {
+        "motivo": "fin",
+        "desde_fin_reproduccion_ms": 317
+      }
+    },
+    {
+      "t_ms": 36507,
+      "tipo": "cerrado",
+      "turno": 2,
+      "detalle": {
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 36325
+  }
+}

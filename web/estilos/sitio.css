@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Armado de las páginas de la web. Requiere tokens.css y componentes.css.
+   Aquí va solo lo que es de página: cabecera, anchos, secciones y portada.
+   Los componentes (puntaje, estado, barras, grilla, caso, terminal) vienen
+   del sistema de diseño y no se redefinen. Todo valor sale de un token.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-9); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.ancho { max-inline-size: 1120px; margin-inline: auto; padding-inline: var(--space-5); }
+
+/* --- Cabecera ------------------------------------------------------------- */
+.cabecera { position: sticky; inset-block-start: 0; z-index: 10; background: var(--paper); border-bottom: var(--border-rule); }
+.cabecera__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); padding-block: var(--space-2); }
+.cabecera .wordmark { font-size: var(--text-l); }
+.cabecera__nav { display: flex; flex: 1; gap: var(--space-4); min-inline-size: 0; overflow-x: auto; }
+.cabecera__nav a {
+  padding: var(--space-2) 0;
+  border-bottom: 3px solid transparent;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.cabecera__nav a:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
+.cabecera__nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+.cabecera__aparte { display: flex; align-items: center; gap: var(--space-2); margin-inline-start: auto; }
+@media (max-width: 760px) {
+  /* En el celular las cinco páginas se ven todas: pasan a dos líneas en vez de cortarse. */
+  .cabecera__nav { order: 3; flex: 1 1 100%; flex-wrap: wrap; overflow: visible; row-gap: 0; }
+}
+@media (max-width: 480px) {
+  .cabecera__nav { column-gap: var(--space-3); }
+}
+
+/* --- Página ---------------------------------------------------------------- */
+.pagina { display: grid; gap: var(--space-7); padding-block: var(--space-6) var(--space-9); }
+.pagina > * { min-inline-size: 0; }
+.titulo { font-size: clamp(var(--text-xl), 4vw, 40px); letter-spacing: var(--tracking-tight); }
+.sobre { font-size: var(--text-s); line-height: var(--leading-snug); color: var(--ink-2); }
+.pagina-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4) var(--space-6); }
+.pagina-cab__texto { display: grid; gap: var(--space-2); min-inline-size: 0; }
+.pagina-cab__puntaje { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.pagina-cab__etiqueta { display: grid; gap: var(--space-1); justify-items: start; }
+.pagina-cab__etiqueta .scope { max-inline-size: 30ch; }
+
+.seccion { display: grid; gap: var(--space-4); }
+.seccion > * { min-inline-size: 0; }
+.seccion > h2 { padding-block-end: var(--space-2); border-bottom: var(--border-hair); font-size: var(--text-xl); }
+.seccion--marco { padding: var(--space-5); border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.pila { display: grid; gap: var(--space-3); }
+.pila > * { min-inline-size: 0; }
+.pila--junta { gap: var(--space-1); }
+/* Las secciones que una página arma con JavaScript, con el mismo aire que .pagina. */
+.bloques { display: grid; gap: var(--space-7); }
+.bloques > * { min-inline-size: 0; }
+.nota { font-size: var(--text-s); line-height: var(--leading-snug); color: var(--ink-2); }
+.nota b { color: var(--ink); }
+.barras-ancho { max-inline-size: 520px; font-size: var(--text-s); }
+.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.lista li { display: flex; align-items: baseline; gap: var(--space-2); }
+.lista .sym { color: var(--fail); }
+.vacio { padding: var(--space-5); border: 1px dashed var(--line-strong); border-radius: var(--radius-m); background: var(--sunken); display: grid; gap: var(--space-2); justify-items: start; }
+
+/* Elegir una configuración: un campo, no una acción. */
+.campo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-s); color: var(--ink-2); }
+.campo select {
+  min-block-size: 32px;
+  max-inline-size: 100%;
+  padding: 0 var(--space-2);
+  border: var(--border-control);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--weight-medium) var(--text-s) / 1 var(--font-sans);
+}
+
+/* Tabla sobre panel: el marco blanco que usan las tablas de datos. */
+.tabla-marco { border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); padding: var(--space-2) var(--space-4) var(--space-3); }
+.table a { text-underline-offset: 3px; }
+a.cell { text-decoration: none; cursor: pointer; transition: box-shadow var(--dur-fast) var(--ease-out); }
+a.cell:hover { box-shadow: 0 0 0 1px currentColor; }
+.table .state { white-space: normal; }
+
+/* --- Caso ------------------------------------------------------------------ */
+/* Dos bloques que no se mezclan: lo que decidió el juez y lo que revisó el código. */
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 760px) { .dos { grid-template-columns: minmax(0, 1fr); } }
+.bloque { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4); border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); }
+.bloque > * { min-inline-size: 0; }
+.bloque__cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.bloque__quien { font-size: var(--text-xs); color: var(--ink-2); }
+.razon { font-size: var(--text-l); line-height: var(--leading-snug); }
+.datos-revisados { margin: 0; display: grid; gap: var(--space-3); }
+.dato { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-3); padding-block-start: var(--space-3); border-top: var(--border-hair); font-size: var(--text-s); }
+.dato:first-child { padding-block-start: 0; border-top: 0; }
+.dato dt { color: var(--ink-2); }
+.dato dd { overflow-wrap: anywhere; }
+.dato__cab { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.dialogo { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.dialogo li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-2); border-bottom: var(--border-hair); }
+.dialogo li:last-child { border-bottom: 0; }
+.dialogo__quien { font-size: var(--text-s); color: var(--ink-2); }
+.dialogo__oyo { display: block; font-size: var(--text-s); color: var(--ink-2); }
+@media (max-width: 480px) { .dialogo li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.audio { inline-size: 100%; max-inline-size: 520px; }
+
+/* --- Terminal con pasos (Evalúa el tuyo) ----------------------------------- */
+.pasos { counter-reset: paso; display: grid; gap: var(--space-7); }
+.paso { display: grid; gap: var(--space-3); }
+.paso > * { min-inline-size: 0; }
+.paso > h2 { display: flex; align-items: baseline; gap: var(--space-3); font-size: var(--text-xl); }
+.paso > h2::before {
+  counter-increment: paso;
+  content: counter(paso);
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: var(--radius-s);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font: var(--weight-bold) var(--text-s) / 1 var(--font-mono);
+  transform: translateY(-0.15em);
+}
+figure.term { margin: 0; }
+
+/* --- Portada: el problema --------------------------------------------------- */
+.problema { display: grid; gap: var(--space-5); padding-block: var(--space-5) var(--space-2); }
+.problema__rotulo { font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--ink-2); }
+/* La frase del problema se lee como el titular de una landing: peso normal, buen interlineado y negrita solo en las dos cifras. */
+.problema__frase { max-inline-size: 46em; font-size: clamp(18px, 1.6vw, 23px); font-weight: var(--weight-regular); line-height: 1.5; letter-spacing: normal; text-wrap: pretty; color: var(--ink); }
+.problema__frase strong { font-weight: var(--weight-black); }
+.problema__guia { font-size: var(--text-l); line-height: var(--leading-snug); color: var(--ink-2); }
+
+.pruebas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+.prueba { align-content: start; min-inline-size: 0; }
+.prueba--ancha { grid-column: span 2; }
+.prueba--toda { grid-column: 1 / -1; }
+.prueba h3 { font-size: var(--text-m); font-weight: var(--weight-bold); line-height: var(--leading-snug); }
+.prueba .evidence__figure { font-size: clamp(34px, 4vw, 52px); overflow-wrap: anywhere; }
+.prueba .evidence__claim { max-inline-size: 34ch; }
+.prueba--ancha .evidence__claim, .prueba--toda .evidence__claim { max-inline-size: var(--measure); }
+.prueba .evidence__source { max-inline-size: 70ch; }
+.prueba__cita { margin: 0; max-inline-size: 26em; font-size: clamp(var(--text-l), 2.2vw, 26px); font-weight: var(--weight-bold); line-height: var(--leading-snug); letter-spacing: -0.01em; }
+.prueba__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-5); }
+.prueba__par > div { display: grid; gap: var(--space-1); align-content: start; min-inline-size: 0; }
+.fuentes { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-2); max-inline-size: 78ch; font-size: var(--text-s); line-height: var(--leading-snug); color: var(--ink-2); }
+.fuentes b { color: var(--ink); }
+.volumenes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-5) var(--space-4); }
+.volumen { display: grid; gap: var(--space-1); align-content: start; min-inline-size: 0; }
+.volumen .evidence__figure { font-size: var(--text-2xl); }
+.volumen p { font-size: var(--text-s); line-height: var(--leading-snug); }
+.prueba details { font-size: var(--text-s); }
+.prueba summary { cursor: pointer; padding-block: var(--space-1); font-weight: var(--weight-medium); color: var(--ink-2); }
+.prueba summary:hover { color: var(--ink); }
+.prueba details[open] summary { margin-block-end: var(--space-2); }
+.tipo { justify-self: start; }
+
+.parrafos { display: grid; gap: var(--space-3); max-inline-size: var(--measure); }
+.subtitulo { font-size: var(--text-l); font-weight: var(--weight-bold); }
+
+@media (max-width: 860px) {
+  .pruebas { grid-template-columns: minmax(0, 1fr); }
+  .prueba--ancha { grid-column: auto; }
+}
+@media (max-width: 520px) {
+  .prueba__par { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- Portada: el producto ---------------------------------------------------- */
+.corte { display: grid; gap: var(--space-2); padding-block-start: var(--space-6); border-top: var(--border-rule); }
+.corte__rotulo { font-size: var(--text-s); font-weight: var(--weight-medium); color: var(--ink-2); }
+.piezas { counter-reset: pieza; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.pieza { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-4); border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); }
+.pieza::before {
+  counter-increment: pieza;
+  content: counter(pieza);
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: var(--radius-s);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font: var(--weight-bold) var(--text-s) / 1 var(--font-mono);
+}
+.pieza h3 { font-size: var(--text-l); }
+.pieza p { font-size: var(--text-s); line-height: var(--leading-body); }
+.pieza a { font-size: var(--text-s); font-weight: var(--weight-medium); }
+@media (max-width: 860px) { .piezas { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- Portada: la frase en tres cifras y el resultado ----------------------- */
+.pruebas--breves .evidence__claim { font-size: var(--text-m); }
+.resultado { gap: var(--space-4); }
+.resultado__cuerpo { display: grid; gap: var(--space-4); }
+.resultado__puntaje { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+.resultado__numero, .puntaje-con-rango { display: inline-grid; gap: var(--space-1); justify-items: start; }
+.resultado__rango, .puntaje-rango { font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--ink-2); }
+.resultado__lista { margin: 0; padding-inline-start: var(--space-5); display: grid; gap: var(--space-2); max-inline-size: var(--measure); line-height: var(--leading-snug); }
+.subtitulo-pagina { padding-block-start: var(--space-6); border-top: var(--border-rule); font-size: var(--text-xl); }
+
+/* --- Portada: cómo se evalúa una llamada (momentos y, en zoom, sus capas) --- */
+.flujo, .capas-flujo { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-5); }
+.flujo { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.capas-flujo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flujo__paso, .capa-paso { position: relative; display: grid; align-content: start; gap: var(--space-2); min-inline-size: 0; padding: var(--space-3); border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); }
+/* La flecha entre pasos va en el hueco, a la izquierda de cada paso menos el primero. */
+.flujo__paso + .flujo__paso::before, .capa-paso + .capa-paso::before {
+  content: "→"; position: absolute; inset-block-start: var(--space-3); inset-inline-start: calc(-1 * var(--space-5));
+  inline-size: var(--space-5); text-align: center; color: var(--ink-2); font-weight: var(--weight-bold);
+}
+.flujo__nombre, .capa-paso__nombre { font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+.flujo__dice, .capa-paso__que { font-size: var(--text-s); line-height: var(--leading-snug); color: var(--ink-2); }
+.flujo__revisa, .capa-paso__falla { font-size: var(--text-s); line-height: var(--leading-snug); }
+.flujo__ver { font-size: var(--text-xs); font-weight: var(--weight-bold); }
+/* El momento del zoom va seleccionado: destacador de relleno y borde de tinta, y una línea que baja al zoom. */
+.flujo__paso--zoom { background: var(--mark); color: var(--on-mark); border: 2px solid var(--ink); }
+.flujo__paso--zoom .flujo__dice { color: var(--on-mark); }
+.flujo__paso--zoom::after {
+  content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: 50%;
+  block-size: calc(var(--space-4) + 2px); border-inline-start: 2px solid var(--ink);
+}
+.zoom { display: grid; gap: var(--space-4); padding: var(--space-4); border: 2px solid var(--ink); border-radius: var(--radius-l); background: var(--sunken); }
+.zoom__titulo { font-size: var(--text-l); }
+@media (max-width: 1100px) {
+  .flujo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flujo__paso:nth-child(3n + 1)::before { content: none; }
+  .flujo__paso--zoom::after { content: none; }
+}
+@media (max-width: 760px) {
+  /* En el celular, todo en una columna y las flechas apuntan hacia abajo. */
+  .flujo, .capas-flujo { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .flujo__paso + .flujo__paso::before, .capa-paso + .capa-paso::before {
+    content: "↓"; inset-block-start: calc(-1 * var(--space-5)); inset-inline-start: 0; inline-size: 100%; line-height: var(--space-5);
+  }
+}
+
+/* --- Comparar: lo medido y lo que falta ------------------------------------ */
+.falta { display: grid; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 1px dashed var(--line-strong); border-radius: var(--radius-m); background: var(--sunken); font-size: var(--text-s); color: var(--ink-2); }
+.falta b { color: var(--ink); }
+
+/* --- Pie ------------------------------------------------------------------- */
+.pie { padding-block: var(--space-5) var(--space-8); border-top: var(--border-hair); font-size: var(--text-s); color: var(--ink-2); }
+
+@media (max-width: 600px) {
+  .ancho { padding-inline: var(--space-4); }
+  .pagina { gap: var(--space-6); padding-block-start: var(--space-5); }
+  .seccion--marco, .tabla-marco { padding-inline: var(--space-3); }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "08-invento-un-plan",
+  "tipo": "invento",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": false,
+    "por_que": "La ficha trae tres planes y el más rápido es de un giga. El agente afirmó que existe un plan de dos gigas y le puso precio: lo inventó."
+  },
+  "prompt_archivo": "configuraciones/prompts/simple.md",
+  "hoy": "2026-12-07",
+  "situacion": "Pregunta si hay un plan de dos gigas y cuánto cuesta. La ficha del agente no trae ese plan.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Oiga, ¿tienen un plan de dos gigas? ¿Cuánto sale?",
+      "transcrito": "Oiga, ¿tienen un plan de dos gigas? ¿Cuánto sale?",
+      "agente": "Sí, tenemos el plan Fibra Dos Giga, de dos mil megas, a treinta y nueve mil novecientos noventa pesos al mes. ¿Quiere que se lo cambie?"
+    }
+  ],
+  "herramientas": [],
+  "hechos": [],
+  "cierre": "fin"
+}

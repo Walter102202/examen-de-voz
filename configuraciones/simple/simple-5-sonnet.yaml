@@ -1,0 +1,11 @@
+id: simple-5-sonnet
+numero: 5
+nombre: Sonnet
+prompt: simple
+archivo_del_prompt: configuraciones/prompts/simple.md
+modelo: sonnet
+turno: normal
+alojamiento: proxy
+cambia: modelo
+referencia: simple-4-proxy
+agente: simple-5-sonnet

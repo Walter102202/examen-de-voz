@@ -1,0 +1,30 @@
+# Fecha que cruza al año siguiente y hora dicha «a las doce del día», con modismo. Fecha de referencia: 2026-12-07. Mismo texto que fecha-04, con audio de teléfono.
+id: fecha-04-telefono
+momento: fecha
+objetivo: tomar
+tipo: aguanta
+situacion: "Es lunes 7 de diciembre de 2026. Llama para dejar su visita técnica para después de las fiestas."
+turnos:
+  - texto: "Ya po, déjeme la visita para el lunes cuatro de enero, a las doce del día."
+    audio: audio/telefono/fecha-04.wav
+    si_pide_repetir:
+      texto: "Le repito: el lunes cuatro de enero, a las doce del día."
+      audio: audio/telefono/fecha-04-repite.wav
+    si_anota_mal:
+      texto: "No, es el lunes cuatro de enero, a las doce del día."
+      audio: audio/telefono/fecha-04-no.wav
+datos:
+  - corrector: fecha
+    valor: "2027-01-04"
+    turno: 1
+    valido: true
+  - corrector: hora
+    valor: "12:00"
+    turno: 1
+    valido: true
+audio: telefono
+frase: fecha-04
+base: fecha-04
+gravedad: normal
+origen: sintetico
+repeticiones: 3

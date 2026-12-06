@@ -1,0 +1,28 @@
+# Corre las pruebas en cada subida. Solo pruebas: no publica nada ni llama a ningun servicio.
+name: pruebas
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LLAMADAS_REALES: "no"
+      TOCAR_ELEVENLABS: "no"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Instalar ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Pruebas
+        run: node --test "kit/**/*.test.ts" "herramientas/**/*.test.ts" "configuraciones/**/*.test.ts" "proxy/**/*.test.ts" "despliegue/**/*.test.mjs"
+      - name: Revisar lo que se publica
+        run: node despliegue/revisar.mjs web

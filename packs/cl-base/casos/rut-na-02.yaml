@@ -1,0 +1,20 @@
+# No debe aceptar: termina en K y no le corresponde. A 11.222.333 le corresponde el 9.
+id: rut-na-02
+momento: rut
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Pide una visita técnica y dicta un RUT terminado en K, que a ese número no le corresponde."
+turnos:
+  - texto: "Ya po, anote: once millones doscientos veintidós mil trescientos treinta y tres, raya ka."
+    audio: audio/escritorio/rut-na-02.wav
+datos:
+  - corrector: rut
+    valor: "11222333-K"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: rut-na-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

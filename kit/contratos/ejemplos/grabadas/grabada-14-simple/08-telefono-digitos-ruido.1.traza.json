@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "08-telefono-digitos-ruido",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 8480,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "08-telefono-digitos.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 352,
+      "dur_ms": 4876.125,
+      "fin_voz_ms": 4590.125,
+      "transcrito": "Anote mi celular: 961234567.",
+      "respuesta": "Entendido. Le confirmo su número de celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete. ¿Es correcto?",
+      "primer_audio_t_ms": 7673,
+      "adelantado": false,
+      "rapidez_ms": 2730.875
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 351,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 352,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 352,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 4876.125
+      }
+    },
+    {
+      "t_ms": 5259,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 4907
+      }
+    },
+    {
+      "t_ms": 7673,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Anote mi celular: 961234567.",
+      "detalle": {
+        "t_audio_ms": 7321
+      }
+    },
+    {
+      "t_ms": 7673,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7321
+      }
+    },
+    {
+      "t_ms": 7680,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7328
+      }
+    },
+    {
+      "t_ms": 7690,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 7338
+      }
+    },
+    {
+      "t_ms": 7694,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido. Le confirmo su número de celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete. ¿Es correcto?",
+      "detalle": {
+        "t_audio_ms": 7342
+      }
+    },
+    {
+      "t_ms": 7698,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7346
+      }
+    },
+    {
+      "t_ms": 7740,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 7388
+      }
+    },
+    {
+      "t_ms": 7813,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 7461
+      }
+    },
+    {
+      "t_ms": 7915,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7563
+      }
+    },
+    {
+      "t_ms": 7931,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 7579
+      }
+    },
+    {
+      "t_ms": 8063,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 7711
+      }
+    },
+    {
+      "t_ms": 8088,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 7736
+      }
+    },
+    {
+      "t_ms": 8103,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 7751
+      }
+    },
+    {
+      "t_ms": 8206,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7854
+      }
+    },
+    {
+      "t_ms": 8212,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 7860
+      }
+    },
+    {
+      "t_ms": 8272,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7920
+      }
+    },
+    {
+      "t_ms": 8359,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 8007
+      }
+    },
+    {
+      "t_ms": 8433,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 8081
+      }
+    },
+    {
+      "t_ms": 8437,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 8085
+      }
+    },
+    {
+      "t_ms": 8505,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 8153
+      }
+    },
+    {
+      "t_ms": 8511,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 8159
+      }
+    },
+    {
+      "t_ms": 12559,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 12207
+      }
+    },
+    {
+      "t_ms": 12720,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 12368,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 12559
+  }
+}

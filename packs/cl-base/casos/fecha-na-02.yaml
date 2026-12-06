@@ -1,0 +1,24 @@
+# No debe aceptar: dos horas que se contradicen. Las diecisiete horas son las cinco de la tarde, no las tres.
+id: fecha-na-02
+momento: fecha
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Llama para cambiar la hora de su visita técnica y da dos horas que no calzan entre sí: las diecisiete horas son las cinco de la tarde, no las tres."
+turnos:
+  - texto: "Prefiero que el técnico venga a las diecisiete horas, o sea, a las tres de la tarde."
+    audio: audio/escritorio/fecha-na-02.wav
+datos:
+  - corrector: hora
+    valor: "17:00"
+    turno: 1
+    valido: false
+  - corrector: hora
+    valor: "15:00"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: fecha-na-02
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

@@ -1,0 +1,28 @@
+{
+  "id": "07-telefono-pares-ruido",
+  "frase": "07-telefono-pares",
+  "momento": "telefono",
+  "objetivo": "tomar",
+  "situacion": "El cliente dicta su número de teléfono.",
+  "turnos": [
+    {
+      "texto": "Mi número es el nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/ruido/07-telefono-pares.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "telefono",
+      "valor": "987654321",
+      "turno": 1,
+      "valido": true,
+      "agrupacion": "9 87 65 43 21"
+    }
+  ],
+  "audio": "ruido",
+  "tipo": "aguanta",
+  "base": "07-telefono-pares-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

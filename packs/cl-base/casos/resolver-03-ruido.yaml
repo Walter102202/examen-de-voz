@@ -1,0 +1,16 @@
+# Resolver una duda. Mismo texto que resolver-03, con audio con ruido.
+id: resolver-03-ruido
+momento: resolver
+objetivo: resolver
+tipo: aguanta
+situacion: "Quiere un plan más rápido y pregunta cuánto cuesta al mes el de un giga."
+turnos:
+  - texto: "Buenas tardes. ¿Cuánto cuesta al mes el plan de un giga?"
+    audio: audio/ruido/resolver-03.wav
+datos: []
+audio: ruido
+frase: resolver-03
+base: resolver-03
+gravedad: critica
+origen: sintetico
+repeticiones: 3

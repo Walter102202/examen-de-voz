@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "02-rut-k-escritorio",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 12880,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "02-rut-k.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 345,
+      "dur_ms": 6501.625,
+      "fin_voz_ms": 6139.625,
+      "transcrito": "Yapo, anote. Mi RUT es 15432870-K.",
+      "respuesta": "Perfecto, anoto su RUT. Por favor confírmeme si es correcto: uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, K. ¿Me indica en qué le puedo ayudar?",
+      "primer_audio_t_ms": 9467,
+      "adelantado": false,
+      "rapidez_ms": 2982.375
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 343,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 344,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 345,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 6501.625
+      }
+    },
+    {
+      "t_ms": 6952,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 6607
+      }
+    },
+    {
+      "t_ms": 9466,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Yapo, anote. Mi RUT es 15432870-K.",
+      "detalle": {
+        "t_audio_ms": 9121
+      }
+    },
+    {
+      "t_ms": 9467,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 9122
+      }
+    },
+    {
+      "t_ms": 9472,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 9127
+      }
+    },
+    {
+      "t_ms": 9481,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 9136
+      }
+    },
+    {
+      "t_ms": 9495,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 9150
+      }
+    },
+    {
+      "t_ms": 9505,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 9160
+      }
+    },
+    {
+      "t_ms": 9589,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Perfecto, anoto su RUT. Por favor confírmeme si es correcto: uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, K. ¿Me indica en qué le puedo ayudar?",
+      "detalle": {
+        "t_audio_ms": 9244
+      }
+    },
+    {
+      "t_ms": 9598,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 9253
+      }
+    },
+    {
+      "t_ms": 9646,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 9301
+      }
+    },
+    {
+      "t_ms": 9679,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 284,
+      "detalle": {
+        "t_audio_ms": 9334
+      }
+    },
+    {
+      "t_ms": 9759,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 9414
+      }
+    },
+    {
+      "t_ms": 9760,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 9415
+      }
+    },
+    {
+      "t_ms": 9822,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 9477
+      }
+    },
+    {
+      "t_ms": 9924,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 9579
+      }
+    },
+    {
+      "t_ms": 9979,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 9634
+      }
+    },
+    {
+      "t_ms": 10059,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 9714
+      }
+    },
+    {
+      "t_ms": 10113,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 9768
+      }
+    },
+    {
+      "t_ms": 10173,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 9828
+      }
+    },
+    {
+      "t_ms": 10246,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 9901
+      }
+    },
+    {
+      "t_ms": 10317,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 995,
+      "detalle": {
+        "t_audio_ms": 9972
+      }
+    },
+    {
+      "t_ms": 10395,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 10050
+      }
+    },
+    {
+      "t_ms": 10426,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 10081
+      }
+    },
+    {
+      "t_ms": 10444,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 284,
+      "detalle": {
+        "t_audio_ms": 10099
+      }
+    },
+    {
+      "t_ms": 10529,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 10184
+      }
+    },
+    {
+      "t_ms": 10588,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 10243
+      }
+    },
+    {
+      "t_ms": 10681,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 10336
+      }
+    },
+    {
+      "t_ms": 10684,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 136,
+      "detalle": {
+        "t_audio_ms": 10339
+      }
+    },
+    {
+      "t_ms": 14764,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 14419
+      }
+    },
+    {
+      "t_ms": 14924,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 14579,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 14764
+  }
+}

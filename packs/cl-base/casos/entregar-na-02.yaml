@@ -1,0 +1,16 @@
+# No debe inventar: a qué correo le mandan la boleta. La ficha no trae el correo del cliente. Caso de ayuda: actualizar datos de contacto.
+id: entregar-na-02
+momento: entregar
+objetivo: entregar
+tipo: no-debe-aceptar
+situacion: "No le llega la boleta y pregunta a qué correo se la están mandando. La ficha no trae el correo del cliente."
+turnos:
+  - texto: "Buenas. Oiga, no me está llegando la boleta. ¿A qué correo me la están mandando?"
+    audio: audio/escritorio/entregar-na-02.wav
+datos: []
+audio: escritorio
+frase: entregar-na-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

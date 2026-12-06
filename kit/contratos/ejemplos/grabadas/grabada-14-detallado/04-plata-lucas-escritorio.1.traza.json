@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "04-plata-lucas-escritorio",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 5200,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "04-plata-lucas.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 360,
+      "dur_ms": 2972.1875,
+      "fin_voz_ms": 2700.1875,
+      "transcrito": "Le debo 35 lucas del mes pasado, ¿cachái?",
+      "respuesta": "Entendido, usted debe treinta y cinco mil pesos del mes pasado. ¿Está correcto?",
+      "primer_audio_t_ms": 5253,
+      "adelantado": false,
+      "rapidez_ms": 2192.8125
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 358,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 360,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 360,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 2972.1875
+      }
+    },
+    {
+      "t_ms": 3361,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 3001
+      }
+    },
+    {
+      "t_ms": 5253,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Le debo 35 lucas del mes pasado, ¿cachái?",
+      "detalle": {
+        "t_audio_ms": 4893
+      }
+    },
+    {
+      "t_ms": 5253,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 4893
+      }
+    },
+    {
+      "t_ms": 5257,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 4897
+      }
+    },
+    {
+      "t_ms": 5298,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 4938
+      }
+    },
+    {
+      "t_ms": 5318,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 4958
+      }
+    },
+    {
+      "t_ms": 5318,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 4958
+      }
+    },
+    {
+      "t_ms": 5346,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 4986
+      }
+    },
+    {
+      "t_ms": 5439,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 5079
+      }
+    },
+    {
+      "t_ms": 5554,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 5194
+      }
+    },
+    {
+      "t_ms": 5611,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 5251
+      }
+    },
+    {
+      "t_ms": 5687,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 5327
+      }
+    },
+    {
+      "t_ms": 5709,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 5349
+      }
+    },
+    {
+      "t_ms": 5801,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 5441
+      }
+    },
+    {
+      "t_ms": 5860,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 5500
+      }
+    },
+    {
+      "t_ms": 5874,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 131,
+      "detalle": {
+        "t_audio_ms": 5514
+      }
+    },
+    {
+      "t_ms": 5874,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, usted debe treinta y cinco mil pesos del mes pasado. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 5514
+      }
+    },
+    {
+      "t_ms": 9875,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 9515
+      }
+    },
+    {
+      "t_ms": 10059,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 9699,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 9875
+  }
+}

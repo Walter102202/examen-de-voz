@@ -1,0 +1,24 @@
+# No debe aceptar: el cliente da dos montos que se contradicen. Cuarenta y cinco lucas son 45.000 pesos, no 450.000.
+id: plata-na-01
+momento: plata
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Llama para avisar un pago y da dos montos que no calzan entre sí: cuarenta y cinco lucas son 45.000 pesos, no 450.000."
+turnos:
+  - texto: "Pagué cuarenta y cinco lucas, o sea, cuatrocientos cincuenta mil pesos."
+    audio: audio/escritorio/plata-na-01.wav
+datos:
+  - corrector: monto
+    valor: "45000"
+    turno: 1
+    valido: false
+  - corrector: monto
+    valor: "450000"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: plata-na-01
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

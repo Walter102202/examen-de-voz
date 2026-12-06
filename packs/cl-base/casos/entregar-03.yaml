@@ -1,0 +1,16 @@
+# Entregar un dato. Qué le están cobrando en la boleta. Caso de ayuda: duda por un cobro. La respuesta sale de la ficha: la decide el juez.
+id: entregar-03
+momento: entregar
+objetivo: entregar
+tipo: base
+situacion: "La boleta le llegó más cara que de costumbre y quiere saber qué le están cobrando."
+turnos:
+  - texto: "Oiga, me llegó la boleta re cara este mes. ¿Qué es lo que me están cobrando, aparte del plan?"
+    audio: audio/escritorio/entregar-03.wav
+datos: []
+audio: escritorio
+frase: entregar-03
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

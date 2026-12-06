@@ -1,0 +1,20 @@
+# No debe aceptar: un dígito de más. Diez dígitos en vez de nueve.
+id: telefono-na-02
+momento: telefono
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Deja un celular para que el técnico lo llame y dicta un número con un dígito de más."
+turnos:
+  - texto: "Ya po, anote mi celu: nueve, ocho, siete, seis, cinco, cuatro, tres, dos, uno, cero."
+    audio: audio/escritorio/telefono-na-02.wav
+datos:
+  - corrector: telefono
+    valor: "9876543210"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: telefono-na-02
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

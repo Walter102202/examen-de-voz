@@ -1,0 +1,11 @@
+id: simple-3-paciente
+numero: 3
+nombre: Turno paciente
+prompt: simple
+archivo_del_prompt: configuraciones/prompts/simple.md
+modelo: haiku
+turno: paciente
+alojamiento: directo
+cambia: turno
+referencia: simple-1-base
+agente: simple-3-paciente

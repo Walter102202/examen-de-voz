@@ -1,0 +1,11 @@
+id: simple-7-mistral
+numero: 7
+nombre: Mistral
+prompt: simple
+archivo_del_prompt: configuraciones/prompts/simple.md
+modelo: mistral
+turno: normal
+alojamiento: proxy
+cambia: modelo
+referencia: simple-4-proxy
+agente: simple-7-mistral

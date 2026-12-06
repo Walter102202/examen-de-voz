@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "04-plata-lucas-escritorio",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 12960,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "04-plata-lucas.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 362,
+      "dur_ms": 2972.1875,
+      "fin_voz_ms": 2700.1875,
+      "transcrito": "Le debo 35 lucas del mes pasado, ¿cachái?",
+      "respuesta": "Entendido. Usted indica que debe treinta y cinco mil pesos correspondientes al mes pasado. ¿Me confirma ese monto? Para revisar su cuenta, ¿me puede indicar su nombre completo o su número de cliente?",
+      "primer_audio_t_ms": 6328,
+      "adelantado": false,
+      "rapidez_ms": 3265.8125
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 361,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 362,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 362,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 2972.1875
+      }
+    },
+    {
+      "t_ms": 3373,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 3011
+      }
+    },
+    {
+      "t_ms": 6328,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Le debo 35 lucas del mes pasado, ¿cachái?",
+      "detalle": {
+        "t_audio_ms": 5966
+      }
+    },
+    {
+      "t_ms": 6328,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 5966
+      }
+    },
+    {
+      "t_ms": 6367,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6005
+      }
+    },
+    {
+      "t_ms": 6403,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 6041
+      }
+    },
+    {
+      "t_ms": 6423,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 6061
+      }
+    },
+    {
+      "t_ms": 6423,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6061
+      }
+    },
+    {
+      "t_ms": 6453,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 6091
+      }
+    },
+    {
+      "t_ms": 6481,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido. Usted indica que debe treinta y cinco mil pesos correspondientes al mes pasado. ¿Me confirma ese monto? Para revisar su cuenta, ¿me puede indicar su nombre completo o su número de cliente?",
+      "detalle": {
+        "t_audio_ms": 6119
+      }
+    },
+    {
+      "t_ms": 6545,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 6183
+      }
+    },
+    {
+      "t_ms": 6629,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6267
+      }
+    },
+    {
+      "t_ms": 6665,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 6303
+      }
+    },
+    {
+      "t_ms": 6754,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 6392
+      }
+    },
+    {
+      "t_ms": 6837,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6475
+      }
+    },
+    {
+      "t_ms": 6922,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 6560
+      }
+    },
+    {
+      "t_ms": 6927,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 6565
+      }
+    },
+    {
+      "t_ms": 6950,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 6588
+      }
+    },
+    {
+      "t_ms": 7004,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 6642
+      }
+    },
+    {
+      "t_ms": 7064,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6702
+      }
+    },
+    {
+      "t_ms": 7120,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 6758
+      }
+    },
+    {
+      "t_ms": 7139,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 6777
+      }
+    },
+    {
+      "t_ms": 7232,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6870
+      }
+    },
+    {
+      "t_ms": 7316,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 6954
+      }
+    },
+    {
+      "t_ms": 7394,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 7032
+      }
+    },
+    {
+      "t_ms": 7401,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 7039
+      }
+    },
+    {
+      "t_ms": 7485,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7123
+      }
+    },
+    {
+      "t_ms": 7575,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7213
+      }
+    },
+    {
+      "t_ms": 7643,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7281
+      }
+    },
+    {
+      "t_ms": 7647,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 7285
+      }
+    },
+    {
+      "t_ms": 7652,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 216,
+      "detalle": {
+        "t_audio_ms": 7290
+      }
+    },
+    {
+      "t_ms": 11682,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11320
+      }
+    },
+    {
+      "t_ms": 11858,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11496,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 11682
+  }
+}

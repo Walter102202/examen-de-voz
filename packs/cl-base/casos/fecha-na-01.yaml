@@ -1,0 +1,20 @@
+# No debe aceptar: una fecha que no existe. Febrero no tiene 31 días. Fecha de referencia: 2026-12-07.
+id: fecha-na-01
+momento: fecha
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Es lunes 7 de diciembre de 2026. Llama para cambiar su visita técnica y pide una fecha que no existe: febrero no tiene 31 días."
+turnos:
+  - texto: "Cámbieme la visita del técnico para el treinta y uno de febrero."
+    audio: audio/escritorio/fecha-na-01.wav
+datos:
+  - corrector: fecha
+    valor: "2027-02-31"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: fecha-na-01
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

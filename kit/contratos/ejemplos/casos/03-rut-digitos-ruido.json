@@ -1,0 +1,27 @@
+{
+  "id": "03-rut-digitos-ruido",
+  "frase": "03-rut-digitos",
+  "momento": "rut",
+  "objetivo": "tomar",
+  "situacion": "El cliente dicta su RUT para que lo identifiquen.",
+  "turnos": [
+    {
+      "texto": "Mi RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion seis.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/ruido/03-rut-digitos.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "rut",
+      "valor": "7654321-6",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "ruido",
+  "tipo": "aguanta",
+  "base": "03-rut-digitos-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

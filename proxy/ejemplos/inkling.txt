@@ -1,0 +1,12 @@
+﻿data: {"choices":[{"delta":{"content":"Señora, "}}]}
+
+data: {"choices":[{"delta":{"reasoning":"NO DECIR","reasoning_content":"TAMPOCO"}}]}
+
+data: {"choices":[{"delta":{"content":"dijo \"sí\"\n"}}]}
+
+data: {"choices":[{"delta":{"content":"gracias."}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

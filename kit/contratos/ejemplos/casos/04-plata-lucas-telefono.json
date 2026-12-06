@@ -1,0 +1,27 @@
+{
+  "id": "04-plata-lucas-telefono",
+  "frase": "04-plata-lucas",
+  "momento": "plata",
+  "objetivo": "tomar",
+  "situacion": "El cliente indica un monto en pesos.",
+  "turnos": [
+    {
+      "texto": "Le debo treinta y cinco lucas del mes pasado, ¿cachai?",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/telefono/04-plata-lucas.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "monto",
+      "valor": "35000",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "telefono",
+  "tipo": "aguanta",
+  "base": "04-plata-lucas-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

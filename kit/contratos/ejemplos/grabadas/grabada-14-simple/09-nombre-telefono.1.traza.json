@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-nombre-telefono",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 14880,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "09-nombre.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 365,
+      "dur_ms": 8591.375,
+      "fin_voz_ms": 8210.375,
+      "transcrito": "Mi nombre es Ignacio Yáñez Echeverri. Echeverri se escribe con E, T, C, H, E, V, E, R, R, I.",
+      "respuesta": "Entendido, señor Ignacio Yáñez Echeverri. Confirmo que su apellido es Echeverri, escrito con E, T, C, H, E, V, E, R, R, I. ¿Es correcto? Si necesita algo más, dígamelo.",
+      "primer_audio_t_ms": 11009,
+      "adelantado": false,
+      "rapidez_ms": 2433.625
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 364,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 365,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 365,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 8591.375
+      }
+    },
+    {
+      "t_ms": 8971,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 8606
+      }
+    },
+    {
+      "t_ms": 11009,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi nombre es Ignacio Yáñez Echeverri. Echeverri se escribe con E, T, C, H, E, V, E, R, R, I.",
+      "detalle": {
+        "t_audio_ms": 10644
+      }
+    },
+    {
+      "t_ms": 11009,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10644
+      }
+    },
+    {
+      "t_ms": 11014,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10649
+      }
+    },
+    {
+      "t_ms": 11032,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 10667
+      }
+    },
+    {
+      "t_ms": 11039,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10674
+      }
+    },
+    {
+      "t_ms": 11067,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 10702
+      }
+    },
+    {
+      "t_ms": 11160,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 10795
+      }
+    },
+    {
+      "t_ms": 11164,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, señor Ignacio Yáñez Echeverri. Confirmo que su apellido es Echeverri, escrito con E, T, C, H, E, V, E, R, R, I. ¿Es correcto? Si necesita algo más, dígamelo.",
+      "detalle": {
+        "t_audio_ms": 10799
+      }
+    },
+    {
+      "t_ms": 11261,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 10896
+      }
+    },
+    {
+      "t_ms": 11280,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 10915
+      }
+    },
+    {
+      "t_ms": 11347,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 10982
+      }
+    },
+    {
+      "t_ms": 11378,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 11013
+      }
+    },
+    {
+      "t_ms": 11465,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11100
+      }
+    },
+    {
+      "t_ms": 11522,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 11157
+      }
+    },
+    {
+      "t_ms": 11526,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 11161
+      }
+    },
+    {
+      "t_ms": 11611,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11246
+      }
+    },
+    {
+      "t_ms": 11667,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 11302
+      }
+    },
+    {
+      "t_ms": 11747,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11382
+      }
+    },
+    {
+      "t_ms": 11749,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 11384
+      }
+    },
+    {
+      "t_ms": 11839,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 11474
+      }
+    },
+    {
+      "t_ms": 11884,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11519
+      }
+    },
+    {
+      "t_ms": 11929,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 11564
+      }
+    },
+    {
+      "t_ms": 12027,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11662
+      }
+    },
+    {
+      "t_ms": 12089,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11724
+      }
+    },
+    {
+      "t_ms": 12180,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 11815
+      }
+    },
+    {
+      "t_ms": 12237,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11872
+      }
+    },
+    {
+      "t_ms": 12308,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 11943
+      }
+    },
+    {
+      "t_ms": 12380,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 668,
+      "detalle": {
+        "t_audio_ms": 12015
+      }
+    },
+    {
+      "t_ms": 16480,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 16115
+      }
+    },
+    {
+      "t_ms": 16685,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 16320,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 16480
+  }
+}

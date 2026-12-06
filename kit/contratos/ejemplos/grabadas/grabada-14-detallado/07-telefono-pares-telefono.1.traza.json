@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "07-telefono-pares-telefono",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 7280,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "07-telefono-pares.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 366,
+      "dur_ms": 5108.375,
+      "fin_voz_ms": 4660.375,
+      "transcrito": "Mi número es el 987654321.",
+      "respuesta": "Entendido, su número es nueve, ocho, siete, seis, cinco, cuatro, tres, dos, uno. ¿Está correcto?",
+      "primer_audio_t_ms": 6563,
+      "adelantado": false,
+      "rapidez_ms": 1536.625
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 365,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 366,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 366,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 5108.375
+      }
+    },
+    {
+      "t_ms": 5577,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 5211
+      }
+    },
+    {
+      "t_ms": 6562,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi número es el 987654321.",
+      "detalle": {
+        "t_audio_ms": 6196
+      }
+    },
+    {
+      "t_ms": 6563,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6197
+      }
+    },
+    {
+      "t_ms": 6564,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6198
+      }
+    },
+    {
+      "t_ms": 6564,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 6198
+      }
+    },
+    {
+      "t_ms": 6576,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6210
+      }
+    },
+    {
+      "t_ms": 6576,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, su número es nueve, ocho, siete, seis, cinco, cuatro, tres, dos, uno. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 6210
+      }
+    },
+    {
+      "t_ms": 6623,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 6257
+      }
+    },
+    {
+      "t_ms": 6810,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 6444
+      }
+    },
+    {
+      "t_ms": 6949,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 6583
+      }
+    },
+    {
+      "t_ms": 6983,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 6617
+      }
+    },
+    {
+      "t_ms": 7056,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6690
+      }
+    },
+    {
+      "t_ms": 7106,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 6740
+      }
+    },
+    {
+      "t_ms": 7139,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 521,
+      "detalle": {
+        "t_audio_ms": 6773
+      }
+    },
+    {
+      "t_ms": 7184,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 6818
+      }
+    },
+    {
+      "t_ms": 7220,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 6854
+      }
+    },
+    {
+      "t_ms": 7255,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 6889
+      }
+    },
+    {
+      "t_ms": 7289,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 695,
+      "detalle": {
+        "t_audio_ms": 6923
+      }
+    },
+    {
+      "t_ms": 11389,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11023
+      }
+    },
+    {
+      "t_ms": 11579,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11213,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 11389
+  }
+}

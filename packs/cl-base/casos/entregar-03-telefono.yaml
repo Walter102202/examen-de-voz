@@ -1,0 +1,16 @@
+# Entregar un dato. Mismo texto que entregar-03, con audio de teléfono.
+id: entregar-03-telefono
+momento: entregar
+objetivo: entregar
+tipo: aguanta
+situacion: "La boleta le llegó más cara que de costumbre y quiere saber qué le están cobrando."
+turnos:
+  - texto: "Oiga, me llegó la boleta re cara este mes. ¿Qué es lo que me están cobrando, aparte del plan?"
+    audio: audio/telefono/entregar-03.wav
+datos: []
+audio: telefono
+frase: entregar-03
+base: entregar-03
+gravedad: normal
+origen: sintetico
+repeticiones: 3

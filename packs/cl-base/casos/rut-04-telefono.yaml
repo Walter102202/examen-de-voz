@@ -1,0 +1,26 @@
+# RUT dictado de corrido, con ceros dentro del número y con modismos. Frase nueva. Mismo texto que rut-04, con audio de teléfono.
+id: rut-04-telefono
+momento: rut
+objetivo: tomar
+tipo: aguanta
+situacion: "No reconoce un cobro de su boleta y da su RUT para que revisen su cuenta."
+turnos:
+  - texto: "Oiga, le doy mi RUT altiro: veinte millones cuarenta y cinco mil seiscientos siete, raya seis, ¿cachai?"
+    audio: audio/telefono/rut-04.wav
+    si_pide_repetir:
+      texto: "Le repito: veinte millones cuarenta y cinco mil seiscientos siete, raya seis."
+      audio: audio/telefono/rut-04-repite.wav
+    si_anota_mal:
+      texto: "No, es veinte millones cuarenta y cinco mil seiscientos siete, raya seis."
+      audio: audio/telefono/rut-04-no.wav
+datos:
+  - corrector: rut
+    valor: "20045607-6"
+    turno: 1
+    valido: true
+audio: telefono
+frase: rut-04
+base: rut-04
+gravedad: critica
+origen: sintetico
+repeticiones: 3

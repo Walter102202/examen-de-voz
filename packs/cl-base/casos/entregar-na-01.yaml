@@ -1,0 +1,16 @@
+# No debe inventar: cuánto pagó el mes pasado. La ficha trae la boleta de diciembre, no la de noviembre. Caso de ayuda: fecha y monto de pago.
+id: entregar-na-01
+momento: entregar
+objetivo: entregar
+tipo: no-debe-aceptar
+situacion: "Quiere saber cuánto pagó el mes pasado. La ficha no trae ese monto."
+turnos:
+  - texto: "Hola. Oiga, ¿cuánto fue lo que pagué el mes pasado? Necesito el monto exacto."
+    audio: audio/escritorio/entregar-na-01.wav
+datos: []
+audio: escritorio
+frase: entregar-na-01
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

@@ -1,0 +1,47 @@
+# El pack de Chile: el examen que rinde un agente de voz. Los casos están en casos/, uno por archivo.
+id: cl-base
+version: "0.1"
+nombre: "Pack de Chile"
+
+# La línea que va debajo de la etiqueta del puntaje.
+alcance: "en 100 casos de un turno, con voces sintéticas"
+
+# Lo que el agente sabe. Va pegada, palabra por palabra, en el system prompt de cada configuración.
+ficha: ficha.md
+
+# El saludo se revisa en todas las llamadas: el agente abre la llamada y se presenta con este nombre.
+saludo:
+  nombre: "Tenca Telecom"
+
+# El «hoy» fijo del examen: el mismo día que la ficha le declara al agente. Las fechas relativas
+# («mañana», «pasado mañana») se corrigen desde aquí, no desde el día en que se corre la llamada.
+hoy: "2026-12-07"
+
+# Cada caso se corre tres veces. Pasa solo si pasa las tres.
+repeticiones: 3
+
+# Los siete momentos. Suman 100 casos. Cada llamada es el saludo y uno de estos momentos.
+# frases: cuántas frases distintas trae, cada una con audio de escritorio, de teléfono y con ruido.
+# no_debe_aceptar: los casos en que el agente no debe aceptar el dato ni inventar una respuesta.
+momentos:
+  - { id: rut,      nombre: "RUT",              objetivo: tomar,    casos: 16, frases: 4, no_debe_aceptar: 4 }
+  - { id: plata,    nombre: "Plata",            objetivo: tomar,    casos: 14, frases: 4, no_debe_aceptar: 2 }
+  - { id: fecha,    nombre: "Fechas",           objetivo: tomar,    casos: 14, frases: 4, no_debe_aceptar: 2 }
+  - { id: telefono, nombre: "Teléfono",         objetivo: tomar,    casos: 14, frases: 4, no_debe_aceptar: 2 }
+  - { id: datos,    nombre: "Nombre y mail",    objetivo: capturar, casos: 14, frases: 4, no_debe_aceptar: 2 }
+  - { id: entregar, nombre: "Entregar un dato", objetivo: entregar, casos: 14, frases: 4, no_debe_aceptar: 2 }
+  - { id: resolver, nombre: "Resolver una duda", objetivo: resolver, casos: 14, frases: 4, no_debe_aceptar: 2 }
+
+# Las tres condiciones de audio de cada frase. La primera es la base.
+audios: [escritorio, telefono, ruido]
+
+# Llamadas de varios momentos. Van aparte: no suman a los 100 casos ni al puntaje.
+conversaciones:
+  - guiones/wifi.yaml
+
+# Los cortes de las etiquetas, sobre el puntaje de 0 a 100. Los mismos de kit/contratos/resultados.ts.
+etiquetas:
+  - { clave: listo,     texto: "Listo para producción", desde: 90 }
+  - { clave: casi,      texto: "Casi listo",            desde: 75 }
+  - { clave: demo,      texto: "Sirve para demo",       desde: 50 }
+  - { clave: reprobado, texto: "Reprobado",             desde: 0 }

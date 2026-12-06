@@ -1,0 +1,30 @@
+# Fecha relativa y hora con «tipo», con modismos. «Pasado mañana» se cuenta desde la fecha de referencia: 2026-12-07.
+id: fecha-02
+momento: fecha
+objetivo: tomar
+tipo: base
+situacion: "Es lunes 7 de diciembre de 2026. Llama para adelantar su visita técnica."
+turnos:
+  - texto: "Ya po, cámbieme la visita del técnico para pasado mañana, tipo cuatro y media de la tarde, ¿cachai?"
+    audio: audio/escritorio/fecha-02.wav
+    si_pide_repetir:
+      texto: "Le repito: pasado mañana, tipo cuatro y media de la tarde."
+      audio: audio/escritorio/fecha-02-repite.wav
+    si_anota_mal:
+      texto: "No, es pasado mañana, tipo cuatro y media de la tarde."
+      audio: audio/escritorio/fecha-02-no.wav
+datos:
+  - corrector: fecha
+    valor: "2026-12-09"
+    turno: 1
+    valido: true
+  - corrector: hora
+    valor: "16:30"
+    turno: 1
+    valido: true
+audio: escritorio
+frase: fecha-02
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

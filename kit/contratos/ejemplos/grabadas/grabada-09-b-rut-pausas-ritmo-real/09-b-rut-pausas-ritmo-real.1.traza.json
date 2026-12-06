@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-b-rut-pausas-ritmo-real",
+  "configuracion": "grabada-09-b-rut-pausas-ritmo-real",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 9840,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "cliente-rut-con-pausas.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 345,
+      "dur_ms": 9566.625,
+      "fin_voz_ms": null,
+      "transcrito": "Mi RUT es 18765432-7.",
+      "respuesta": "Perfecto, confirmo su RUT: dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion, siete. ¿Me lo puede repetir para asegurarme?",
+      "primer_audio_t_ms": 10767,
+      "adelantado": false,
+      "rapidez_ms": null
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 344,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 345,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 345,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 9566.625,
+        "ritmo": 1,
+        "trozoMs": 100,
+        "cola": "silencio"
+      }
+    },
+    {
+      "t_ms": 9952,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 9607
+      }
+    },
+    {
+      "t_ms": 10766,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi RUT es 18765432-7.",
+      "detalle": {
+        "t_audio_ms": 10421
+      }
+    },
+    {
+      "t_ms": 10767,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10422,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 10789,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10444,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 10810,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 10465,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 10810,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Perfecto, confirmo su RUT: dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion, siete. ¿Me lo puede repetir para asegurarme?",
+      "detalle": {
+        "t_audio_ms": 10465
+      }
+    },
+    {
+      "t_ms": 10859,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 10514,
+        "texto_alineado": "Perfect"
+      }
+    },
+    {
+      "t_ms": 10865,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 10520,
+        "texto_alineado": "o"
+      }
+    },
+    {
+      "t_ms": 10904,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 10559,
+        "texto_alineado": ", confirmo"
+      }
+    },
+    {
+      "t_ms": 11013,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10668,
+        "texto_alineado": " su RUT:"
+      }
+    },
+    {
+      "t_ms": 11038,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 10693,
+        "texto_alineado": " dieciocho"
+      }
+    },
+    {
+      "t_ms": 11127,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10782,
+        "texto_alineado": " millones set"
+      }
+    },
+    {
+      "t_ms": 11201,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 10856,
+        "texto_alineado": "ecientos sesenta"
+      }
+    },
+    {
+      "t_ms": 11237,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 758,
+      "detalle": {
+        "t_audio_ms": 10892,
+        "texto_alineado": " y cinco mil"
+      }
+    },
+    {
+      "t_ms": 11245,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 10900,
+        "texto_alineado": " cu"
+      }
+    },
+    {
+      "t_ms": 11335,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10990,
+        "texto_alineado": "atrocientos tre"
+      }
+    },
+    {
+      "t_ms": 11342,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 10997,
+        "texto_alineado": "inta y"
+      }
+    },
+    {
+      "t_ms": 11399,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 11054,
+        "texto_alineado": " dos, gu"
+      }
+    },
+    {
+      "t_ms": 11479,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11134,
+        "texto_alineado": "ion, siete"
+      }
+    },
+    {
+      "t_ms": 11482,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 11137,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 11572,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 11227,
+        "texto_alineado": ". ¿Me lo "
+      }
+    },
+    {
+      "t_ms": 11660,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 11315,
+        "texto_alineado": "puede repetir para"
+      }
+    },
+    {
+      "t_ms": 11753,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11408,
+        "texto_alineado": " asegurarme?"
+      }
+    },
+    {
+      "t_ms": 11753,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 33,
+      "detalle": {
+        "t_audio_ms": 11408,
+        "texto_alineado": ""
+      }
+    },
+    {
+      "t_ms": 15762,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 15417
+      }
+    },
+    {
+      "t_ms": 15935,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 15590,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 15762
+  }
+}

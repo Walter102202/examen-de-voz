@@ -1,0 +1,27 @@
+{
+  "id": "07-rut-mal-anotado",
+  "tipo": "dato-mal-objetivo-fallido",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": false,
+    "por_que": "La llamada era para tomar el RUT. El transcriptor agregó un cero, el agente repitió un RUT de nueve dígitos y la llamada terminó con el RUT mal anotado."
+  },
+  "nota_para_walter": "Es la falla real de la llamada simple · 01-rut-grupos · escritorio del informe 14, con el saludo que hoy tiene el agente.",
+  "prompt_archivo": "configuraciones/prompts/simple.md",
+  "hoy": "2026-12-07",
+  "situacion": "Quiere pagar su boleta y da su RUT para que ubiquen su cuenta.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Mi RUT es dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete.",
+      "transcrito": "Mi RUT es 187065432-7.",
+      "agente": "Entendido, su RUT es uno ocho siete cero seis cinco cuatro tres dos guion siete. ¿Es correcto?"
+    }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "rut", "esperado": "18765432-7", "extraido": "187065432-7", "coincide": false, "transcrito": "Mi RUT es 187065432-7.", "turno": 1, "valido": true }
+  ],
+  "cierre": "fin"
+}

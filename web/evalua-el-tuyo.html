@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Úsalo con tu agente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos/tokens.css">
+<link rel="stylesheet" href="estilos/componentes.css">
+<link rel="stylesheet" href="estilos/sitio.css">
+<style>
+.arma__usos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.arma__uso{font:inherit;font-weight:600;padding:8px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.arma__uso[aria-pressed="true"]{background:var(--ink);color:var(--ink-inverse);border-color:var(--ink)}
+.arma__texto{color:var(--ink-2);margin:4px 0 14px;max-width:70ch}
+.arma__grilla{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.arma__grilla{grid-template-columns:1fr}}
+.arma__caja{margin:0;border:1px solid var(--line);border-radius:8px;padding:12px 14px 14px;min-width:0;background:var(--surface)}
+.arma__caja legend{font-weight:700;padding:0 6px}
+.arma__grupo{font-size:.85rem;color:var(--ink-3);margin:8px 0 4px}
+.arma__chks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.arma__chks label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.arma__chks input[disabled]+*,.arma__chks label:has(input[disabled]){cursor:default}
+.arma__nota{font-size:.9rem;color:var(--ink-2);margin:12px 0 0}
+.arma__res{margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--surface)}
+.arma__cifra{font-size:1.25rem;margin:0 0 8px}
+.arma__cifra .data{font-family:var(--font-mono);font-weight:700;background:var(--mark);padding:0 4px}
+.arma__filas{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.arma__filas li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.arma__filas .m{min-width:14ch;font-weight:600}
+.arma__filas .n b{font-family:var(--font-mono)}
+@media (max-width:520px){.arma__filas li{row-gap:0;padding:4px 0;border-bottom:1px solid var(--line)}.arma__filas .m{flex-basis:100%}}
+.arma__ok{color:var(--pass-ink)}
+.arma__ko{color:var(--fail-ink)}
+.arma__fuera{color:var(--ink-3);font-size:.9rem;margin:10px 0 0}
+.agente-ia{border:2px solid var(--ink);border-radius:10px;padding:18px 20px;background:var(--surface)}
+.agente-ia__cab{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.agente-ia__cab h2{margin:0}
+.agente-ia__copiar{font:inherit;font-weight:700;padding:10px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--mark);color:var(--ink);cursor:pointer}
+.agente-ia__copiar:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.agente-ia__txt{color:var(--ink-2);margin:8px 0 12px;max-width:72ch}
+.agente-ia details>summary{cursor:pointer;font-weight:600}
+.agente-ia pre{white-space:pre-wrap;font-family:var(--font-mono);font-size:.82rem;line-height:1.5;max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0 0;background:var(--surface-2,var(--surface))}
+</style>
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<!-- Los comandos de esta página son los de kit/cli/: llamar.ts, juzgar.ts e informar.ts, con los
+     argumentos que fijó quien orquesta el 2026-12-06. Corren desde el repositorio clonado y solo con
+     node: el nombre del paquete no está decidido. Si cambian, se cambian aquí, en los cinco
+     bloques de terminal con comandos. La clave va siempre como «...», nunca un valor que parezca real. -->
+<main class="ancho pagina">
+
+  <div class="pagina-cab">
+    <div class="pagina-cab__texto">
+      <h1 class="titulo">Úsalo con tu agente, en cinco pasos</h1>
+      <p class="lead">Tu agente de ElevenLabs recibe llamadas con audios de chilenos que le dictan datos. Sale un puntaje de 0 a 100 y dónde falló.</p>
+    </div>
+  </div>
+
+  <section class="seccion agente-ia" id="con-tu-agente-de-codigo" aria-labelledby="t-agente-ia">
+    <div class="agente-ia__cab">
+      <h2 id="t-agente-ia" class="subtitulo">Que lo haga tu Claude Code o Codex</h2>
+      <button type="button" class="agente-ia__copiar" id="copiar-prompt" aria-describedby="copiado">Copiar prompt</button>
+    </div>
+    <p class="agente-ia__txt">Pega este prompt en Claude Code, Codex o el agente de código que uses. Te pide los datos de tu agente, te muestra cuánto va a gastar antes de llamar, corre el examen completo y te entrega el puntaje, qué falló y qué cambiar primero. <span id="copiado" class="nota" aria-live="polite"></span></p>
+    <details>
+      <summary>Ver el prompt</summary>
+<pre id="prompt-agente">Eres mi ingeniero de evaluación de agentes de voz. Tu trabajo: tomarle el examen de voz chileno a mi agente de ElevenLabs con el kit Cachai, de punta a punta, y entregarme su puntaje con un diagnóstico que pueda usar. Trabajas en la terminal y verificas cada paso con su salida real. No inventas ningún número: todo lo que reportes sale de los archivos que genera el kit.
+
+## 1. Pídeme esto al inicio, todo junto, y no sigas sin ello
+1. El identificador de mi agente en ElevenLabs. El agente tiene que aceptar conexiones sin autenticación: el kit 0.1 no usa URL firmada. Si la exige, dímelo y para.
+2. El system prompt de mi agente, tal cual está configurado.
+3. El tope de créditos de ElevenLabs que puedo gastar.
+4. Si mi agente atiende un flujo propio (entregar información o resolver dudas de mi negocio): 3 a 5 situaciones reales de clientes.
+La clave de Anthropic para el juez la pongo yo en la variable de entorno ANTHROPIC_API_KEY. Nunca la pidas en el chat, nunca la escribas en un archivo y nunca la imprimas.
+
+## 2. Reglas que no se rompen
+- Cada llamada gasta créditos de mi cuenta: unos 485 por minuto de conexión, unos 150 una llamada de un turno. Antes de la primera llamada real me muestras el plan (cuántas llamadas y créditos estimados) y esperas mi «sí». Sin LLAMADAS_REALES=si el kit no llama a nadie: no la pones hasta tener mi OK.
+- Siempre con --tope-creditos y el tope que te di. Si una corrida se corta, la reanudas con el mismo comando: no repite las llamadas hechas.
+- No cambias el pack, los correctores ni el juez para que mi agente salga mejor. Si algo te parece mal medido, me lo dices con evidencia (archivo, línea y traza concreta), sin «arreglarlo».
+- No haces commits, no subes nada y no publicas nada sin que te lo pida.
+
+## 3. Pasos
+1. Prepara el kit:
+   git clone https://github.com/Walter102202/examen-de-voz &amp;&amp; cd examen-de-voz &amp;&amp; npm install
+   Verifica node --version (22.18 o más nuevo) y ffmpeg -version. Lee README.md y packs/plantilla/README.md.
+2. Guarda el system prompt de mi agente, tal cual, en mi-agente/prompt.md.
+3. Ensayo en seco, gratis:
+   node kit/cli/llamar.ts --pack packs/cl-base --agente &lt;ID&gt; --prompt mi-agente/prompt.md --corrida corridas/mi-agente --tope-creditos &lt;TOPE&gt; --en-seco
+   Resume qué llamadas haría y cuánto costarían. Pide mi «sí».
+4. Piloto de 3 llamadas: el mismo comando con LLAMADAS_REALES=si delante, sin --en-seco y con --maximo 3. Abre corridas/mi-agente/*.traza.json y confirma que traen lo que entendió el transcriptor (user_transcript), lo que respondió el agente (agent_response) y el audio del agente. Si el agente no contesta o la traza viene vacía, para y muéstrame lo que ves.
+5. Examen completo: el mismo comando sin --maximo. Son los 72 casos en que el cliente dicta un dato (RUT, plata, fechas, teléfono, nombre y mail), tres llamadas cada uno: 216 llamadas. Puedes usar --a-la-vez 2.
+6. Juez: node kit/cli/juzgar.ts --corrida corridas/mi-agente
+   Lee ANTHROPIC_API_KEY del entorno y no vuelve a juzgar lo ya juzgado.
+7. Informe: node kit/cli/informar.ts --corrida corridas/mi-agente
+   Deja corridas/mi-agente/resultados.json.
+8. Solo si mi agente tiene flujo propio: node kit/cli/init.ts mi-pack, escribe los casos con las situaciones que te di siguiendo packs/plantilla/README.md (incluye los audios), y repite los pasos 3 a 7 con --pack mi-pack, --prompt mi-pack/prompt-del-agente.md y --corrida corridas/mi-pack. Ese puntaje lleva la etiqueta «pack propio»: sirve para comparar versiones de mi agente, no con el de otro equipo.
+
+## 4. Lo que me entregas
+Un reporte corto, con los números de resultados.json, en este orden:
+1. ¿Cumplió el objetivo? El puntaje de 0 a 100, en cuántos casos de cuántos cumplió, su rango (cuánto podría moverse con otros casos parecidos) y su etiqueta.
+2. Qué falló en cada momento: una tabla momento por «cumplió X de N» y la capa que se cayó primero (Escuchar, Turnos, Entender y responder o Hablar).
+3. Rapidez al contestar: la mediana del primer turno y el turno lento de cada veinte. La referencia de ElevenLabs es 0,5 s.
+4. Las 3 fallas que más importan. De cada una: el caso, lo que dijo el cliente, lo que entendió el transcriptor, lo que respondió el agente y la razón del juez, citados textual de la traza.
+5. Qué cambiaría primero (prompt, transcriptor, manejo de turnos o modelo): una línea por cambio, cada una ligada a una falla concreta. Y cómo volver a medir después del cambio y compararlo:
+   node kit/cli/gate.ts corridas/&lt;nueva&gt;/resultados.json --base=corridas/mi-agente/resultados.json</pre>
+    </details>
+  </section>
+
+  <section class="seccion arma" id="arma" aria-labelledby="t-arma">
+    <h2 id="t-arma" class="subtitulo">Arma tu examen</h2>
+    <p class="nota">Elige los momentos que maneja tu agente. El resultado de abajo es el real del agente base (prompt simple, Haiku, directo en ElevenLabs), contado solo en esos momentos.</p>
+    <div class="arma__usos" role="group" aria-label="Casos de uso">
+      <button type="button" class="arma__uso" data-uso="telco">Call center de una telco</button>
+      <button type="button" class="arma__uso" data-uso="ventas">Agente que ofrece un plan</button>
+      <button type="button" class="arma__uso" data-uso="citas">Agente de horas médicas</button>
+    </div>
+    <p class="arma__texto" id="arma-texto"></p>
+    <div class="arma__grilla">
+      <fieldset class="arma__caja">
+        <legend>Momentos que maneja el agente</legend>
+        <p class="arma__grupo">Tomar un dato</p>
+        <div class="arma__chks">
+          <label><input type="checkbox" value="rut"> RUT</label>
+          <label><input type="checkbox" value="plata"> Plata</label>
+          <label><input type="checkbox" value="fecha"> Fechas y horas</label>
+          <label><input type="checkbox" value="telefono"> Teléfono</label>
+        </div>
+        <p class="arma__grupo">Cumple objetivo</p>
+        <div class="arma__chks">
+          <label><input type="checkbox" value="datos"> Capturar datos · Nombre y mail</label>
+          <label><input type="checkbox" value="entregar"> Entregar un dato</label>
+          <label><input type="checkbox" value="resolver"> Resolver una duda</label>
+        </div>
+        <p class="arma__nota"><b>El saludo no se elige:</b> va en todas las llamadas, y una llamada cumple solo si pasa el saludo y su otro momento.</p>
+      </fieldset>
+      <fieldset class="arma__caja">
+        <legend>Capas que se pueden observar</legend>
+        <div class="arma__chks">
+          <label><input type="checkbox" checked disabled> Escuchar</label>
+          <label><input type="checkbox" checked disabled> Turnos</label>
+          <label><input type="checkbox" checked disabled> Entender y responder</label>
+          <label><input type="checkbox" checked disabled> Hablar</label>
+        </div>
+        <p class="arma__nota">No se eligen: el kit muestra las que tu agente deja ver. Cambian solo el diagnóstico. El puntaje no se mueve.</p>
+      </fieldset>
+    </div>
+    <div class="arma__res" id="arma-res" aria-live="polite"></div>
+  </section>
+
+  <section class="seccion seccion--marco" aria-labelledby="necesitas">
+    <h2 id="necesitas" class="subtitulo">Lo que necesitas</h2>
+    <ul class="fuentes">
+      <li>El repositorio clonado y Node 22.18 o más nuevo. No hay paso de build.</li>
+      <li>El identificador de tu agente en ElevenLabs. Las llamadas se cobran a la cuenta dueña del agente.</li>
+      <li>El system prompt de tu agente, tal cual lo tiene configurado.</li>
+      <li>Una clave de Anthropic para el juez.</li>
+    </ul>
+  </section>
+
+  <div class="pasos">
+
+    <section class="paso" aria-labelledby="p-kit">
+      <h2 id="p-kit">Prepara el kit</h2>
+      <p class="nota">Todo corre con <span class="data">node</span>, desde la carpeta del repositorio clonado. Instala lo único que necesita: un lector de YAML.</p>
+      <figure class="term">
+        <figcaption class="term__title">Terminal</figcaption>
+<pre class="term__body"><span class="t-dim">$</span> npm install</pre>
+      </figure>
+    </section>
+
+    <section class="paso" id="prompt" aria-labelledby="p-prompt">
+      <h2 id="p-prompt">Entrega el system prompt de tu agente</h2>
+      <p class="nota">Guarda el system prompt de tu agente, tal cual lo tiene configurado, en <span class="data">mi-agente/prompt.md</span>. El juez lo lee junto con cada llamada para decidir si tu agente cumplió: es la vara con que se mide. Por eso tiene que traer todo lo que tu agente sabe y lo que debe hacer. <b>No escribes respuestas esperadas.</b></p>
+      <figure class="term">
+        <figcaption class="term__title">Terminal</figcaption>
+<pre class="term__body"><span class="t-dim">$</span> mkdir mi-agente
+
+<span class="t-dim"># pega aquí el system prompt de tu agente, tal cual</span>
+mi-agente/prompt.md</pre>
+      </figure>
+    </section>
+
+    <section class="paso" aria-labelledby="p-llamar">
+      <h2 id="p-llamar">Llama a tu agente</h2>
+      <p class="nota"><b>Gasta créditos de ElevenLabs, en la cuenta dueña del agente.</b></p>
+      <p class="nota">Son 72 casos, tres llamadas cada uno: 216 llamadas. Con tu agente corren solo los momentos en que el cliente dicta un dato: RUT, plata, fechas, teléfono, y nombre y mail. Entregar un dato y resolver una duda necesitan tus propios casos (más abajo).</p>
+      <ul class="fuentes">
+        <li><span class="data">LLAMADAS_REALES=si</span> es el seguro: sin esa variable, el kit no llama a nadie.</li>
+        <li><span class="data">--tope-creditos</span> es obligatorio: no abre una llamada que pueda pasarse del tope. Calcula 485 créditos por minuto. Parte chico y súbelo.</li>
+        <li>Si la corrida se corta, la vuelves a correr: no repite las llamadas que ya hizo.</li>
+      </ul>
+      <figure class="term">
+        <figcaption class="term__title">Terminal</figcaption>
+<pre class="term__body"><span class="t-dim"># cambia &lt;id de tu agente&gt; por el identificador de tu agente</span>
+<span class="t-dim">$</span> LLAMADAS_REALES=si node kit/cli/llamar.ts \
+    --pack packs/cl-base \
+    --agente <span class="t-strong">&lt;id de tu agente&gt;</span> \
+    --prompt mi-agente/prompt.md \
+    --corrida corridas/mi-agente \
+    --tope-creditos 3000</pre>
+      </figure>
+    </section>
+
+    <section class="paso" aria-labelledby="p-juez">
+      <h2 id="p-juez">Que el juez revise cada llamada</h2>
+      <p class="nota"><b>Usa la API de Anthropic, con tu clave.</b></p>
+      <p class="nota">El juez es un modelo de lenguaje. Lee tu system prompt y cada llamada completa, y dice si tu agente cumplió el objetivo, con su razón. Aparte, el código revisa los datos que dicta el cliente: el RUT, la plata, las fechas, el teléfono, el nombre y el correo. No vuelve a juzgar una llamada que ya tiene veredicto.</p>
+      <figure class="term">
+        <figcaption class="term__title">Terminal</figcaption>
+<pre class="term__body"><span class="t-dim"># cambia ... por tu clave de Anthropic</span>
+<span class="t-dim">$</span> ANTHROPIC_API_KEY=... node kit/cli/juzgar.ts --corrida corridas/mi-agente</pre>
+      </figure>
+    </section>
+
+    <section class="paso" aria-labelledby="p-informe">
+      <h2 id="p-informe">Lee tu puntaje</h2>
+      <p class="nota"><b>Es gratis y no usa la red.</b></p>
+      <p class="nota">Lo repites cuando quieras. Deja <span class="data">corridas/mi-agente/resultados.json</span> y muestra en la consola los tres niveles, siempre en este orden: si cumplió el objetivo, cómo le fue en cada momento y qué capa se cayó primero. La rapidez al contestar va aparte y no cambia el puntaje.</p>
+      <figure class="term">
+        <figcaption class="term__title">Salida real: el agente base, 300 llamadas</figcaption>
+<pre class="term__body"><span class="t-dim">$</span> node kit/cli/informar.ts --corrida corridas/examen-base
+
+Base (simple-1-base) · 100 casos · 100 rendidos · 300 llamadas
+
+<span class="t-strong">1. Cumplió el objetivo, 3 de 3</span>   71 de 100   <span class="t-dim">lo decide el juez</span>
+   <span class="t-mark">Puntaje 71 de 100</span>  entre 58 y 83  <span class="t-warn">◐ Sirve para demo</span>
+   Su margen, entre 58 y 83, cruza el corte de 75.
+   <span class="t-dim">en 100 casos de un turno, con voces sintéticas</span>
+   Primera respuesta: <span class="t-pass">✓</span> lo anotó bien 141 · <span class="t-warn">○</span> pidió repetir 2 · <span class="t-fail">✗</span> lo anotó mal 73
+
+<span class="t-strong">2. Por momento</span>, a la primera y al final
+   Saludo  300 de 300 llamadas
+   Nombre y mail  cumplió 10 de 14  ·  a la primera 10 de 14  ·  al final 10 de 14
+   Entregar un dato  cumplió 10 de 14
+   Fechas  cumplió 13 de 14  ·  a la primera 8 de 14  ·  al final 12 de 14
+   Plata  cumplió 13 de 14  ·  a la primera 10 de 14  ·  al final 12 de 14
+   Resolver una duda  cumplió 12 de 14
+   RUT  cumplió 7 de 16  ·  a la primera 9 de 16  ·  al final 9 de 16
+   Teléfono  cumplió 6 de 14  ·  a la primera 6 de 14  ·  al final 6 de 14
+
+<span class="t-strong">3. Qué capa se cayó primero</span>, en 29 casos
+   Escuchar 13 · Turnos 3 · Entender y responder 10 · Hablar 0 · sin capa 3
+
+<span class="t-strong">Aparte, rapidez al contestar</span> (primer turno de cada llamada)
+   Mediana 2,4 s · lento de cada veinte 4,5 s · referencia 0,5 s
+   Se adelantó en 6 turnos · sin respuesta en 5</pre>
+      </figure>
+      
+    </section>
+
+  </div>
+
+  <section class="seccion" id="propios" aria-labelledby="t-propios">
+    <h2 id="t-propios">Tus propios casos</h2>
+    <div class="parrafos">
+      <p>El examen de Chile cubre lo que el cliente dicta: ahí la respuesta correcta viene en el audio. Lo que tu agente entrega o responde, como un horario, una deuda o los pasos para reiniciar el router, lo sabes tú.</p>
+      <p>Para eso copias la plantilla del kit y escribes tus casos: para qué llama el cliente y lo que dice, tal como se dice en voz alta. No escribes la respuesta: el juez la saca de tu system prompt. Si el cliente dicta un dato, lo declaras, y ese dato lo revisa el código. Los pasos completos están en el README de la plantilla.</p>
+    </div>
+    <figure class="term">
+      <figcaption class="term__title">Terminal</figcaption>
+<pre class="term__body"><span class="t-dim"># copia la plantilla en una carpeta nueva, que no exista</span>
+<span class="t-dim">$</span> node kit/cli/init.ts mi-pack
+
+<span class="t-dim"># pega el system prompt de tu agente aquí, lo que sabe en ficha.md y tus pasos en pack.yaml</span>
+mi-pack/prompt-del-agente.md</pre>
+    </figure>
+    <figure class="term">
+      <figcaption class="term__title">mi-pack/casos/horario-01.yaml</figcaption>
+<pre class="term__body">id: horario-01
+momento: horario              <span class="t-dim"># el paso de tu flujo, declarado en pack.yaml</span>
+objetivo: resolver            <span class="t-dim"># tomar, capturar, entregar, resolver o conversacion</span>
+tipo: base                    <span class="t-dim"># base, aguanta o no-debe-aceptar</span>
+situacion: "Quiere ir a la sucursal el sábado y pregunta hasta qué hora atienden."
+turnos:
+  - texto: "Hola. Oiga, ¿hasta qué hora atienden el sábado?"
+    audio: audio/escritorio/horario-01.wav
+datos: []                     <span class="t-dim"># aquí no dicta ninguno</span>
+audio: escritorio
+frase: horario-01
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3</pre>
+    </figure>
+    <figure class="term">
+      <figcaption class="term__title">Terminal</figcaption>
+<pre class="term__body"><span class="t-dim"># tus casos, con los mismos tres pasos: cambia solo --pack y --corrida</span>
+<span class="t-dim">$</span> LLAMADAS_REALES=si node kit/cli/llamar.ts \
+    --pack mi-pack \
+    --agente <span class="t-strong">&lt;id de tu agente&gt;</span> \
+    --prompt mi-pack/prompt-del-agente.md \
+    --corrida corridas/mi-pack \
+    --tope-creditos 3000</pre>
+    </figure>
+    <p class="nota">Un puntaje con casos propios lleva la etiqueta «pack propio». Sirve para comparar versiones de tu agente, no para compararlo con el de otro equipo: se compara solo dentro del mismo examen.</p>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-filas">
+    <h2 id="t-filas">Qué eliges y qué no</h2>
+    <div class="parrafos">
+      <p class="nota"><b>Eliges las filas.</b> Las filas que rinde tu agente son su examen: si tu agente no toma el RUT, no rinde esa fila.</p>
+      <p class="nota"><b>Las capas no se eligen.</b> El kit muestra las que tu agente deja ver: escuchar, turnos, entender y responder, y hablar. Lo que no deja ver sale como «sin evaluar» y solo cambia el diagnóstico, no el puntaje.</p>
+      <p class="nota"><b>Otro proveedor: todavía no.</b> La versión 0.1 evalúa solo agentes de ElevenLabs.</p>
+    </div>
+  </section>
+
+  <p><a class="btn" href="comparar.html">Antes de elegir prompt y modelo, compara configuraciones →</a></p>
+
+</main>
+
+<footer class="ancho pie" id="pie"></footer>
+
+<script src="datos/indice.js"></script>
+<script src="comun.js"></script>
+<script src="datos/simple-1-base.js"></script>
+<script>
+/* Arma tu examen: cuenta, con los casos reales del agente base, cuántos entran y cuántos cumplió.
+   No calcula margen ni etiqueta: solo cumplió X de N. */
+(function () {
+  "use strict";
+  var NOM = { rut: "RUT", plata: "Plata", fecha: "Fechas y horas", telefono: "Teléfono", datos: "Capturar datos · Nombre y mail", entregar: "Entregar un dato", resolver: "Resolver una duda" };
+  var ORDEN = ["rut", "plata", "fecha", "telefono", "datos", "entregar", "resolver"];
+  var USOS = {
+    telco: { m: ["rut", "fecha", "telefono", "resolver"], t: "El agente pide el RUT y un teléfono de contacto, agenda una visita y responde dudas sobre el servicio. No anota montos, así que Plata no entra." },
+    ventas: { m: ["plata", "fecha", "datos"], t: "Anota el nombre y el correo del interesado, el monto que puede pagar y cuándo volver a llamarlo. No pide RUT ni teléfono." },
+    citas: { m: ["rut", "fecha", "entregar"], t: "Pide el RUT del paciente y la fecha y hora de la cita. A quien llama a preguntar le dice su hora. No pide teléfono ni anota montos." }
+  };
+  var r = window.RESULTADOS && window.RESULTADOS["simple-1-base"];
+  var res = document.getElementById("arma-res");
+  var texto = document.getElementById("arma-texto");
+  var chks = Array.prototype.slice.call(document.querySelectorAll('#arma .arma__caja:first-of-type input[type="checkbox"]'));
+  var botones = Array.prototype.slice.call(document.querySelectorAll("#arma .arma__uso"));
+  if (!r || !r.casos) { res.textContent = "Sin rendir: no se encontró el resultado del agente base."; return; }
+
+  var cuenta = {};
+  r.casos.forEach(function (c) {
+    var k = cuenta[c.momento] || (cuenta[c.momento] = { n: 0, ok: 0 });
+    k.n++; if (c.estado === "cumple") k.ok++;
+  });
+
+  function pintar() {
+    var elegidos = chks.filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+    var fuera = ORDEN.filter(function (m) { return elegidos.indexOf(m) < 0; });
+    if (!elegidos.length) { res.innerHTML = '<p class="arma__cifra">Elige al menos un momento.</p>'; return; }
+    var n = 0, ok = 0, filas = "";
+    ORDEN.forEach(function (m) {
+      if (elegidos.indexOf(m) < 0 || !cuenta[m]) return;
+      var c = cuenta[m]; n += c.n; ok += c.ok;
+      filas += '<li><span class="m">' + NOM[m] + '</span><span class="n arma__ok">✓ cumplió <b>' + c.ok + '</b></span><span class="n arma__ko">✗ no cumplió <b>' + (c.n - c.ok) + '</b></span><span class="n">de <b>' + c.n + '</b></span></li>';
+    });
+    var sal = r.saludo ? '<li><span class="m">Saludo</span><span class="n arma__ok">✓ pasó en <b>' + r.saludo.pasaron + '</b></span><span class="n">de <b>' + r.saludo.llamadas + '</b> llamadas, en todas</span></li>' : "";
+    res.innerHTML =
+      '<p class="arma__cifra">Con estos momentos entran <span class="data">' + n + '</span> casos; el agente base cumplió <span class="data">' + ok + ' de ' + n + '</span>.</p>' +
+      '<ul class="arma__filas">' + sal + filas + '</ul>' +
+      (fuera.length ? '<p class="arma__fuera">Fuera, porque no aplica: ' + fuera.map(function (m) { return NOM[m]; }).join(", ") + '. Lo que no aplica no entra en la cuenta.</p>' : "") +
+      '<p class="arma__fuera">Cada caso se corrió tres veces y cumple solo si cumple las tres.</p>';
+  }
+
+  function usar(id) {
+    var u = USOS[id];
+    botones.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-uso") === id ? "true" : "false"); });
+    texto.textContent = u.t;
+    chks.forEach(function (i) { i.checked = u.m.indexOf(i.value) >= 0; });
+    pintar();
+  }
+
+  botones.forEach(function (b) { b.addEventListener("click", function () { usar(b.getAttribute("data-uso")); }); });
+  chks.forEach(function (i) {
+    i.addEventListener("change", function () {
+      botones.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      texto.textContent = "Tu propia elección de momentos.";
+      pintar();
+    });
+  });
+  usar("telco");
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var boton = document.getElementById("copiar-prompt");
+  var aviso = document.getElementById("copiado");
+  var texto = document.getElementById("prompt-agente");
+  if (!boton || !texto) return;
+  function avisar(m) { aviso.textContent = m; setTimeout(function () { aviso.textContent = ""; boton.textContent = "Copiar prompt"; }, 2500); }
+  function aMano() {
+    var r = document.createRange(); r.selectNodeContents(texto);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { document.execCommand("copy"); boton.textContent = "Copiado ✓"; avisar("Listo: pégalo en tu agente de código."); }
+    catch (e) { avisar("Selecciónalo y cópialo a mano."); }
+  }
+  boton.addEventListener("click", function () {
+    var t = texto.textContent;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(t).then(function () { boton.textContent = "Copiado ✓"; avisar("Listo: pégalo en tu agente de código."); }, aMano);
+    } else { texto.closest("details").open = true; aMano(); }
+  });
+})();
+</script>
+</body>
+</html>

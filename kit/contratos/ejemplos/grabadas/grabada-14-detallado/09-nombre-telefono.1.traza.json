@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-nombre-telefono",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 8800,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "09-nombre.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 343,
+      "dur_ms": 8591.375,
+      "fin_voz_ms": 8210.375,
+      "transcrito": "Mi nombre es Ignacio Yáñez Echeverri. Echeverri se escribe con E, T, C, H, E, V, E, R, R, I.",
+      "respuesta": "Entendido, Ignacio Yáñez Echeverri, con E, T, C, H, E, V, E, R, R, I, ¿está correcto?",
+      "primer_audio_t_ms": 10258,
+      "adelantado": false,
+      "rapidez_ms": 1704.625
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 342,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 343,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 343,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 8591.375
+      }
+    },
+    {
+      "t_ms": 8947,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 8604
+      }
+    },
+    {
+      "t_ms": 10258,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi nombre es Ignacio Yáñez Echeverri. Echeverri se escribe con E, T, C, H, E, V, E, R, R, I.",
+      "detalle": {
+        "t_audio_ms": 9915
+      }
+    },
+    {
+      "t_ms": 10258,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 9915
+      }
+    },
+    {
+      "t_ms": 10265,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 9922
+      }
+    },
+    {
+      "t_ms": 10273,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, Ignacio Yáñez Echeverri, con E, T, C, H, E, V, E, R, R, I, ¿está correcto?",
+      "detalle": {
+        "t_audio_ms": 9930
+      }
+    },
+    {
+      "t_ms": 10335,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 9992
+      }
+    },
+    {
+      "t_ms": 10335,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 9992
+      }
+    },
+    {
+      "t_ms": 10357,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 10014
+      }
+    },
+    {
+      "t_ms": 10449,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 10106
+      }
+    },
+    {
+      "t_ms": 10549,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10206
+      }
+    },
+    {
+      "t_ms": 10584,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 10241
+      }
+    },
+    {
+      "t_ms": 10701,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 10358
+      }
+    },
+    {
+      "t_ms": 10764,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 10421
+      }
+    },
+    {
+      "t_ms": 10850,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10507
+      }
+    },
+    {
+      "t_ms": 10918,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10575
+      }
+    },
+    {
+      "t_ms": 10976,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 10633
+      }
+    },
+    {
+      "t_ms": 11021,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 10678
+      }
+    },
+    {
+      "t_ms": 11097,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10754
+      }
+    },
+    {
+      "t_ms": 11111,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 10768
+      }
+    },
+    {
+      "t_ms": 11196,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 10853
+      }
+    },
+    {
+      "t_ms": 11210,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 367,
+      "detalle": {
+        "t_audio_ms": 10867
+      }
+    },
+    {
+      "t_ms": 15259,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 14916
+      }
+    },
+    {
+      "t_ms": 15440,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 15097,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 15259
+  }
+}

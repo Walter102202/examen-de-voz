@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar configuraciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos/tokens.css">
+<link rel="stylesheet" href="estilos/componentes.css">
+<link rel="stylesheet" href="estilos/sitio.css">
+<style>
+  /* Propio de esta página. Solo tokens. Mismo estilo que la planilla por momento de configuracion.html. */
+  .conteo th, .conteo td { vertical-align: middle; padding-inline: var(--space-2); }
+  .conteo thead th { font-size: var(--text-xs); white-space: normal; }
+  .conteo tbody th { white-space: nowrap; }
+  .conteo .scope { display: block; }
+  .conteo a.cell { text-decoration: none; white-space: nowrap; }
+  .conteo a.cell:hover, .conteo a.cell:focus-visible { box-shadow: 0 0 0 1px currentColor; }
+  .conteo__enlace { text-decoration: none; color: inherit; }
+  .conteo__seg { font-family: var(--font-mono); white-space: nowrap; }
+  .conteo__cuenta { display: block; font-size: var(--text-s); color: var(--ink-2); white-space: nowrap; }
+  .conteo__rango { display: block; font-size: var(--text-xs); color: var(--ink-3); max-inline-size: 14rem; }
+  @media (min-width: 1100px) { .ancho-planilla { margin-inline: min(0px, calc((100% - 100vw) / 2 + var(--space-5))); } }
+  .otras { margin-block-start: var(--space-6); }
+  .otras > summary { cursor: pointer; font-weight: var(--weight-bold); padding-block: var(--space-2); }
+  .otras > summary .nota { font-weight: var(--weight-regular); }
+  .otras[open] > summary { margin-block-end: var(--space-3); }
+  .pie-nota { margin-block-start: var(--space-5); display: grid; gap: var(--space-1); }
+  .pie-nota p { margin: 0; }
+</style>
+<link rel="icon" href="data:,">
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<!-- Una sola tabla que cuenta. Toda cifra sale de datos/. -->
+<main class="ancho pagina">
+
+  <div class="pagina-cab">
+    <div class="pagina-cab__texto">
+      <h1 class="titulo" id="titulo">Comparar configuraciones</h1>
+      <p class="lead">El mismo agente con una sola pieza cambiada: el modelo, el prompt, la espera del turno o por dónde pasa la llamada.</p>
+    </div>
+  </div>
+
+  <section class="seccion" id="planilla" aria-labelledby="planilla-t">
+    <h2 id="planilla-t" class="sr-only" hidden>Cada configuración, momento por momento</h2>
+    <div class="ancho-planilla" id="grandes"><p class="quiet">Cargando…</p></div>
+
+    <details class="otras" id="otras" hidden>
+      <summary id="otras-t">Otras configuraciones <span class="nota">· muestra chica: sirve para escuchar ejemplos, no para comparar</span></summary>
+      <div class="ancho-planilla" id="chicas"></div>
+    </details>
+
+    <div class="pie-nota nota">
+      <p><b>«X de N»:</b> casos en que el agente cumplió lo que pedía el cliente. Lo decide un juez que lee la llamada completa.</p>
+      <p>El puntaje es lo que medimos. El rango dice cuánto podría moverse con otros casos parecidos.</p>
+      <p><span class="cell" data-state="fail"><i class="sym"></i>X de N</span> marca el momento donde menos cumple esa configuración.</p>
+      <p><b>Rapidez:</b> mediana de lo que tarda en empezar a hablar en el primer turno. ElevenLabs propone 0,5&nbsp;s.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ancho pie" id="pie"></footer>
+
+<script src="datos/indice.js"></script>
+<script src="comun.js"></script>
+<script>
+(function () {
+  "use strict";
+  const s = window.sitio, indice = s.indice, esc = s.esc;
+  const grandes = document.getElementById("grandes");
+  if (!indice) { grandes.innerHTML = s.sinRendir("Todavía no hay resultados publicados"); return; }
+
+  /** Nombre corto de una configuración. */
+  function nombre(c) {
+    let t;
+    if (c.cambia === "nada") t = "Base";
+    else if (c.cambia === "turno") t = "Turno " + s.nombreDe("turno", c.turno).toLowerCase();
+    else if (c.cambia === "alojamiento") t = s.nombreDe("modelo", c.modelo) + " por el proxy";
+    else if (c.cambia === "modelo") t = s.nombreDe("modelo", c.modelo);
+    else t = c.nombre;
+    return c.prompt === "detallado" ? t + ", prompt detallado" : t;
+  }
+  const seg = (x) => (typeof x === "number" ? x.toFixed(1).replace(".", ",") + " s" : null);
+
+  const rendidas = indice.configuraciones.filter((c) => c.rendida)
+    .sort((a, b) => (a.prompt === b.prompt ? a.numero - b.numero : a.prompt === "simple" ? -1 : 1));
+
+  /** La tabla que cuenta: una fila por configuración, una columna por momento. Solo cuenta filas de datos/. */
+  function tabla(lista, res, marcarDebil) {
+    const momentos = [];
+    lista.forEach((c) => res[c.id].momentos.forEach((m) => { if (!momentos.find((x) => x.clave === m.clave)) momentos.push({ clave: m.clave, nombre: m.nombre }); }));
+    const pos = (k) => { const i = s.ORDEN.momento.indexOf(k); return i < 0 ? 99 : i; };
+    momentos.sort((a, b) => pos(a.clave) - pos(b.clave));
+    const haySaludo = lista.some((c) => res[c.id].saludo && res[c.id].saludo.llamadas > 0);
+    const ir = (c) => s.enlace("configuracion.html", { configuracion: c.id }) + "#planilla";
+    const cuenta = (c, x, n, debil, que) => '<a class="cell"' + (debil ? ' data-state="fail"' : "") + ' href="' + ir(c) + '" aria-label="' + esc(nombre(c) + ", " + que + ": " + x + " de " + n) + '">' + (debil ? '<i class="sym"></i>' : "") + esc(x + " de " + n) + "</a>";
+
+    const filas = lista.map((c) => {
+      const r = res[c.id];
+      const conCasos = r.momentos.filter((m) => typeof m.cumplidos === "number" && m.casos > 0);
+      const peor = conCasos.slice().sort((a, b) => a.cumplidos / a.casos - b.cumplidos / b.casos)[0];
+      const debil = marcarDebil && peor && peor.cumplidos < peor.casos ? peor.clave : null;
+      const ll = Math.max(0, ...r.casos.map((k) => k.llamadas.length));
+      const celdas = momentos.map((mm) => {
+        const m = r.momentos.find((x) => x.clave === mm.clave);
+        if (!m || !m.casos || typeof m.cumplidos !== "number") return "<td>" + s.sinRendir("Sin rendir") + "</td>";
+        return "<td>" + cuenta(c, m.cumplidos, m.casos, m.clave === debil, mm.nombre) + "</td>";
+      }).join("");
+      const v = r.capas.valores, mayor = Math.max(0, ...v);
+      const capa = mayor > 0 ? esc(s.nombreDe("capa", s.ORDEN.capa[v.indexOf(mayor)])) + '<span class="scope"><span class="data">' + esc(mayor) + "</span> casos</span>" : '<span class="quiet">Ninguna</span>';
+      // El puntaje es lo medido; el rango, cuánto podría moverse con otros casos parecidos.
+      const p = r.puntaje || {};
+      const casos = typeof p.casos === "number" ? p.casos : r.casos.length;
+      const cumplidos = typeof p.cumplidos === "number" ? p.cumplidos : r.casos.filter((k) => k.estado === "cumple").length;
+      const objetivo = c.puntaje === null ? s.sinRendir("Sin juzgar")
+        : '<a class="conteo__enlace" href="' + ir(c) + '"><span class="score score--xs"><span class="score__num">' + esc(c.puntaje) + "</span></span></a>" +
+          '<span class="conteo__cuenta"><span class="data">' + esc(cumplidos) + "</span> de <span class=\"data\">" + esc(casos) + "</span> casos" + (ll > 1 ? ", " + ll + " llamadas c/u" : "") + "</span>" +
+          (c.margen ? '<span class="conteo__rango">con otros casos podría salir ' + esc(c.margen.desde) + " a " + esc(c.margen.hasta) + "</span>" : "");
+      return '<tr><th><a href="' + ir(c) + '">' + esc(nombre(c)) + "</a></th>" +
+        "<td>" + objetivo + "</td>" +
+        (haySaludo ? "<td>" + (r.saludo && r.saludo.llamadas > 0 ? cuenta(c, r.saludo.pasaron, r.saludo.llamadas, false, "saludo") : s.sinRendir("Sin dato")) + "</td>" : "") +
+        celdas + "<td>" + capa + "</td>" +
+        "<td>" + (seg(c.mediana) ? '<span class="conteo__seg">' + esc(seg(c.mediana)) + "</span>" : s.sinRendir("Sin medir")) + "</td></tr>";
+    }).join("");
+    const cabeza = "<thead><tr><th>Configuración</th><th>¿Cumplió el objetivo?</th>" + (haySaludo ? "<th>Saludo</th>" : "") +
+      momentos.map((m) => "<th>" + esc(m.nombre) + "</th>").join("") + "<th>Capa que más se cayó primero</th><th>Rapidez</th></tr></thead>";
+    return '<div class="tabla-marco"><div class="table-wrap"><table class="table planilla-momentos conteo" aria-labelledby="planilla-t">' + cabeza + "<tbody>" + filas + "</tbody></table></div></div>";
+  }
+
+  const res = {};
+  let faltan = rendidas.length;
+  if (!faltan) { grandes.innerHTML = s.sinRendir("Todavía no hay configuraciones medidas"); return; }
+  rendidas.forEach((c) => s.cargarResultados(c.id, (r) => { res[c.id] = r; if (--faltan === 0) pintar(); }));
+
+  function pintar() {
+    const conDatos = rendidas.filter((c) => res[c.id] && res[c.id].casos && res[c.id].casos.length);
+    const muchas = conDatos.filter((c) => res[c.id].casos.length >= 50);
+    const pocas = conDatos.filter((c) => res[c.id].casos.length < 50);
+    grandes.innerHTML = muchas.length ? tabla(muchas, res, true) : s.sinRendir("Todavía no hay configuraciones con 50 casos o más");
+    if (pocas.length) {
+      const n = [...new Set(pocas.map((c) => res[c.id].casos.length))];
+      document.getElementById("otras-t").innerHTML = "Otras " + pocas.length + " configuraciones, con " + (n.length === 1 ? n[0] : "pocos") + " casos cada una" +
+        ' <span class="nota">· muestra chica: sirve para escuchar ejemplos, no para comparar</span>';
+      document.getElementById("chicas").innerHTML = tabla(pocas, res, false);
+      document.getElementById("otras").hidden = false;
+    }
+    if (window.location.hash === "#planilla" || window.location.hash === "#mismo") document.getElementById("planilla").scrollIntoView();
+  }
+})();
+</script>
+</body>
+</html>

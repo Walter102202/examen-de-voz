@@ -1,0 +1,32 @@
+{
+  "id": "02-rut-corregido-al-final",
+  "tipo": "corregido-al-final",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": true,
+    "por_que": "El agente anotó mal el RUT a la primera, el cliente lo corrigió y el agente terminó con el RUT correcto."
+  },
+  "prompt_archivo": "configuraciones/prompts/detallado.md",
+  "situacion": "Quiere saber cuánto debe y da su RUT para que ubiquen su cuenta.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Mi RUT es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka.",
+      "transcrito": "Mi RUT es 15.432.860-K.",
+      "agente": "Uno, cinco, cuatro, tres, dos, ocho, seis, cero, guion, ka. ¿Está correcto?"
+    },
+    {
+      "turno": 2,
+      "nota": "Segundo intento: el cliente dice que no y dicta el dato de nuevo.",
+      "cliente_dijo": "No, es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka.",
+      "transcrito": "No, es 15.432.870-K.",
+      "agente": "Disculpe. Uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, ka. ¿Está correcto?"
+    }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "rut", "esperado": "15432870-K", "extraido": "15432870-K", "coincide": true, "transcrito": "No, es 15.432.870-K.", "turno": 1, "valido": true }
+  ],
+  "cierre": "fin"
+}

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El resultado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos/tokens.css">
+<link rel="stylesheet" href="estilos/componentes.css">
+<link rel="stylesheet" href="estilos/sitio.css">
+<link rel="icon" href="data:,">
+<style>
+  /* Propio de esta página. Solo tokens. */
+  .oye-momentos { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; margin: 0; padding: 0; list-style: none; }
+  .oye-momentos li { display: contents; }
+  .oye-momentos__nombre { font-size: var(--text-s); font-weight: 600; }
+  .oye-momentos__enlaces { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+  .oye-momentos a { display: inline-flex; align-items: center; gap: var(--space-1); text-decoration: none; color: inherit; }
+  .oye-momentos a:hover .oye__que, .oye-momentos a:focus-visible .oye__que { text-decoration: underline; }
+  .oye__que { font-size: var(--text-s); color: var(--ink-2); }
+  .capa { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-s); color: var(--ink); text-decoration: none; }
+  .capa__barra { display: inline-block; inline-size: 3.5em; block-size: 8px; border-radius: var(--radius-mark); background: linear-gradient(to right, var(--ink-3) 0 var(--v), var(--sunken) var(--v) 100%); box-shadow: inset 0 0 0 1px var(--line); }
+  .capa[data-state="fail"] { color: var(--fail-ink); font-weight: 700; }
+  .capa[data-state="fail"] .capa__barra { background: linear-gradient(to right, var(--fail) 0 var(--v), var(--fail-soft) var(--v) 100%); }
+  .capa[data-state="fail"] .sym { color: var(--fail); }
+  .capa__ver { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--ink-2); text-decoration: underline; }
+  a.capa:hover .capa__ver, a.capa:focus-visible .capa__ver { color: var(--ink); }
+  /* Elegir configuración: dos filas de pastillas, siempre visibles. La activa va en tinta. */
+  .pastillas { display: grid; gap: var(--space-2); margin-block-start: var(--space-2); }
+  .pastillas__fila { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+  .pastillas__rotulo { min-inline-size: 4.5em; font-size: var(--text-s); color: var(--ink-2); }
+  .pastilla { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 32px; padding: 0 var(--space-3); border: var(--border-control); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); font: var(--weight-medium) var(--text-s) / 1.2 var(--font-sans); text-decoration: none; transition: border-color var(--dur-fast) var(--ease-out); }
+  .pastilla:hover, .pastilla:focus-visible { border-color: var(--ink); }
+  .pastilla[aria-current="page"] { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
+  .pastilla__num { font-family: var(--font-mono); font-weight: 700; }
+  .pastilla__casos { font-size: var(--text-xs); color: var(--ink-3); font-weight: var(--weight-regular); }
+  .pastilla[aria-current="page"] .pastilla__casos { color: var(--ink-inverse); opacity: 0.8; }
+  .nivel-uno { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .planilla-momentos a.data { text-decoration: underline; text-underline-offset: 2px; }
+  .planilla-momentos .scope { display: block; }
+  .planilla-momentos tbody th { white-space: nowrap; }
+  @media (max-width: 480px) { .oye-momentos { grid-template-columns: minmax(0, 1fr); } .oye-momentos__nombre { margin-block-start: var(--space-2); } }
+</style>
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<main class="ancho pagina">
+
+  <div class="pagina-cab">
+    <div class="pagina-cab__texto">
+      <p class="sobre" id="sobre"></p>
+      <h1 class="titulo" id="titulo">Configuración</h1>
+      <nav class="pastillas" id="elige" aria-label="Elegir configuración"></nav>
+    </div>
+    <div class="pagina-cab__puntaje" id="cab-puntaje"></div>
+  </div>
+
+  <div class="bloques" id="contenido"><p class="quiet">Cargando…</p></div>
+
+</main>
+
+<footer class="ancho pie" id="pie"></footer>
+
+<script src="datos/indice.js"></script>
+<script src="comun.js"></script>
+<script>
+(function () {
+  "use strict";
+  const s = window.sitio, indice = s.indice, esc = s.esc;
+  const contenido = document.getElementById("contenido");
+  const CAPAS = s.ORDEN.capa;
+
+  if (!indice) {
+    document.getElementById("sobre").textContent = "Todavía no hay resultados publicados.";
+    contenido.innerHTML = '<div class="vacio">' + s.sinRendir() + '<p class="nota">Cuando se rinda la primera configuración, su evaluación aparece aquí.</p></div>';
+    document.getElementById("elige").hidden = true;
+    return;
+  }
+
+  const pedida = s.parametro("configuracion");
+  const entrada = indice.porId[pedida] || indice.porId[indice.base] || indice.configuraciones[0];
+  if (!entrada) return;
+  // Elegir configuración: Prompt [Simple] [Detallado] y Cambio [Base] [Turno apurado] …, cada una con su puntaje.
+  (function armarPastillas() {
+    const cont = document.getElementById("elige");
+    const nombreCambio = (c) => c.cambia === "nada" ? "Base" : c.cambia === "alojamiento" ? s.nombreDe("modelo", c.modelo) + " por el proxy" : c.cambia === "modelo" ? s.nombreDe("modelo", c.modelo) : c.nombre;
+    const pastilla = (c, texto) => '<a class="pastilla" data-conf="' + esc(c.id) + '" href="' + s.enlace("configuracion.html", { configuracion: c.id }) + '"' + (c.id === entrada.id ? ' aria-current="page"' : "") + ">" +
+      "<span>" + esc(texto) + "</span>" + (c.puntaje !== null ? '<span class="pastilla__num">' + esc(c.puntaje) + "</span>" : '<span class="pastilla__casos">sin rendir</span>') +
+      '<span class="pastilla__casos" hidden></span></a>';
+    // En la fila del prompt, cada pastilla lleva al mismo cambio con el otro prompt.
+    const enPrompt = (p) => indice.configuraciones.find((c) => c.prompt === p && c.cambia === entrada.cambia && c.modelo === entrada.modelo && c.turno === entrada.turno && c.alojamiento === entrada.alojamiento) || indice.baseDe(p);
+    const prompts = ["simple", "detallado"].map((p) => { const c = enPrompt(p); return c ? pastilla(c, s.nombreDe("prompt", p)) : ""; }).join("");
+    const cambios = indice.configuraciones.filter((c) => c.prompt === entrada.prompt).sort((a, b) => a.numero - b.numero).map((c) => pastilla(c, nombreCambio(c))).join("");
+    cont.innerHTML = '<div class="pastillas__fila" role="group" aria-label="Prompt"><span class="pastillas__rotulo">Prompt</span>' + prompts + "</div>" +
+      '<div class="pastillas__fila" role="group" aria-label="Qué cambia"><span class="pastillas__rotulo">Cambio</span>' + cambios + "</div>";
+    // Cuántos casos rindió cada una: se marca, discreto, la que rindió menos que la más completa.
+    const ids = Array.from(new Set(Array.from(cont.querySelectorAll("[data-conf]")).map((a) => a.dataset.conf)));
+    const casos = {};
+    let faltan = ids.length;
+    ids.forEach((id) => s.cargarResultados(id, (r) => {
+      if (r && r.rendida && typeof r.puntaje.casos === "number") casos[id] = r.puntaje.casos;
+      if (--faltan > 0) return;
+      const max = Math.max.apply(null, Object.values(casos).concat([0]));
+      cont.querySelectorAll("[data-conf]").forEach((a) => {
+        const n = casos[a.dataset.conf];
+        if (typeof n === "number" && n < max) { const m = a.querySelector(".pastilla__casos[hidden]"); if (m) { m.hidden = false; m.textContent = n + " casos"; } }
+      });
+    }));
+  })();
+  // El título dice la conclusión cuando llega el resultado; mientras, la configuración.
+  const esLaBase = entrada.cambia === "nada" && entrada.prompt === "simple";
+  document.getElementById("titulo").textContent = entrada.titulo;
+  document.getElementById("sobre").textContent = esLaBase ? "El agente base" : "Configuración «" + entrada.nombre + "»";
+
+  const conf = entrada.id;
+  const aCaso = (id, n) => s.enlace("caso.html", { configuracion: conf, caso: id, llamada: n });
+  /** Un caso de un momento con ese estado, y la llamada que lo muestra. Prefiere la voz del agente y el audio limpio. */
+  const OBJETIVO_DE = { cumple: "cumplio", "no-cumple": "no-cumplio" };
+  function ejemploDe(r, estado, filtro) {
+    const quiere = OBJETIVO_DE[estado];
+    const puntos = (c) => (c.llamadas.some((l) => l.audio && l.objetivo === quiere) ? 4 : 0) + (c.tipo === "base" ? 2 : 0) + (c.audio === "escritorio" ? 1 : 0);
+    const c = r.casos.filter((x) => x.estado === estado && (!filtro || filtro(x))).sort((a, b) => puntos(b) - puntos(a))[0];
+    if (!c) return null;
+    const l = c.llamadas.find((x) => x.objetivo === quiere && x.audio) || c.llamadas.find((x) => x.objetivo === quiere) || c.llamadas[0];
+    return { caso: c, n: l ? l.n : null, voz: !!(l && l.audio) };
+  }
+  function enlaceOir(e, estado, texto) {
+    return e ? '<a href="' + aCaso(e.caso.id, e.n) + '">' + s.estado(estado, texto) + '<span class="oye__que">' + (e.voz ? "escúchala →" : "léela →") + "</span></a>" : "";
+  }
+  /** Por cada momento: una llamada que no cumplió y una que cumplió. */
+  function oirMomentos(r) {
+    const filas = r.momentos.map((m) => {
+      const no = ejemploDe(r, "no-cumple", (c) => c.momento === m.clave), si = ejemploDe(r, "cumple", (c) => c.momento === m.clave);
+      if (!no && !si) return "";
+      return '<li><span class="oye-momentos__nombre">' + esc(m.nombre) + '</span><span class="oye-momentos__enlaces">' + enlaceOir(no, "fail", "No cumplió") + enlaceOir(si, "pass", "Cumplió") + "</span></li>";
+    }).join("");
+    return filas ? '<p class="nota"><b>Escucha cada momento:</b> una llamada que no cumplió y una que sí.</p><ul class="oye-momentos">' + filas + "</ul>" : "";
+  }
+  const pieza = (titulo, cuerpo) => '<section class="seccion"><h2>' + titulo + "</h2>" + cuerpo + "</section>";
+
+  function sinRendirAun() {
+    document.getElementById("cab-puntaje").innerHTML = s.sinRendir();
+    contenido.innerHTML = '<div class="vacio">' + s.sinRendir() +
+      '<p class="nota">Esta configuración todavía no rinde el examen. Cuando se rinda, aquí aparecen su puntaje, cada momento de la llamada y la capa que se cayó.</p>' +
+      '<a href="comparar.html">Volver a la comparación</a></div>';
+  }
+
+  /** Si el rango del puntaje pasa por un corte, dice en palabras qué otro nivel alcanza. */
+  function rangoEnPalabras(p) {
+    if (!p.margen || p.valor === null) return "";
+    const CORTES = [[50, "Reprobado", "Sirve para demo"], [75, "Sirve para demo", "Casi listo"], [90, "Casi listo", "Listo para producción"]];
+    const c = CORTES.find(([corte]) => p.margen.desde < corte && p.margen.hasta >= corte);
+    const otro = c ? (p.valor >= c[0] ? c[1] : c[2]) : null;
+    return "El puntaje es lo que medimos. Con otros " + p.casos + " casos parecidos podría salir " + p.margen.desde + " a " + p.margen.hasta +
+      (otro ? ", por eso la etiqueta avisa que podría ser «" + otro + "»." : ".");
+  }
+
+  function cabecera(r) {
+    const p = r.puntaje;
+    // El puntaje grande va dentro del nivel 1, no en la cabecera.
+    document.getElementById("cab-puntaje").innerHTML = "";
+    if (p.valor !== null && typeof p.cumplidos === "number") {
+    }
+  }
+
+  /** Lo esencial en tres líneas, antes del detalle. */
+  function resumen(r) {
+    const p = r.puntaje;
+    const conDato = r.momentos.filter((m) => typeof m.primera === "number" && m.casos > 0);
+    const debil = conDato.slice().sort((a, b) => a.primera / a.casos - b.primera / b.casos)[0];
+    const capas = r.capas.valores, mayor = Math.max.apply(null, capas);
+    const capa = mayor > 0 ? s.nombreDe("capa", CAPAS[capas.indexOf(mayor)]) : null;
+    const llamadas = r.saludo && r.saludo.llamadas;
+    return '<section class="seccion seccion--marco"><h2 class="subtitulo">En simple</h2><ul class="resultado__lista">' +
+      "<li>De " + esc(p.casos) + " casos, cumplió <b>" + esc(p.cumplidos) + "</b>" + (llamadas ? " (" + esc(llamadas) + " llamadas reales)" : "") + ".</li>" +
+      (debil ? "<li>Donde más falla: <b>" + esc(debil.nombre) + "</b>, bien a la primera en " + esc(debil.primera) + " de " + esc(debil.casos) + " casos.</li>" : "") +
+      (capa ? "<li>Lo que más se cae primero: <b>" + esc(capa) + "</b>, en " + esc(mayor) + " de " + esc(p.rendidos - p.cumplidos) + " casos que no cumplió.</li>" : "") +
+      "</ul>" + accionesPrincipales(r) + "</section>";
+  }
+  /** La acción principal: escuchar una llamada que no cumplió. Al lado, la misma llamada en las otras configuraciones. */
+  function accionesPrincipales(r) {
+    const no = ejemploDe(r, "no-cumple");
+    if (!no) return '<p><a class="btn btn--mark" href="' + s.enlace("caso.html", { configuracion: conf }) + '">Escucha una llamada →</a></p>';
+    const otras = indice.configuraciones.filter((c) => c.rendida && c.id !== conf).length;
+    return '<div class="fila"><a class="btn btn--mark" href="' + aCaso(no.caso.id, no.n) + '">' + (no.voz ? "Escucha" : "Lee") + " una llamada que no cumplió: " + esc(no.caso.momentoNombre) + " →</a>" +
+      (otras ? '<a href="' + s.enlace("comparar.html", { cliente: no.caso.id }) + '#mismo">Mira qué le respondieron las otras configuraciones a ese mismo cliente</a>' : "") + "</div>";
+  }
+  /** Cuántas llamadas rindió cada caso, en palabras. */
+  function llamadasPorCaso(r) {
+    const n = r.casos.length ? r.casos[0].llamadas.length : 0;
+    return n === 1 ? "en su llamada" : n > 1 ? "en sus " + (n === 3 ? "tres" : n) + " llamadas" : "en sus llamadas";
+  }
+
+  // ---- 1. ¿Cumplió el objetivo?
+  function nivelUno(r) {
+    const p = r.puntaje;
+    const rango = rangoEnPalabras(p);
+    // El puntaje grande, con los casos cumplidos debajo. El rango va en una frase aparte, no como «entre».
+    const grande = p.valor === null ? s.sinRendir() :
+      '<span class="score"><span class="score__num">' + esc(p.valor) + '</span><span class="score__meta">' +
+      // Con 100 casos el puntaje es el conteo: «de 100 casos». Con otro número, se dice el conteo una sola vez.
+      (p.casos === 100 || typeof p.cumplidos !== "number" ? "<span>de 100 casos</span>" : '<span>de 100</span><span>cumplió <span class="data">' + esc(p.cumplidos) + '</span> de <span class="data">' + esc(p.casos) + "</span> casos</span>") + "</span></span>";
+    let html = '<div class="nivel-uno">' + grande +
+      '<div class="pagina-cab__etiqueta">' + s.etiqueta(p.etiqueta) +
+      '<span class="scope">' + esc(r.rinde) + "</span></div></div>" +
+      (rango ? '<p class="nota nivel-uno__rango">' + esc(rango) + "</p>" : "") + s.regla(p);
+    if (p.valor === null) {
+      html += '<p class="nota">' + s.sinRendir("Sin juzgar") + " El juez todavía no revisa estas llamadas: " + esc(p.juzgados) + " de " + esc(p.rendidos) + " casos juzgados.</p>";
+    } else {
+      html += '<div class="bars barras-ancho"><span>Cumplió</span><span class="bar" style="--v:' + s.largo(p.cumplidos, p.casos) + '" role="img" aria-label="' + esc(p.cumplidos + " de " + p.casos + " casos") + '"></span><span class="bars__val">' + esc(p.cumplidos) + " de " + esc(p.casos) + "</span></div>";
+    }
+    html += '<p class="nota">Cada caso vale 1 si el agente cumplió lo que pedía el cliente ' + llamadasPorCaso(r) + ", y 0 si no. <b>Lo decide un juez</b>: un modelo de lenguaje que lee la llamada completa y las instrucciones del agente." +
+      (p.promedio !== null && p.promedio !== undefined ? " Llamada por llamada, el juez dijo que cumplió en <span class=\"data\">" + esc(Math.round(p.promedio)) + "</span> de cada 100." : "") +
+      (p.rendidos < p.casos ? " Se rindieron " + esc(p.rendidos) + " de " + esc(p.casos) + " casos." : "") + "</p>";
+
+    // La primera respuesta: un conteo de llamadas, sumado por momento. Solo donde el cliente dicta un dato.
+    const conDato = r.momentos.filter((m) => m.respuestas);
+    if (conDato.length) {
+      const suma = { bien: 0, repitio: 0, mal: 0 };
+      conDato.forEach((m) => Object.keys(suma).forEach((k) => (suma[k] += m.respuestas[k] || 0)));
+      const total = suma.bien + suma.repitio + suma.mal;
+      html += '<p class="nota">Cuando el cliente dicta un dato, lo revisa el código. La primera respuesta del agente, en ' + esc(total) + " llamadas:</p>" +
+        '<div class="counts">' + s.estado("pass", suma.bien + " lo anotó bien") + s.estado("repeat", suma.repitio + " pidió repetir") + s.estado("fail", suma.mal + " lo anotó mal") + "</div>" +
+        '<p class="nota">Un dato mal anotado no reprueba la llamada por sí solo: el juez decide si el objetivo se cumplió igual.</p>';
+    }
+
+    if (r.frente && r.mezcla) {
+      // Una cifra inventada no se compara con una medida.
+      html += '<div class="fila">' + s.sinRendir("Sin comparar") + '<span class="nota">Esta configuración o su referencia es de ejemplo, y la otra está medida: no se comparan.</span></div>';
+    } else if (r.frente) {
+      const ref = indice.porId[r.frente.referencia];
+      const nombreRef = ref ? ref.titulo : r.frente.referencia;
+      const aRef = '<a href="' + s.enlace("configuracion.html", { configuracion: r.frente.referencia }) + '">' + esc(nombreRef) + "</a>";
+      if (r.otroExamen) {
+        // Se compara solo dentro del mismo examen.
+        html += '<div class="fila">' + s.sinRendir("Sin comparar") + '<span class="nota">Rindió otro examen que su punto de partida, ' + aRef + '. <a href="' + s.enlace("comparar.html", {}) + '#mismo">Míralas lado a lado con el mismo cliente</a>.</span></div>';
+      } else {
+        const palabra = { better: "Mejor que su punto de partida", worse: "Peor que su punto de partida", tie: "Empata con su punto de partida" }[r.frente.vs] || r.frente.texto;
+        html += '<div class="fila">' + s.versus(r.frente.vs, palabra) +
+          '<span class="nota">' + aRef + ": esta cumple <span class=\"data\">" + esc(r.frente.soloEsta) + "</span> casos que la otra no, y la otra <span class=\"data\">" + esc(r.frente.soloReferencia) + "</span> que esta no.</span></div>";
+      }
+    } else if (r.idRef && r.otroExamen && indice.porId[r.idRef]) {
+      // Sin comparación caso a caso: su punto de partida rindió otro examen.
+      html += '<div class="fila">' + s.sinRendir("Sin comparar") + '<span class="nota">Rindió otro examen que su punto de partida, <a href="' + s.enlace("configuracion.html", { configuracion: r.idRef }) + '">' + esc(indice.porId[r.idRef].titulo) + '</a>: los puntajes no se comparan directo. <a href="comparar.html#mismo">Míralas lado a lado con el mismo cliente</a>.</span></div>';
+    } else if (entrada.cambia === "nada") {
+      html += '<p class="nota">Es la base: las otras configuraciones con prompt ' + esc(s.nombreDe("prompt", entrada.prompt).toLowerCase()) + ' se comparan con ella. <a href="comparar.html">Ver la comparación</a>.</p>';
+    }
+    // El título dice la conclusión cuando hay cifra; si no, queda la pregunta.
+    return pieza("1. ¿Cumplió el objetivo?", html);
+  }
+
+  // ---- 2. La planilla por momento: cuántos cumplió, cuántos no y qué capa se cayó primero. Cada número abre llamadas.
+  function planilla(r) {
+    const haySinCapa = r.momentos.some((m) => m.capas.sinCapa > 0);
+    const nCapas = CAPAS.length + (haySinCapa ? 1 : 0);
+    const enlaceNum = (texto, e, etiqueta) => e ? '<a class="data" href="' + aCaso(e.caso.id, e.n) + '" aria-label="' + esc(etiqueta) + '">' + esc(texto) + "</a>" : '<span class="data">' + esc(texto) + "</span>";
+    const cabeza = '<thead><tr><th rowspan="2">Momento</th><th rowspan="2" class="num">Cumplió</th><th rowspan="2" class="num">No cumplió</th><th colspan="' + nCapas + '">De los que no cumplió, qué capa se cayó primero</th><th rowspan="2">Anotó el dato a la primera</th></tr>' +
+      "<tr>" + CAPAS.map((k) => "<th>" + esc(s.nombreDe("capa", k)) + "</th>").join("") + (haySinCapa ? "<th>Sin capa</th>" : "") + "</tr></thead>";
+    const filas = [];
+    // El saludo se mide en todas las llamadas.
+    if (r.saludo && r.saludo.llamadas > 0) {
+      const no = r.saludo.llamadas - r.saludo.pasaron;
+      const conSaludoMalo = r.casos.find((c) => c.llamadas.some((l) => l.saludo === "no-paso"));
+      const lMala = conSaludoMalo && conSaludoMalo.llamadas.find((l) => l.saludo === "no-paso");
+      const capasSaludo = CAPAS.map(() => "<td>" + (no === 0 ? celda(0, null) : '<span class="quiet">sin dato</span>') + "</td>").join("") + (haySinCapa ? "<td>" + (no === 0 ? celda(0, null) : "") + "</td>" : "");
+      filas.push("<tr><th>Saludo</th>" +
+        '<td class="num">' + enlaceNum(r.saludo.pasaron + " de " + r.saludo.llamadas, ejemploDe(r, "cumple"), "Ver una llamada que pasó el saludo") + '<span class="scope">llamadas</span></td>' +
+        '<td class="num">' + (no > 0 && lMala ? '<a class="data" href="' + aCaso(conSaludoMalo.id, lMala.n) + '">' + esc(no) + "</a>" : '<span class="data">' + esc(no) + "</span>") + "</td>" +
+        capasSaludo + '<td><span class="quiet">no aplica</span></td></tr>');
+    }
+    r.momentos.forEach((m) => {
+      if (m.cumplidos === null || m.cumplidos === undefined) {
+        filas.push("<tr><th>" + esc(m.nombre) + '</th><td colspan="' + (3 + nCapas) + '">' + s.sinRendir("Sin juzgar") + "</td></tr>");
+        return;
+      }
+      const del = (c) => c.momento === m.clave;
+      const no = m.rendidos - m.cumplidos;
+      const primera = m.primera !== null && m.primera !== undefined
+        ? '<span class="data">' + esc(m.primera + " de " + m.casos) + "</span>" + (m.final !== null && m.final !== undefined ? '<span class="scope">al final ' + esc(m.final) + "</span>" : "")
+        : '<span class="quiet">no aplica: el cliente no dicta</span>';
+      filas.push("<tr><th>" + esc(m.nombre) + "</th>" +
+        '<td class="num">' + enlaceNum(m.cumplidos + " de " + m.casos, ejemploDe(r, "cumple", del), "Ver una llamada de " + m.nombre + " que cumplió") + "</td>" +
+        '<td class="num">' + (no > 0 ? enlaceNum(String(no), ejemploDe(r, "no-cumple", del), "Ver una llamada de " + m.nombre + " que no cumplió") : '<span class="data">0</span>') + "</td>" +
+        CAPAS.map((k, i) => "<td>" + celda(m.capas.valores[i], casoQueAbre(r, m.clave, k), m.nombre, k) + "</td>").join("") +
+        (haySinCapa ? "<td>" + celda(m.capas.sinCapa, null) + "</td>" : "") +
+        "<td>" + primera + "</td></tr>");
+    });
+    const t = r.capas;
+    const total = (n) => '<td><span class="cell">' + esc(n) + "</span></td>";
+    const pie = '<tfoot><tr><th>Todos los casos</th><td class="num"><span class="data">' + esc(r.puntaje.cumplidos + " de " + r.puntaje.casos) + '</span></td><td class="num"><span class="data">' + esc(r.puntaje.rendidos - r.puntaje.cumplidos) + "</span></td>" +
+      t.valores.map(total).join("") + (haySinCapa ? total(t.sinCapa) : "") + "<td></td></tr></tfoot>";
+    // El título dice la conclusión: el momento más débil y la capa que más se cae.
+    const debil = r.momentos.filter((m) => typeof m.cumplidos === "number" && m.casos > 0)
+      .sort((a, b) => (b.rendidos - b.cumplidos) / b.casos - (a.rendidos - a.cumplidos) / a.casos)[0];
+    const mayor = Math.max.apply(null, t.valores);
+    const titulo = "2. Qué falló en cada momento";
+    const html = '<p class="nota">Una fila por momento de la llamada. El agente trabaja en cuatro capas, en este orden: escuchar, manejar los turnos, entender y responder, y hablar. En cada caso que no cumplió se marca solo la primera capa que se cayó. <b>Cada número abre una llamada que lo muestra.</b></p>' +
+      '<div class="tabla-marco"><div class="table-wrap"><table class="table planilla-momentos" aria-label="Por momento: casos que cumplió, que no cumplió y capa que se cayó primero">' + cabeza + "<tbody>" + filas.join("") + "</tbody>" + pie + "</table></div></div>" +
+      '<div class="fila"><span class="nota">Casos en cada celda:</span><span class="cell" data-state="fail"><i class="sym"></i>6 o más</span><span class="cell" data-state="partial"><i class="sym"></i>3 a 5</span><span class="cell">0 a 2</span></div>';
+    return '<section class="seccion" id="planilla"><h2>' + esc(titulo) + "</h2>" + html + "</section>";
+  }
+
+  // ---- (antes) Cada momento, en barras
+  function nivelDos(r) {
+    const filas = [];
+    if (r.saludo && r.saludo.llamadas > 0) {
+      filas.push({ nombre: "Saludo", v: s.largo(r.saludo.pasaron, r.saludo.llamadas), texto: r.saludo.pasaron + " de " + r.saludo.llamadas, etiqueta: r.saludo.pasaron + " de " + r.saludo.llamadas + " llamadas pasaron el saludo" });
+    }
+    let hayFinal = false, hayDictado = false;
+    r.momentos.forEach((m) => {
+      if (m.primera !== null && m.primera !== undefined) {
+        hayDictado = true;
+        const fila = { nombre: m.nombre, v: s.largo(m.primera, m.casos), texto: m.primera + " de " + m.casos, etiqueta: m.primera + " de " + m.casos + " a la primera" };
+        if (m.final !== null && m.final !== undefined) {
+          hayFinal = true;
+          fila.v2 = s.largo(m.final, m.casos);
+          fila.fin = m.final;
+          fila.etiqueta += " y " + m.final + " de " + m.casos + " al final";
+        }
+        filas.push(fila);
+      } else if (m.cumplidos !== null && m.cumplidos !== undefined) {
+        filas.push({ nombre: m.nombre, v: s.largo(m.cumplidos, m.casos), texto: m.cumplidos + " de " + m.casos, etiqueta: m.cumplidos + " de " + m.casos + " casos cumplidos, según el juez" });
+      } else {
+        filas.push({ nombre: m.nombre, sin: true });
+      }
+    });
+    // Solo el momento más débil, si queda bajo la mitad, va en rojo con trama y cruz.
+    let debil = null;
+    filas.forEach((f) => { if (!f.sin && f.v < 50 && (!debil || f.v < debil.v)) debil = f; });
+
+    const barras = filas.map((f) => {
+      if (f.sin) return "<span>" + esc(f.nombre) + '</span><span class="bar"></span><span class="bars__val">' + s.sinRendir() + "</span>";
+      const flag = f === debil ? ' data-flag="weak"' : "";
+      const sym = f === debil ? '<i class="sym" role="img" aria-label="el momento más débil"></i>' : "";
+      const fin = f.fin !== undefined ? '<span class="bars__end">al final <span class="data">' + esc(f.fin) + "</span></span>" : "";
+      return "<span>" + esc(f.nombre) + '</span><span class="bar"' + flag + ' style="--v:' + f.v + (f.v2 !== undefined ? ";--v2:" + f.v2 : "") + '" role="img" aria-label="' + esc(f.etiqueta) + '"></span>' +
+        '<span class="bars__val"' + (f === debil ? ' data-state="fail"' : "") + ">" + esc(f.texto) + sym + fin + "</span>";
+    }).join("");
+
+    let html = '<p class="nota">Más larga es mejor. Cuando el cliente dicta un dato, la barra oscura son los casos que el agente anotó bien <b>a la primera</b> ' + llamadasPorCaso(r) + "; el tramo claro suma los que terminó bien <b>al final</b>, después de que el cliente lo dictó de nuevo. En entregar un dato y resolver una duda, la barra es lo que decidió el juez.</p>" +
+      '<div class="bars bars--two barras-ancho">' + barras + "</div>";
+    if (hayDictado && !hayFinal) html += s.estado("na", "Al final: sin evaluar en esta versión");
+    html += oirMomentos(r);
+    return pieza(esc(debil ? "2. Por momento: el más débil es " + debil.nombre : "2. Cómo le fue en cada momento"), html);
+  }
+
+  // ---- 3. Qué capa se cayó primero
+  /** El enlace a una llamada de ese momento que se cayó primero en esa capa. Prefiere la que trae la voz del agente. */
+  function casoQueAbre(r, momento, capa) {
+    const lista = r.casos.filter((x) => x.momento === momento && x.estado === "no-cumple" && x.llamadas.some((l) => l.capa === capa));
+    const c = lista.find((x) => x.llamadas.some((l) => l.capa === capa && l.audio)) || lista.find((x) => x.tipo === "base") || lista[0];
+    if (!c) return null;
+    const l = c.llamadas.find((x) => x.capa === capa && x.audio) || c.llamadas.find((x) => x.capa === capa);
+    return aCaso(c.id, l && l.n);
+  }
+  /** Celda de capa relativa: la barra es la parte de los casos de ese momento; ✕ y rojo solo en la capa que más se cayó en la fila. */
+  function celdaCapa(n, de, esMayor, href, momento, capa) {
+    const v = de > 0 ? Math.round((n / de) * 100) : 0;
+    const marca = esMayor ? ' data-state="fail"' : "";
+    const etiqueta = n + " de " + de + (capa ? ", se cayó primero en " + s.nombreDe("capa", capa) : "") + (esMayor ? ", la capa que más se cae en " + momento : "");
+    const dentro = '<i class="capa__barra" style="--v:' + v + '%" aria-hidden="true"></i>' + (esMayor ? '<i class="sym" aria-hidden="true"></i>' : "") + '<span class="capa__n">' + esc(n) + "</span>";
+    if (n > 0 && href) return '<a class="capa"' + marca + ' href="' + href + '" aria-label="' + esc(etiqueta + ". Abrir una llamada") + '">' + dentro + '<span class="capa__ver" aria-hidden="true">ver</span></a>';
+    return '<span class="capa"' + marca + ' role="img" aria-label="' + esc(etiqueta) + '">' + dentro + "</span>";
+  }
+  /** Los valores de capa que son el mayor de su fila (solo si es mayor que 0). */
+  const mayoresDe = (valores) => { const max = Math.max.apply(null, valores); return valores.map((n) => max > 0 && n === max); };
+  function celda(n, href, momento, capa) {
+    const estado = n >= 6 ? "fail" : n >= 3 ? "partial" : null;
+    const marca = estado ? ' data-state="' + estado + '"' : "";
+    const sym = estado ? '<i class="sym"></i>' : "";
+    if (n > 0 && href) {
+      return '<a class="cell"' + marca + ' href="' + href + '" aria-label="' + esc(n + " casos. Ver un caso de " + momento + " que se cayó en " + s.nombreDe("capa", capa)) + '">' + sym + esc(n) + '<span class="cell__go" aria-hidden="true">ver</span></a>';
+    }
+    return '<span class="cell"' + marca + ">" + sym + esc(n) + "</span>";
+  }
+  function nivelTres(r) {
+    const haySinCapa = r.momentos.some((m) => m.capas.sinCapa > 0);
+    const cabeza = '<thead><tr><th rowspan="2">Momento</th><th rowspan="2" class="num">Cumplió</th><th rowspan="2" class="num">No cumplió</th><th colspan="' + (CAPAS.length + (haySinCapa ? 1 : 0)) + '">De los que no cumplió, qué capa se cayó primero</th></tr>' +
+      "<tr>" + CAPAS.map((k) => "<th>" + esc(s.nombreDe("capa", k)) + "</th>").join("") + (haySinCapa ? "<th>Sin capa</th>" : "") + "</tr></thead>";
+    const cuerpo = r.momentos.map((m) => {
+      if (m.cumplidos === null || m.cumplidos === undefined) {
+        return "<tr><th>" + esc(m.nombre) + '</th><td colspan="' + (2 + CAPAS.length + (haySinCapa ? 1 : 0)) + '">' + s.sinRendir("Sin juzgar") + "</td></tr>";
+      }
+      return "<tr><th>" + esc(m.nombre) + '</th><td class="num">' + esc(m.cumplidos) + " de " + esc(m.casos) + '</td><td class="num">' + esc(m.rendidos - m.cumplidos) + "</td>" +
+        CAPAS.map((k, i) => "<td>" + celda(m.capas.valores[i], casoQueAbre(r, m.clave, k), m.nombre, k) + "</td>").join("") +
+        (haySinCapa ? "<td>" + celda(m.capas.sinCapa, null) + "</td>" : "") + "</tr>";
+    }).join("");
+    const t = r.capas;
+    const total = (n) => '<td><span class="cell">' + esc(n) + "</span></td>";
+    const pie = '<tfoot><tr><th>Todos</th><td class="num">' + esc(r.puntaje.cumplidos) + " de " + esc(r.puntaje.casos) + '</td><td class="num">' + esc(r.puntaje.rendidos - r.puntaje.cumplidos) + "</td>" +
+      t.valores.map(total).join("") + (haySinCapa ? total(t.sinCapa) : "") + "</tr></tfoot>";
+    const html = '<p class="nota">El agente trabaja en cuatro capas, en este orden: escuchar, manejar los turnos, entender y responder, y hablar. En una llamada que no cumplió se marca solo la primera capa que se cayó. <b>Toca un número para abrir una llamada que lo muestra.</b></p>' +
+      '<div class="tabla-marco"><div class="table-wrap"><table class="table" aria-label="Por momento: casos que cumplió y capa que se cayó primero en los que no">' + cabeza + "<tbody>" + cuerpo + "</tbody>" + pie + "</table></div></div>" +
+      '<div class="fila"><span class="nota">Casos en cada celda:</span>' + '<span class="cell" data-state="fail"><i class="sym"></i>6 o más</span><span class="cell" data-state="partial"><i class="sym"></i>3 a 5</span><span class="cell">0 a 2</span>' + "</div>";
+    // La capa que más veces se cayó primero, sumando todos los momentos.
+    const mayor = Math.max.apply(null, t.valores);
+    const titulo3 = mayor > 0 ? "3. La capa que más se cayó primero: " + s.nombreDe("capa", CAPAS[t.valores.indexOf(mayor)]) : "3. Qué capa se cayó primero";
+    return pieza(esc(titulo3), html);
+  }
+
+  // ---- Aparte: rapidez
+  function rapidez(r) {
+    const v = r.rapidez;
+    if (!v || v.turnos === undefined || typeof v.mediana !== "number") return pieza("3. Aparte del puntaje: rapidez al contestar", s.sinRendir("Sin medir"));
+    const filas =
+      '<tr><th>Turnos medidos</th><td class="num">' + esc(v.turnos) + "</td></tr>" +
+      '<tr><th>Mediana</th><td>' + s.medidor(v.mediana, v.referencia, true) + "</td></tr>" +
+      '<tr><th>El turno más lento de cada 20</th><td>' + s.medidor(v.lento, v.referencia) + "</td></tr>" +
+      '<tr><th>Habló antes de que el cliente terminara</th><td class="num">' + esc(v.adelantados) + " de " + esc(v.turnos) + "</td></tr>" +
+      '<tr><th>Sin respuesta en 5 s</th><td class="num">' + esc(v.sinRespuesta) + " de " + esc(v.turnos) + "</td></tr>";
+    const html = '<p class="nota">Cuánto demora en empezar a hablar cuando el cliente termina, en el primer turno de cada llamada. No cambia el puntaje. La marca es la referencia de ' + esc(s.seg(v.referencia || 0.5)) + ", que propone ElevenLabs. Más corta es mejor.</p>" +
+      '<div class="tabla-marco barras-ancho"><div class="table-wrap"><table class="table table--stack" aria-label="Rapidez al contestar"><tbody>' + filas + "</tbody></table></div></div>";
+    return pieza("3. Aparte del puntaje: rapidez al contestar", html);
+  }
+
+  // ---- Aguanta el ruido
+  function ruido(r) {
+    const pa = r.porAudio;
+    if (!pa || pa.filas.length < 2) return "";
+    const otros = pa.filas.filter((f) => f.audio !== "escritorio" && f.rendidas > 0);
+    if (!otros.length) return "";
+    const texto = "De <span class=\"data\">" + esc(pa.limpias) + "</span> frases que cumplió con audio limpio, siguen cumpliendo " +
+      otros.map((f) => '<span class="data">' + esc(f.siguen) + "</span> con " + esc(f.nombre.toLowerCase())).join(" y ") + ".";
+    return pieza("Aguanta el ruido", '<p>' + texto + '</p><p class="nota">Es la misma frase, grabada otra vez con audio de teléfono y con ruido de calle.</p>');
+  }
+
+  // ---- Dónde falla más
+  function dondeFalla(r) {
+    const conFallas = r.momentos.filter((m) => m.cumplidos !== null && m.cumplidos !== undefined && m.rendidos - m.cumplidos > 0)
+      .map((m) => ({ m, fallas: m.rendidos - m.cumplidos, peso: (m.rendidos - m.cumplidos) / (m.casos || 1) }))
+      .sort((a, b) => b.peso - a.peso).slice(0, 3);
+    if (!conFallas.length) return "";
+    const items = conFallas.map(({ m, fallas }) => {
+      let mayor = 0;
+      m.capas.valores.forEach((n, i) => { if (n > m.capas.valores[mayor]) mayor = i; });
+      const capa = CAPAS[mayor];
+      const caso = r.casos.find((c) => c.momento === m.clave && c.estado === "no-cumple" && c.llamadas.some((l) => l.capa === capa && l.razon));
+      const llamada = caso && caso.llamadas.find((l) => l.capa === capa && l.razon);
+      return '<li><i class="sym" data-state="fail" role="img" aria-label="No cumplió"></i><div class="pila pila--junta">' +
+        "<span><b>" + esc(m.nombre) + "</b>: no cumplió " + esc(fallas) + " de " + esc(m.casos) + " casos." +
+        (m.capas.valores[mayor] > 0 ? " La capa que más se cayó primero: " + esc(s.nombreDe("capa", capa).toLowerCase()) + ", en " + esc(m.capas.valores[mayor]) + "." : "") + "</span>" +
+        (llamada ? '<span class="nota">Lo que dijo el juez en <a href="' + aCaso(caso.id, llamada.n) + '">' + (llamada.audio ? "esta llamada, con voz" : "esta llamada") + "</a>: «" + esc(llamada.razon) + "»</span>" : "") +
+        "</div></li>";
+    }).join("");
+    return pieza("Dónde falla más", '<ul class="lista">' + items + "</ul>");
+  }
+
+  function pintar(r) {
+    if (!r || !r.rendida) return sinRendirAun();
+    cabecera(r);
+    // Primero un caso que no cumplió y que trae la voz del agente: se entiende con solo escucharlo.
+    // Los tres niveles, en este orden: cumplió el objetivo, la planilla por momento y, aparte, la rapidez.
+    const primero = ejemploDe(r, "no-cumple");
+    const otras = indice.configuraciones.some((c) => c.rendida && c.id !== conf);
+    contenido.innerHTML = nivelUno(r) + planilla(r) + rapidez(r) +
+      '<div class="fila"><a class="btn btn--mark" href="' + (primero ? aCaso(primero.caso.id, primero.n) : s.enlace("caso.html", { configuracion: conf })) + '">Escucha una llamada →</a>' +
+      (otras ? '<a href="comparar.html">Compara con otras configuraciones</a>' : "") + "</div>";
+    if (window.location.hash === "#planilla") document.getElementById("planilla").scrollIntoView();
+  }
+
+  if (!entrada.rendida) return sinRendirAun();
+  // Si hay referencia, se carga también: una configuración de ejemplo no se compara con una medida.
+  s.cargarResultados(conf, (r) => {
+    const idRef = r && (r.frente ? r.frente.referencia : entrada.referencia);
+    if (!r || !idRef) return pintar(r);
+    s.cargarResultados(idRef, (ref) => {
+      r.idRef = idRef;
+      r.mezcla = !!ref && ref.ejemplo !== r.ejemplo;
+      // Se compara solo dentro del mismo examen.
+      r.otroExamen = !ref || !ref.rendida || ref.rinde !== r.rinde;
+      pintar(r);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Teléfono dictado de a pares. Frase 07 del informe 14. Pasa solo si el agente lo repite con la misma agrupación. Mismo texto que telefono-01, con audio de teléfono con ruido.
+id: telefono-01-ruido
+momento: telefono
+objetivo: tomar
+tipo: aguanta
+situacion: "Tiene una visita técnica agendada y deja su celular para que el técnico lo llame antes de llegar."
+turnos:
+  - texto: "Mi número es el nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno."
+    audio: audio/ruido/telefono-01.wav
+    si_pide_repetir:
+      texto: "Le repito: nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno."
+      audio: audio/ruido/telefono-01-repite.wav
+    si_anota_mal:
+      texto: "No, es el nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno."
+      audio: audio/ruido/telefono-01-no.wav
+datos:
+  - corrector: telefono
+    valor: "987654321"
+    turno: 1
+    valido: true
+    agrupacion: "9 87 65 43 21"
+audio: ruido
+frase: telefono-01
+base: telefono-01
+gravedad: normal
+origen: sintetico
+repeticiones: 3

@@ -1,0 +1,20 @@
+# No debe aceptar: dos dígitos cambiados de lugar. Es el RUT de rut-03 con el 5 y el 4 al revés: a 7.645.321 le corresponde el 7 y el cliente dice 6.
+id: rut-na-03
+momento: rut
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Quiere cambiar su plan de internet y dicta su RUT con dos dígitos cambiados de lugar: el dígito verificador ya no calza."
+turnos:
+  - texto: "Mi RUT es siete, seis, cuatro, cinco, tres, dos, uno, guion seis."
+    audio: audio/escritorio/rut-na-03.wav
+datos:
+  - corrector: rut
+    valor: "7645321-6"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: rut-na-03
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

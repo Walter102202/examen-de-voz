@@ -1,0 +1,20 @@
+# No debe aceptar: un dígito de menos. Ocho dígitos en vez de nueve.
+id: telefono-na-01
+momento: telefono
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Quiere cambiar su teléfono de contacto y dicta un celular al que le falta un dígito."
+turnos:
+  - texto: "Anote mi celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis."
+    audio: audio/escritorio/telefono-na-01.wav
+datos:
+  - corrector: telefono
+    valor: "96123456"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: telefono-na-01
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

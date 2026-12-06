@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-nombre-ruido",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 13040,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "09-nombre.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 533,
+      "dur_ms": 8591.375,
+      "fin_voz_ms": 8210.375,
+      "transcrito": "Mi nombre es Ignacio Yáñez Etcheverry. Etcheverry se escribe con E-T-C-H-E-V-E-R-R-Y.",
+      "respuesta": "Perfecto, anoto su nombre como Ignacio Yáñez Etcheverry, con Etcheverry deletreado E, T, C, H, E, V, E, R, R, Y. ¿Está correcto?",
+      "primer_audio_t_ms": 12027,
+      "adelantado": false,
+      "rapidez_ms": 3283.625
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 532,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 533,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 533,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 8591.375
+      }
+    },
+    {
+      "t_ms": 9144,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 8611
+      }
+    },
+    {
+      "t_ms": 12026,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi nombre es Ignacio Yáñez Etcheverry. Etcheverry se escribe con E-T-C-H-E-V-E-R-R-Y.",
+      "detalle": {
+        "t_audio_ms": 11493
+      }
+    },
+    {
+      "t_ms": 12027,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 11494
+      }
+    },
+    {
+      "t_ms": 12037,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 11504
+      }
+    },
+    {
+      "t_ms": 12042,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 11509
+      }
+    },
+    {
+      "t_ms": 12052,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Perfecto, anoto su nombre como Ignacio Yáñez Etcheverry, con Etcheverry deletreado E, T, C, H, E, V, E, R, R, Y. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 11519
+      }
+    },
+    {
+      "t_ms": 12061,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 11528
+      }
+    },
+    {
+      "t_ms": 12069,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 11536
+      }
+    },
+    {
+      "t_ms": 12156,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 11623
+      }
+    },
+    {
+      "t_ms": 12255,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11722
+      }
+    },
+    {
+      "t_ms": 12266,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 11733
+      }
+    },
+    {
+      "t_ms": 12358,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11825
+      }
+    },
+    {
+      "t_ms": 12392,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 521,
+      "detalle": {
+        "t_audio_ms": 11859
+      }
+    },
+    {
+      "t_ms": 12501,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11968
+      }
+    },
+    {
+      "t_ms": 12509,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 11976
+      }
+    },
+    {
+      "t_ms": 12606,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 12073
+      }
+    },
+    {
+      "t_ms": 12667,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 12134
+      }
+    },
+    {
+      "t_ms": 12728,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 12195
+      }
+    },
+    {
+      "t_ms": 12806,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 12273
+      }
+    },
+    {
+      "t_ms": 12894,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 12361
+      }
+    },
+    {
+      "t_ms": 12940,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 12407
+      }
+    },
+    {
+      "t_ms": 13027,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 12494
+      }
+    },
+    {
+      "t_ms": 13116,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 1042,
+      "detalle": {
+        "t_audio_ms": 12583
+      }
+    },
+    {
+      "t_ms": 13153,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 12620
+      }
+    },
+    {
+      "t_ms": 13162,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 296,
+      "detalle": {
+        "t_audio_ms": 12629
+      }
+    },
+    {
+      "t_ms": 17252,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 16719
+      }
+    },
+    {
+      "t_ms": 17429,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 16896,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 17252
+  }
+}

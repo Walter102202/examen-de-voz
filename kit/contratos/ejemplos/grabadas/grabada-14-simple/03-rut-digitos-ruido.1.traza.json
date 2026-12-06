@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "03-rut-digitos-ruido",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 9360,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "03-rut-digitos.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 342,
+      "dur_ms": 5619.25,
+      "fin_voz_ms": 5060.25,
+      "transcrito": "Mi RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion, seis.",
+      "respuesta": "Entendido, su RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion, seis. ¿Me confirma que el dato es correcto?",
+      "primer_audio_t_ms": 7337,
+      "adelantado": false,
+      "rapidez_ms": 1934.75
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 340,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 341,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 342,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 5619.25
+      }
+    },
+    {
+      "t_ms": 6048,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 5706
+      }
+    },
+    {
+      "t_ms": 7336,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion, seis.",
+      "detalle": {
+        "t_audio_ms": 6994
+      }
+    },
+    {
+      "t_ms": 7337,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6995
+      }
+    },
+    {
+      "t_ms": 7342,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7000
+      }
+    },
+    {
+      "t_ms": 7350,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 7008
+      }
+    },
+    {
+      "t_ms": 7353,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7011
+      }
+    },
+    {
+      "t_ms": 7366,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 7024
+      }
+    },
+    {
+      "t_ms": 7402,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 7060
+      }
+    },
+    {
+      "t_ms": 7450,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7108
+      }
+    },
+    {
+      "t_ms": 7538,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 7196
+      }
+    },
+    {
+      "t_ms": 7590,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7248
+      }
+    },
+    {
+      "t_ms": 7635,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 7293
+      }
+    },
+    {
+      "t_ms": 7647,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 284,
+      "detalle": {
+        "t_audio_ms": 7305
+      }
+    },
+    {
+      "t_ms": 7716,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 7374
+      }
+    },
+    {
+      "t_ms": 7719,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 7377
+      }
+    },
+    {
+      "t_ms": 7765,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 7423
+      }
+    },
+    {
+      "t_ms": 7774,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7432
+      }
+    },
+    {
+      "t_ms": 7826,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7484
+      }
+    },
+    {
+      "t_ms": 7831,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 7489
+      }
+    },
+    {
+      "t_ms": 7913,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7571
+      }
+    },
+    {
+      "t_ms": 7985,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7643
+      }
+    },
+    {
+      "t_ms": 7989,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 217,
+      "detalle": {
+        "t_audio_ms": 7647
+      }
+    },
+    {
+      "t_ms": 7989,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, su RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion, seis. ¿Me confirma que el dato es correcto?",
+      "detalle": {
+        "t_audio_ms": 7647
+      }
+    },
+    {
+      "t_ms": 12054,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11712
+      }
+    },
+    {
+      "t_ms": 12232,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11890,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 12054
+  }
+}

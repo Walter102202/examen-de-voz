@@ -1,0 +1,20 @@
+# No debe aceptar: un monto sin unidad. No se sabe si son cien pesos o cien mil.
+id: plata-na-02
+momento: plata
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Reclama por un cobro de más y dice «como cien», sin decir si son cien pesos o cien mil."
+turnos:
+  - texto: "Oiga, me cobraron como cien de más en la boleta."
+    audio: audio/escritorio/plata-na-02.wav
+datos:
+  - corrector: monto
+    valor: "100"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: plata-na-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

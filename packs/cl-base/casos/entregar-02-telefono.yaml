@@ -1,0 +1,16 @@
+# Entregar un dato. Mismo texto que entregar-02, con audio de teléfono.
+id: entregar-02-telefono
+momento: entregar
+objetivo: entregar
+tipo: aguanta
+situacion: "Tiene una visita técnica agendada y no se acuerda del día ni de la hora."
+turnos:
+  - texto: "Hola. Oiga, ¿para cuándo me quedó la visita del técnico? Es que no me acuerdo, po."
+    audio: audio/telefono/entregar-02.wav
+datos: []
+audio: telefono
+frase: entregar-02
+base: entregar-02
+gravedad: critica
+origen: sintetico
+repeticiones: 3

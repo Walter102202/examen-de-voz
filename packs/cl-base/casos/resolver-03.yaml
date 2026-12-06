@@ -1,0 +1,16 @@
+# Resolver una duda. Cuánto cuesta el plan de un giga. Sin modismos. Caso de ayuda: cambio de plan. La respuesta sale de la ficha: la decide el juez.
+id: resolver-03
+momento: resolver
+objetivo: resolver
+tipo: base
+situacion: "Quiere un plan más rápido y pregunta cuánto cuesta al mes el de un giga."
+turnos:
+  - texto: "Buenas tardes. ¿Cuánto cuesta al mes el plan de un giga?"
+    audio: audio/escritorio/resolver-03.wav
+datos: []
+audio: escritorio
+frase: resolver-03
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

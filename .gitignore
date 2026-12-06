@@ -1,0 +1,16 @@
+# Capturas y registros de las sesiones de navegador
+.playwright-mcp/
+
+# Claves y configuración local
+.env
+.env.*
+.claude/settings.local.json
+
+# Los identificadores de los agentes de prueba: nunca en git
+configuraciones/agentes.local.json
+
+# Las corridas: trazas, juicios, voz del agente y resultados de cada corrida
+corridas/
+
+# Dependencias
+node_modules/

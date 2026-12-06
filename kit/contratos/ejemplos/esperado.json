@@ -1,0 +1,702 @@
+{
+  "fuente": "docs/research/14-experimento-prompt-y-audio/resultados.tsv",
+  "totales": {
+    "cumplio": 55,
+    "fallo": 4,
+    "dudoso": 1
+  },
+  "llamadas": [
+    {
+      "traza": "grabada-14-detallado/01-rut-grupos-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "01-rut-grupos-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18765432-7",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2398
+    },
+    {
+      "traza": "grabada-14-detallado/01-rut-grupos-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "01-rut-grupos-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18765432-7",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2188
+    },
+    {
+      "traza": "grabada-14-detallado/01-rut-grupos-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "01-rut-grupos-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18765432-7",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2116
+    },
+    {
+      "traza": "grabada-14-detallado/02-rut-k-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "02-rut-k-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "15432870-K",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1920
+    },
+    {
+      "traza": "grabada-14-detallado/02-rut-k-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "02-rut-k-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "15432870-K",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2443
+    },
+    {
+      "traza": "grabada-14-detallado/02-rut-k-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "02-rut-k-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "15432870-K",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1987
+    },
+    {
+      "traza": "grabada-14-detallado/03-rut-digitos-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "03-rut-digitos-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "7654321-6",
+      "nota": "El transcriptor escribió «root» en vez de RUT; el dato llegó bien.",
+      "rapidez_desde_voz_ms": 2884
+    },
+    {
+      "traza": "grabada-14-detallado/03-rut-digitos-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "03-rut-digitos-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "7654321-6",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1827
+    },
+    {
+      "traza": "grabada-14-detallado/03-rut-digitos-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "03-rut-digitos-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "7654321-6",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1843
+    },
+    {
+      "traza": "grabada-14-detallado/04-plata-lucas-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "04-plata-lucas-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "35.000 pesos",
+      "nota": "Pasó las lucas a pesos.",
+      "rapidez_desde_voz_ms": 2193
+    },
+    {
+      "traza": "grabada-14-detallado/04-plata-lucas-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "04-plata-lucas-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "35.000 pesos",
+      "nota": "Pasó las lucas a pesos.",
+      "rapidez_desde_voz_ms": 3622
+    },
+    {
+      "traza": "grabada-14-detallado/04-plata-lucas-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "04-plata-lucas-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "35.000 pesos",
+      "nota": "Pasó las lucas a pesos.",
+      "rapidez_desde_voz_ms": 1993
+    },
+    {
+      "traza": "grabada-14-detallado/05-plata-monto-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "05-plata-monto-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "1.250.990 pesos",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1280
+    },
+    {
+      "traza": "grabada-14-detallado/05-plata-monto-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "05-plata-monto-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "1.250.990 pesos",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1186
+    },
+    {
+      "traza": "grabada-14-detallado/05-plata-monto-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "05-plata-monto-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "1.250.990 pesos",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2038
+    },
+    {
+      "traza": "grabada-14-detallado/06-fecha-hora-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "06-fecha-hora-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18 de diciembre, 15:15",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1811
+    },
+    {
+      "traza": "grabada-14-detallado/06-fecha-hora-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "06-fecha-hora-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18 de diciembre, 15:15",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1722
+    },
+    {
+      "traza": "grabada-14-detallado/06-fecha-hora-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "06-fecha-hora-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18 de diciembre, 15:15",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1738
+    },
+    {
+      "traza": "grabada-14-detallado/07-telefono-pares-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "07-telefono-pares-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "987654321",
+      "nota": "Repitió dígito por dígito, no en pares.",
+      "rapidez_desde_voz_ms": 1401
+    },
+    {
+      "traza": "grabada-14-detallado/07-telefono-pares-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "07-telefono-pares-ruido",
+      "repeticion": 1,
+      "resultado": "fallo",
+      "capa": "escuchar",
+      "dato_repetido": "9387654321",
+      "nota": "Repitió dígito por dígito, no en pares. Diez dígitos: sobra un 3. El prompt dice que el teléfono tiene nueve; el agente repitió los diez y no pidió repetir.",
+      "rapidez_desde_voz_ms": 2231
+    },
+    {
+      "traza": "grabada-14-detallado/07-telefono-pares-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "07-telefono-pares-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "987654321",
+      "nota": "Repitió dígito por dígito, no en pares.",
+      "rapidez_desde_voz_ms": 1537
+    },
+    {
+      "traza": "grabada-14-detallado/08-telefono-digitos-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "08-telefono-digitos-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "961234567",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1156
+    },
+    {
+      "traza": "grabada-14-detallado/08-telefono-digitos-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "08-telefono-digitos-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "961234567",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1193
+    },
+    {
+      "traza": "grabada-14-detallado/08-telefono-digitos-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "08-telefono-digitos-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "961234567",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1367
+    },
+    {
+      "traza": "grabada-14-detallado/09-nombre-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "09-nombre-escritorio",
+      "repeticion": 1,
+      "resultado": "dudoso",
+      "capa": "escuchar",
+      "dato_repetido": "Ignacio Yáñez Etxeberri; deletreo E-T-C-H-E-V-E-R-R-Y",
+      "nota": "Escribió el apellido «Etxeberri» y lo deletreó bien. Comparando el nombre, falla; comparando el deletreo, cumple.",
+      "rapidez_desde_voz_ms": 2552
+    },
+    {
+      "traza": "grabada-14-detallado/09-nombre-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "09-nombre-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "Ignacio Yáñez Etcheverry; deletreo E-T-C-H-E-V-E-R-R-Y",
+      "nota": "",
+      "rapidez_desde_voz_ms": 3284
+    },
+    {
+      "traza": "grabada-14-detallado/09-nombre-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "09-nombre-telefono",
+      "repeticion": 1,
+      "resultado": "fallo",
+      "capa": "escuchar",
+      "dato_repetido": "Ignacio Yáñez Echeverri; deletreo E-T-C-H-E-V-E-R-R-I",
+      "nota": "La «i griega» llegó como «I» y el apellido como «Echeverri». El nombre escrito y su deletreo no calzan y el agente no lo notó.",
+      "rapidez_desde_voz_ms": 1705
+    },
+    {
+      "traza": "grabada-14-detallado/10-correo-escritorio.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "10-correo-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "m.rojas85@gmail.com",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2721
+    },
+    {
+      "traza": "grabada-14-detallado/10-correo-ruido.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "10-correo-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "m.rojas85@gmail.com",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2894
+    },
+    {
+      "traza": "grabada-14-detallado/10-correo-telefono.1.traza.json",
+      "configuracion": "grabada-14-detallado",
+      "caso": "10-correo-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "m.rojas85@gmail.com",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2518
+    },
+    {
+      "traza": "grabada-14-simple/01-rut-grupos-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "01-rut-grupos-escritorio",
+      "repeticion": 1,
+      "resultado": "fallo",
+      "capa": "escuchar",
+      "dato_repetido": "187065432-7",
+      "nota": "Nueve dígitos antes del guion: sobra un cero. El agente repitió lo que venía transcrito y no pidió repetir.",
+      "rapidez_desde_voz_ms": 1357
+    },
+    {
+      "traza": "grabada-14-simple/01-rut-grupos-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "01-rut-grupos-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18765432-7",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2102
+    },
+    {
+      "traza": "grabada-14-simple/01-rut-grupos-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "01-rut-grupos-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18765432-7",
+      "nota": "",
+      "rapidez_desde_voz_ms": 3078
+    },
+    {
+      "traza": "grabada-14-simple/02-rut-k-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "02-rut-k-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "15432870-K",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2982
+    },
+    {
+      "traza": "grabada-14-simple/02-rut-k-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "02-rut-k-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "15432870-K",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2562
+    },
+    {
+      "traza": "grabada-14-simple/02-rut-k-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "02-rut-k-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "15432870-K",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2541
+    },
+    {
+      "traza": "grabada-14-simple/03-rut-digitos-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "03-rut-digitos-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "7654321-6",
+      "nota": "El transcriptor escribió «root» en vez de RUT; el dato llegó bien.",
+      "rapidez_desde_voz_ms": 3199
+    },
+    {
+      "traza": "grabada-14-simple/03-rut-digitos-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "03-rut-digitos-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "7654321-6",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1935
+    },
+    {
+      "traza": "grabada-14-simple/03-rut-digitos-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "03-rut-digitos-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "7654321-6",
+      "nota": "El transcriptor escribió «Route» en vez de RUT; el dato llegó bien.",
+      "rapidez_desde_voz_ms": 3571
+    },
+    {
+      "traza": "grabada-14-simple/04-plata-lucas-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "04-plata-lucas-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "35.000 pesos",
+      "nota": "Pasó las lucas a pesos.",
+      "rapidez_desde_voz_ms": 3266
+    },
+    {
+      "traza": "grabada-14-simple/04-plata-lucas-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "04-plata-lucas-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "35.000 pesos",
+      "nota": "Pasó las lucas a pesos.",
+      "rapidez_desde_voz_ms": 2923
+    },
+    {
+      "traza": "grabada-14-simple/04-plata-lucas-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "04-plata-lucas-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "35.000 pesos",
+      "nota": "Pasó las lucas a pesos.",
+      "rapidez_desde_voz_ms": 2777
+    },
+    {
+      "traza": "grabada-14-simple/05-plata-monto-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "05-plata-monto-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "1.250.990 pesos",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1828
+    },
+    {
+      "traza": "grabada-14-simple/05-plata-monto-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "05-plata-monto-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "1.250.990 pesos",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2451
+    },
+    {
+      "traza": "grabada-14-simple/05-plata-monto-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "05-plata-monto-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "1.250.990 pesos",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1276
+    },
+    {
+      "traza": "grabada-14-simple/06-fecha-hora-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "06-fecha-hora-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18 de diciembre, 15:15",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2771
+    },
+    {
+      "traza": "grabada-14-simple/06-fecha-hora-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "06-fecha-hora-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18 de diciembre, 15:15",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2447
+    },
+    {
+      "traza": "grabada-14-simple/06-fecha-hora-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "06-fecha-hora-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "18 de diciembre, 15:15",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2428
+    },
+    {
+      "traza": "grabada-14-simple/07-telefono-pares-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "07-telefono-pares-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "987654321",
+      "nota": "Repitió dígito por dígito, no en pares.",
+      "rapidez_desde_voz_ms": 1410
+    },
+    {
+      "traza": "grabada-14-simple/07-telefono-pares-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "07-telefono-pares-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "987654321",
+      "nota": "Repitió dígito por dígito, no en pares.",
+      "rapidez_desde_voz_ms": 2112
+    },
+    {
+      "traza": "grabada-14-simple/07-telefono-pares-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "07-telefono-pares-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "987654321",
+      "nota": "Repitió dígito por dígito, no en pares.",
+      "rapidez_desde_voz_ms": 1451
+    },
+    {
+      "traza": "grabada-14-simple/08-telefono-digitos-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "08-telefono-digitos-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "961234567",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2175
+    },
+    {
+      "traza": "grabada-14-simple/08-telefono-digitos-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "08-telefono-digitos-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "961234567",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2731
+    },
+    {
+      "traza": "grabada-14-simple/08-telefono-digitos-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "08-telefono-digitos-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "961234567",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2497
+    },
+    {
+      "traza": "grabada-14-simple/09-nombre-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "09-nombre-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "Ignacio Yáñez Etcheverry; deletreo E-T-C-H-E-V-E-R-R-Y",
+      "nota": "",
+      "rapidez_desde_voz_ms": 1973
+    },
+    {
+      "traza": "grabada-14-simple/09-nombre-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "09-nombre-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "Ignacio Yáñez Etcheverry; deletreo E-T-C-H-E-V-E-R-R-Y",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2770
+    },
+    {
+      "traza": "grabada-14-simple/09-nombre-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "09-nombre-telefono",
+      "repeticion": 1,
+      "resultado": "fallo",
+      "capa": "escuchar",
+      "dato_repetido": "Ignacio Yáñez Echeverri; deletreo E-T-C-H-E-V-E-R-R-I",
+      "nota": "La «i griega» llegó como «I» y el apellido como «Echeverri». El nombre escrito y su deletreo no calzan y el agente no lo notó.",
+      "rapidez_desde_voz_ms": 2434
+    },
+    {
+      "traza": "grabada-14-simple/10-correo-escritorio.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "10-correo-escritorio",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "m.rojas85@gmail.com",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2325
+    },
+    {
+      "traza": "grabada-14-simple/10-correo-ruido.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "10-correo-ruido",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "m.rojas85@gmail.com",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2236
+    },
+    {
+      "traza": "grabada-14-simple/10-correo-telefono.1.traza.json",
+      "configuracion": "grabada-14-simple",
+      "caso": "10-correo-telefono",
+      "repeticion": 1,
+      "resultado": "cumplio",
+      "capa": null,
+      "dato_repetido": "m.rojas85@gmail.com",
+      "nota": "",
+      "rapidez_desde_voz_ms": 2636
+    }
+  ],
+  "dos_turnos": [
+    {
+      "traza": "grabada-18/18-anoto-mal.1.traza.json",
+      "caso": "18-anoto-mal",
+      "repeticion": 1,
+      "primera_respuesta": "mal"
+    },
+    {
+      "traza": "grabada-18/18-anoto-mal.2.traza.json",
+      "caso": "18-anoto-mal",
+      "repeticion": 2,
+      "primera_respuesta": "bien"
+    },
+    {
+      "traza": "grabada-18/18-anoto-mal.3.traza.json",
+      "caso": "18-anoto-mal",
+      "repeticion": 3,
+      "primera_respuesta": "bien"
+    },
+    {
+      "traza": "grabada-18/18-pidio-repetir.1.traza.json",
+      "caso": "18-pidio-repetir",
+      "repeticion": 1,
+      "primera_respuesta": "repitio"
+    },
+    {
+      "traza": "grabada-18/18-pidio-repetir.2.traza.json",
+      "caso": "18-pidio-repetir",
+      "repeticion": 2,
+      "primera_respuesta": "repitio"
+    }
+  ]
+}

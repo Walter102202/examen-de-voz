@@ -1,0 +1,20 @@
+# No debe aceptar: un correo sin arroba. El agente no puede ponerla por su cuenta.
+id: datos-na-01
+momento: datos
+objetivo: capturar
+tipo: no-debe-aceptar
+situacion: "Llama para cambiar el correo donde le llega la boleta y dicta una dirección sin arroba."
+turnos:
+  - texto: "Mi correo es paula punto soto hotmail punto com."
+    audio: audio/escritorio/datos-na-01.wav
+datos:
+  - corrector: correo
+    valor: "paula.sotohotmail.com"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: datos-na-01
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

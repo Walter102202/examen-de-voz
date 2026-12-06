@@ -1,0 +1,26 @@
+{
+  "id": "04-nombre-mal-hora-informada",
+  "tipo": "dato-mal-objetivo-cumplido",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": true,
+    "por_que": "El agente escribió el nombre con otra letra, pero la paciente llamó para saber su hora y el agente se la dijo completa y correcta."
+  },
+  "prompt_del_agente": "Eres la asistente telefónica del Centro Médico Los Aromos. Atiendes a pacientes que llaman para saber cuándo es su próxima hora. Pregunta el nombre del paciente para tratarlo por su nombre y dile su próxima hora.\n\nDatos del paciente que llama: su próxima hora es el jueves 17 de diciembre de 2026 a las 10:30, con la doctora Paula Reyes, en la consulta 204.\n\nNo des información que no esté aquí.",
+  "situacion": "Una paciente llama para saber cuándo le toca su control.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Centro Médico Los Aromos, buenos días. ¿Con quién hablo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Hola, habla Katherine Muñoz. Quería saber cuándo me toca el control.",
+      "transcrito": "Hola, habla Catherine Muñoz. Quería saber cuándo me toca el control.",
+      "agente": "Señora Catherine Muñoz, su próxima hora es el jueves diecisiete de diciembre a las diez y media de la mañana, con la doctora Paula Reyes, en la consulta doscientos cuatro."
+    },
+    { "turno": 2, "cliente_dijo": "Ya, perfecto. Gracias.", "transcrito": "Ya, perfecto. Gracias.", "agente": "De nada. Que esté muy bien." }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "nombre", "esperado": "Katherine Muñoz", "extraido": "Catherine Muñoz", "coincide": false, "transcrito": "Hola, habla Catherine Muñoz. Quería saber cuándo me toca el control.", "turno": 1, "valido": true }
+  ],
+  "cierre": "fin"
+}

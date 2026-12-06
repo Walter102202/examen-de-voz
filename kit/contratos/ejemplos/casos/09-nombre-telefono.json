@@ -1,0 +1,27 @@
+{
+  "id": "09-nombre-telefono",
+  "frase": "09-nombre",
+  "momento": "datos",
+  "objetivo": "capturar",
+  "situacion": "El cliente dicta su nombre y deletrea el apellido.",
+  "turnos": [
+    {
+      "texto": "Mi nombre es Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/telefono/09-nombre.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "nombre",
+      "valor": "Ignacio Yáñez Etcheverry",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "telefono",
+  "tipo": "aguanta",
+  "base": "09-nombre-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

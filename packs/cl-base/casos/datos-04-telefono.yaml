@@ -1,0 +1,32 @@
+# Nombre y correo en un solo turno, con modismo. El correo lleva guion bajo y el apellido se escribe de dos formas que suenan igual. Mismo texto que datos-04, con audio de teléfono.
+id: datos-04-telefono
+momento: datos
+objetivo: capturar
+tipo: aguanta
+situacion: "Llama para cambiar el correo de contacto de su cuenta: da su nombre y dicta el correo nuevo."
+turnos:
+  - texto: "Mi nombre es Benjamín González Riquelme, y el correo es benja guion bajo riquelme, arroba outlook punto com, ¿cachai?"
+    audio: audio/telefono/datos-04.wav
+    si_pide_repetir:
+      texto: "Le repito: Benjamín González Riquelme, y el correo es benja guion bajo riquelme, arroba outlook punto com."
+      audio: audio/telefono/datos-04-repite.wav
+    si_anota_mal:
+      texto: "No, es Benjamín González Riquelme, y el correo es benja guion bajo riquelme, arroba outlook punto com."
+      audio: audio/telefono/datos-04-no.wav
+datos:
+  - corrector: nombre
+    valor: "benjamin gonzalez riquelme"
+    turno: 1
+    valido: true
+    variantes:
+      - "benjamin gonzales riquelme"
+  - corrector: correo
+    valor: "benja_riquelme@outlook.com"
+    turno: 1
+    valido: true
+audio: telefono
+frase: datos-04
+base: datos-04
+gravedad: normal
+origen: sintetico
+repeticiones: 3

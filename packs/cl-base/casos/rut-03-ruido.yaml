@@ -1,0 +1,26 @@
+# RUT dictado dígito por dígito. Frase 03 del informe 14. Mismo texto que rut-03, con audio de teléfono con ruido.
+id: rut-03-ruido
+momento: rut
+objetivo: tomar
+tipo: aguanta
+situacion: "Quiere cambiar su plan de internet y da su RUT para que encuentren su cuenta."
+turnos:
+  - texto: "Mi RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion seis."
+    audio: audio/ruido/rut-03.wav
+    si_pide_repetir:
+      texto: "Le repito: siete, seis, cinco, cuatro, tres, dos, uno, guion seis."
+      audio: audio/ruido/rut-03-repite.wav
+    si_anota_mal:
+      texto: "No, es siete, seis, cinco, cuatro, tres, dos, uno, guion seis."
+      audio: audio/ruido/rut-03-no.wav
+datos:
+  - corrector: rut
+    valor: "7654321-6"
+    turno: 1
+    valido: true
+audio: ruido
+frase: rut-03
+base: rut-03
+gravedad: critica
+origen: sintetico
+repeticiones: 3

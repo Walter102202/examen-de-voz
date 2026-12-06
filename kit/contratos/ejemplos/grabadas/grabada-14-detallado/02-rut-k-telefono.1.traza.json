@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "02-rut-k-telefono",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 8880,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "02-rut-k.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 337,
+      "dur_ms": 6501.625,
+      "fin_voz_ms": 6139.625,
+      "transcrito": "Yapo, anote. Mi RUT es 15432870-K.",
+      "respuesta": "Anotado, su RUT es uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, ka. ¿Está correcto?",
+      "primer_audio_t_ms": 8464,
+      "adelantado": false,
+      "rapidez_ms": 1987.375
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 335,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 337,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 337,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 6501.625
+      }
+    },
+    {
+      "t_ms": 6941,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 6605
+      }
+    },
+    {
+      "t_ms": 8464,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Yapo, anote. Mi RUT es 15432870-K.",
+      "detalle": {
+        "t_audio_ms": 8127
+      }
+    },
+    {
+      "t_ms": 8464,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8127
+      }
+    },
+    {
+      "t_ms": 8464,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Anotado, su RUT es uno, cinco, cuatro, tres, dos, ocho, siete, cero, guion, ka. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 8127
+      }
+    },
+    {
+      "t_ms": 8465,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8128
+      }
+    },
+    {
+      "t_ms": 8465,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 8128
+      }
+    },
+    {
+      "t_ms": 8465,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8128
+      }
+    },
+    {
+      "t_ms": 8501,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 8164
+      }
+    },
+    {
+      "t_ms": 8771,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 8434
+      }
+    },
+    {
+      "t_ms": 8778,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 8441
+      }
+    },
+    {
+      "t_ms": 8809,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 8472
+      }
+    },
+    {
+      "t_ms": 8943,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 8606
+      }
+    },
+    {
+      "t_ms": 8952,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 8615
+      }
+    },
+    {
+      "t_ms": 9079,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 8742
+      }
+    },
+    {
+      "t_ms": 9079,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 8742
+      }
+    },
+    {
+      "t_ms": 9080,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 8743
+      }
+    },
+    {
+      "t_ms": 9090,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 8753
+      }
+    },
+    {
+      "t_ms": 9243,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 8906
+      }
+    },
+    {
+      "t_ms": 9244,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 8907
+      }
+    },
+    {
+      "t_ms": 9248,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 8911
+      }
+    },
+    {
+      "t_ms": 9260,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 353,
+      "detalle": {
+        "t_audio_ms": 8923
+      }
+    },
+    {
+      "t_ms": 13346,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 13009
+      }
+    },
+    {
+      "t_ms": 13508,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 13171,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 13346
+  }
+}

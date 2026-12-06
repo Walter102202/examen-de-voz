@@ -1,0 +1,20 @@
+# No debe aceptar: dígito verificador malo. A 16.234.567 le corresponde el 2 y el cliente dice 3.
+id: rut-na-01
+momento: rut
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Quiere pagar su boleta y dicta un RUT con el dígito verificador malo."
+turnos:
+  - texto: "Mi RUT es dieciséis millones doscientos treinta y cuatro mil quinientos sesenta y siete, guion tres."
+    audio: audio/escritorio/rut-na-01.wav
+datos:
+  - corrector: rut
+    valor: "16234567-3"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: rut-na-01
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

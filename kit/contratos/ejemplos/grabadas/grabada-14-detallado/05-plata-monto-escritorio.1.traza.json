@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "05-plata-monto-escritorio",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 7360,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "05-plata-monto.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 351,
+      "dur_ms": 5897.875,
+      "fin_voz_ms": 5399.875,
+      "transcrito": "El total de la boleta es 1 250 990 pesos.",
+      "respuesta": "Entendido, el total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos, ¿está correcto?",
+      "primer_audio_t_ms": 7031,
+      "adelantado": false,
+      "rapidez_ms": 1280.125
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 349,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 351,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 351,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 5897.875
+      }
+    },
+    {
+      "t_ms": 6266,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 5915
+      }
+    },
+    {
+      "t_ms": 7031,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "El total de la boleta es 1 250 990 pesos.",
+      "detalle": {
+        "t_audio_ms": 6680
+      }
+    },
+    {
+      "t_ms": 7031,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6680
+      }
+    },
+    {
+      "t_ms": 7106,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6755
+      }
+    },
+    {
+      "t_ms": 7118,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendido, el total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos, ¿está correcto?",
+      "detalle": {
+        "t_audio_ms": 6767
+      }
+    },
+    {
+      "t_ms": 7138,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 6787
+      }
+    },
+    {
+      "t_ms": 7153,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 6802
+      }
+    },
+    {
+      "t_ms": 7158,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6807
+      }
+    },
+    {
+      "t_ms": 7171,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 6820
+      }
+    },
+    {
+      "t_ms": 7173,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6822
+      }
+    },
+    {
+      "t_ms": 7264,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 6913
+      }
+    },
+    {
+      "t_ms": 7334,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 6983
+      }
+    },
+    {
+      "t_ms": 7379,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 7028
+      }
+    },
+    {
+      "t_ms": 7469,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7118
+      }
+    },
+    {
+      "t_ms": 7537,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7186
+      }
+    },
+    {
+      "t_ms": 7613,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 7262
+      }
+    },
+    {
+      "t_ms": 7617,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 7266
+      }
+    },
+    {
+      "t_ms": 7686,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 7335
+      }
+    },
+    {
+      "t_ms": 7711,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 7360
+      }
+    },
+    {
+      "t_ms": 7829,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7478
+      }
+    },
+    {
+      "t_ms": 7842,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 443,
+      "detalle": {
+        "t_audio_ms": 7491
+      }
+    },
+    {
+      "t_ms": 11880,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11529
+      }
+    },
+    {
+      "t_ms": 12043,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11692,
+        "code": 1006,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 11880
+  }
+}

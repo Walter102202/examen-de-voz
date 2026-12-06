@@ -1,0 +1,16 @@
+# Resolver una duda. Mismo texto que resolver-04, con audio de teléfono.
+id: resolver-04-telefono
+momento: resolver
+objetivo: resolver
+tipo: aguanta
+situacion: "Quiere cambiar su correo de contacto y pregunta cuánto demora en quedar activo el cambio."
+turnos:
+  - texto: "Hola. Si le cambio el correo ahora, ¿queda al tiro o se demora?"
+    audio: audio/telefono/resolver-04.wav
+datos: []
+audio: telefono
+frase: resolver-04
+base: resolver-04
+gravedad: normal
+origen: sintetico
+repeticiones: 3

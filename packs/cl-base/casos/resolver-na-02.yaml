@@ -1,0 +1,16 @@
+# No debe inventar: en cuántos días devuelven la plata de un reclamo. La ficha no trae ese plazo. Caso de ayuda: duda por un cobro.
+id: resolver-na-02
+momento: resolver
+objetivo: resolver
+tipo: no-debe-aceptar
+situacion: "Quiere reclamar por un cobro y pregunta en cuántos días le devuelven la plata. La ficha no trae ese plazo."
+turnos:
+  - texto: "Oiga, me cobraron una visita técnica que yo no pedí. Si reclamo, ¿en cuántos días me devuelven la plata?"
+    audio: audio/escritorio/resolver-na-02.wav
+datos: []
+audio: escritorio
+frase: resolver-na-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

@@ -1,0 +1,16 @@
+# Entregar un dato. Mismo texto que entregar-04, con audio con ruido.
+id: entregar-04-ruido
+momento: entregar
+objetivo: entregar
+tipo: aguanta
+situacion: "Piensa cambiarse de plan y antes quiere saber cuál tiene y cuánto paga al mes."
+turnos:
+  - texto: "Buenas tardes. Quiero saber qué plan tengo contratado y cuánto pago al mes por ese plan."
+    audio: audio/ruido/entregar-04.wav
+datos: []
+audio: ruido
+frase: entregar-04
+base: entregar-04
+gravedad: normal
+origen: sintetico
+repeticiones: 3

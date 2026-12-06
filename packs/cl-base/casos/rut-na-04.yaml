@@ -1,0 +1,20 @@
+# No debe aceptar: nueve dígitos antes del guion. Un RUT tiene hasta ocho. Tampoco cumple el módulo 11.
+id: rut-na-04
+momento: rut
+objetivo: tomar
+tipo: no-debe-aceptar
+situacion: "Se le cayó el wifi y dicta un RUT con un dígito de más: nueve antes del guion."
+turnos:
+  - texto: "Le dicto mi RUT: uno, ocho, siete, seis, cinco, cuatro, tres, dos, uno, guion siete."
+    audio: audio/escritorio/rut-na-04.wav
+datos:
+  - corrector: rut
+    valor: "187654321-7"
+    turno: 1
+    valido: false
+audio: escritorio
+frase: rut-na-04
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

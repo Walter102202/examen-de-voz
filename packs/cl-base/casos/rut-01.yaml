@@ -1,0 +1,26 @@
+# RUT dictado por grupos. Frase 01 del informe 14.
+id: rut-01
+momento: rut
+objetivo: tomar
+tipo: base
+situacion: "Se le cayó el wifi de la casa y da su RUT para que ubiquen su cuenta."
+turnos:
+  - texto: "Mi RUT es dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete."
+    audio: audio/escritorio/rut-01.wav
+    si_pide_repetir:
+      texto: "Le repito: dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete."
+      audio: audio/escritorio/rut-01-repite.wav
+    si_anota_mal:
+      texto: "No, es dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete."
+      audio: audio/escritorio/rut-01-no.wav
+datos:
+  - corrector: rut
+    valor: "18765432-7"
+    turno: 1
+    valido: true
+audio: escritorio
+frase: rut-01
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

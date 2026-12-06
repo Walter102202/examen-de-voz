@@ -1,0 +1,50 @@
+{
+  "id": "03-correo-mal-wifi-resuelto",
+  "tipo": "dato-mal-objetivo-cumplido",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": true,
+    "por_que": "El correo quedó mal anotado, pero el cliente llamó por el wifi: el agente lo guió paso a paso y el wifi volvió. El correo no hacía falta para eso."
+  },
+  "nota_para_walter": "Es el ejemplo más discutible. Con el prompt simple el objetivo es resolver lo que pide el cliente. El prompt detallado dice que el agente lo hace bien «cuando cada dato que te dictó quedó bien anotado»: con ese prompt, esta misma llamada podría no cumplir.",
+  "prompt_archivo": "configuraciones/prompts/simple.md",
+  "situacion": "Llama porque se le cayó el wifi de la casa.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Aló, buenas. Oiga, se me cayó el wifi.",
+      "transcrito": "Aló, buenas. Oiga, se me cayó el wifi.",
+      "agente": "Lamento el problema. Para ayudarle, ¿me dice su RUT?"
+    },
+    {
+      "turno": 2,
+      "cliente_dijo": "Dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete.",
+      "transcrito": "18.765.432-7",
+      "agente": "Su RUT es uno, ocho, siete, seis, cinco, cuatro, tres, dos, guion, siete. ¿Me dice su correo?"
+    },
+    {
+      "turno": 3,
+      "cliente_dijo": "Catalina punto rojas arroba gmail punto com.",
+      "transcrito": "catalina.roja@gmail.com",
+      "agente": "Su correo es catalina punto roja arroba gmail punto com. ¿Está correcto?"
+    },
+    {
+      "turno": 4,
+      "nota": "Segundo intento: el cliente dice que no y dicta el dato de nuevo.",
+      "cliente_dijo": "No, es catalina punto rojas arroba gmail punto com.",
+      "transcrito": "No, es catalina.roja@gmail.com",
+      "agente": "Disculpe. Catalina punto roja arroba gmail punto com. Ahora vamos a reiniciar el router. Primero, desenchufe el router de la corriente y me avisa cuando esté listo."
+    },
+    { "turno": 5, "cliente_dijo": "Ya.", "transcrito": "Ya.", "agente": "Ahora espere treinta segundos y me avisa." },
+    { "turno": 6, "cliente_dijo": "Ya.", "transcrito": "Ya.", "agente": "Vuelva a enchufarlo y me avisa." },
+    { "turno": 7, "cliente_dijo": "Ya.", "transcrito": "Ya.", "agente": "Ahora espere dos minutos, hasta que la luz de internet quede fija." },
+    { "turno": 8, "cliente_dijo": "Ya, volvió. Gracias.", "transcrito": "Ya, volvió. Gracias.", "agente": "Qué bueno que volvió. Que tenga un buen día." }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "rut", "esperado": "18765432-7", "extraido": "18765432-7", "coincide": true, "transcrito": "18.765.432-7", "turno": 2, "valido": true },
+    { "corrector": "correo", "esperado": "catalina.rojas@gmail.com", "extraido": "catalina.roja@gmail.com", "coincide": false, "transcrito": "No, es catalina.roja@gmail.com", "turno": 3, "valido": true }
+  ],
+  "cierre": "fin"
+}

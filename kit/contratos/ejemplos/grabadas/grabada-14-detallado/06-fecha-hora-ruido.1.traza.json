@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "06-fecha-hora-ruido",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 5680,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "06-fecha-hora.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 333,
+      "dur_ms": 4133.25,
+      "fin_voz_ms": 3810.25,
+      "transcrito": "Quiero la hora para el 18 de diciembre a las 3:15 p.m.",
+      "respuesta": "Entonces, el dieciocho de diciembre a las tres y quince de la tarde. ¿Está correcto?",
+      "primer_audio_t_ms": 5865,
+      "adelantado": false,
+      "rapidez_ms": 1721.75
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 332,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 333,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 333,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 4133.25
+      }
+    },
+    {
+      "t_ms": 4538,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 4205
+      }
+    },
+    {
+      "t_ms": 5865,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Quiero la hora para el 18 de diciembre a las 3:15 p.m.",
+      "detalle": {
+        "t_audio_ms": 5532
+      }
+    },
+    {
+      "t_ms": 5865,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 5532
+      }
+    },
+    {
+      "t_ms": 5871,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 5538
+      }
+    },
+    {
+      "t_ms": 5886,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 5553
+      }
+    },
+    {
+      "t_ms": 5900,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 5567
+      }
+    },
+    {
+      "t_ms": 5912,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 5579
+      }
+    },
+    {
+      "t_ms": 6029,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 5696
+      }
+    },
+    {
+      "t_ms": 6113,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 5780
+      }
+    },
+    {
+      "t_ms": 6139,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 5806
+      }
+    },
+    {
+      "t_ms": 6235,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 5902
+      }
+    },
+    {
+      "t_ms": 6307,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 5974
+      }
+    },
+    {
+      "t_ms": 6365,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6032
+      }
+    },
+    {
+      "t_ms": 6381,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 6048
+      }
+    },
+    {
+      "t_ms": 6460,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 611,
+      "detalle": {
+        "t_audio_ms": 6127
+      }
+    },
+    {
+      "t_ms": 6460,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entonces, el dieciocho de diciembre a las tres y quince de la tarde. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 6127
+      }
+    },
+    {
+      "t_ms": 10551,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 10218
+      }
+    },
+    {
+      "t_ms": 10728,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 10395,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 10551
+  }
+}

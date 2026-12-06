@@ -1,0 +1,27 @@
+{
+  "id": "09-c-rut-pausas-ritmo-4x",
+  "frase": "09-c-rut-pausas-ritmo-4x",
+  "momento": "rut",
+  "objetivo": "tomar",
+  "situacion": "El cliente dicta su RUT con pausas.",
+  "turnos": [
+    {
+      "texto": "Mi RUT es dieciocho… setecientos sesenta y cinco… cuatrocientos treinta y dos… raya siete.",
+      "audio": "docs/research/09-prueba-de-la-llamada/audio/cliente-rut-con-pausas.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "rut",
+      "valor": "18765432-7",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "escritorio",
+  "tipo": "base",
+  "base": null,
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

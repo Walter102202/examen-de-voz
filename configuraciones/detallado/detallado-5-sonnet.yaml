@@ -1,0 +1,11 @@
+id: detallado-5-sonnet
+numero: 5
+nombre: Sonnet
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: sonnet
+turno: normal
+alojamiento: proxy
+cambia: modelo
+referencia: detallado-4-proxy
+agente: detallado-5-sonnet

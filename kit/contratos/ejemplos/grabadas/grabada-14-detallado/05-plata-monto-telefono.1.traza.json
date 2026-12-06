@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "05-plata-monto-telefono",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 7520,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "05-plata-monto.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 366,
+      "dur_ms": 5897.875,
+      "fin_voz_ms": 5399.875,
+      "transcrito": "El total de la boleta es 1 250 990 pesos.",
+      "respuesta": "Entonces, el total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos, ¿está correcto?",
+      "primer_audio_t_ms": 7804,
+      "adelantado": false,
+      "rapidez_ms": 2038.125
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 365,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 366,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 366,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 5897.875
+      }
+    },
+    {
+      "t_ms": 6277,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 5911
+      }
+    },
+    {
+      "t_ms": 7804,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "El total de la boleta es 1 250 990 pesos.",
+      "detalle": {
+        "t_audio_ms": 7438
+      }
+    },
+    {
+      "t_ms": 7804,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7438
+      }
+    },
+    {
+      "t_ms": 7809,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 7443
+      }
+    },
+    {
+      "t_ms": 7827,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 7461
+      }
+    },
+    {
+      "t_ms": 7855,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 7489
+      }
+    },
+    {
+      "t_ms": 7885,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 7519
+      }
+    },
+    {
+      "t_ms": 8041,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 7675
+      }
+    },
+    {
+      "t_ms": 8150,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7784
+      }
+    },
+    {
+      "t_ms": 8194,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 7828
+      }
+    },
+    {
+      "t_ms": 8246,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7880
+      }
+    },
+    {
+      "t_ms": 8311,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7945
+      }
+    },
+    {
+      "t_ms": 8385,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 8019
+      }
+    },
+    {
+      "t_ms": 8394,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 8028
+      }
+    },
+    {
+      "t_ms": 8426,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 8060
+      }
+    },
+    {
+      "t_ms": 8438,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 8072
+      }
+    },
+    {
+      "t_ms": 8494,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 8128
+      }
+    },
+    {
+      "t_ms": 8558,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 603,
+      "detalle": {
+        "t_audio_ms": 8192
+      }
+    },
+    {
+      "t_ms": 8558,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entonces, el total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos, ¿está correcto?",
+      "detalle": {
+        "t_audio_ms": 8192
+      }
+    },
+    {
+      "t_ms": 12590,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 12224
+      }
+    },
+    {
+      "t_ms": 12774,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 12408,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 12590
+  }
+}

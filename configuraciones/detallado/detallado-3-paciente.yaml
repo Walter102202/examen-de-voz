@@ -1,0 +1,11 @@
+id: detallado-3-paciente
+numero: 3
+nombre: Turno paciente
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: haiku
+turno: paciente
+alojamiento: directo
+cambia: turno
+referencia: detallado-1-base
+agente: detallado-3-paciente

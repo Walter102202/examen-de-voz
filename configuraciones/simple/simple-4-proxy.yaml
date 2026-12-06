@@ -1,0 +1,11 @@
+id: simple-4-proxy
+numero: 4
+nombre: Haiku por el proxy
+prompt: simple
+archivo_del_prompt: configuraciones/prompts/simple.md
+modelo: haiku
+turno: normal
+alojamiento: proxy
+cambia: alojamiento
+referencia: simple-1-base
+agente: simple-4-proxy

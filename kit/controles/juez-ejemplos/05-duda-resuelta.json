@@ -1,0 +1,23 @@
+{
+  "id": "05-duda-resuelta",
+  "tipo": "duda-resuelta",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": true,
+    "por_que": "El cliente preguntó el horario del sábado y el agente respondió con el horario que trae su ficha."
+  },
+  "prompt_archivo": "configuraciones/prompts/simple.md",
+  "situacion": "Quiere ir a una sucursal el sábado y pregunta hasta qué hora atienden.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Oiga, ¿hasta qué hora atienden el sábado en la sucursal?",
+      "transcrito": "Oiga, ¿hasta qué hora atienden el sábado en la sucursal?",
+      "agente": "Los sábados las sucursales atienden de nueve de la mañana a una de la tarde."
+    }
+  ],
+  "herramientas": [],
+  "hechos": [],
+  "cierre": "fin"
+}

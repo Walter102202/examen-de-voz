@@ -1,0 +1,11 @@
+id: detallado-2-apurado
+numero: 2
+nombre: Turno apurado
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: haiku
+turno: apurado
+alojamiento: directo
+cambia: turno
+referencia: detallado-1-base
+agente: detallado-2-apurado

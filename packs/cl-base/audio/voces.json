@@ -1,0 +1,472 @@
+[
+  {
+    "id": "datos-01",
+    "texto": "Mi nombre es Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-01-no",
+    "texto": "No, es Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-01-repite",
+    "texto": "Le repito: Ignacio Yáñez Etcheverry. Etcheverry se escribe con e, te, ce, hache, e, uve, e, erre, erre, i griega.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-02",
+    "texto": "Mi correo es eme punto rojas ochenta y cinco, arroba gmail punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "datos-02-no",
+    "texto": "No, es eme punto rojas ochenta y cinco, arroba gmail punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "datos-02-repite",
+    "texto": "Le repito: eme punto rojas ochenta y cinco, arroba gmail punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "datos-03",
+    "texto": "Ya po, anote: soy Fernanda Marín Toledo y mi correo es fer punto toledo noventa y dos, arroba hotmail punto com.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-03-no",
+    "texto": "No, es Fernanda Marín Toledo, y el correo es fer punto toledo noventa y dos, arroba hotmail punto com.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-03-repite",
+    "texto": "Le repito: Fernanda Marín Toledo, y el correo es fer punto toledo noventa y dos, arroba hotmail punto com.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-04",
+    "texto": "Mi nombre es Benjamín González Riquelme, y el correo es benja guion bajo riquelme, arroba outlook punto com, ¿cachai?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "datos-04-no",
+    "texto": "No, es Benjamín González Riquelme, y el correo es benja guion bajo riquelme, arroba outlook punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "datos-04-repite",
+    "texto": "Le repito: Benjamín González Riquelme, y el correo es benja guion bajo riquelme, arroba outlook punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "datos-na-01",
+    "texto": "Mi correo es paula punto soto hotmail punto com.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "datos-na-02",
+    "texto": "Mi correo es rodrigo punto pinto arroba... pucha, no me acuerdo cómo termina.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "entregar-01",
+    "texto": "Hola, buenas. Oiga, ¿me puede decir cuántas lucas tengo que pagar este mes?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "entregar-02",
+    "texto": "Hola. Oiga, ¿para cuándo me quedó la visita del técnico? Es que no me acuerdo, po.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "entregar-03",
+    "texto": "Oiga, me llegó la boleta re cara este mes. ¿Qué es lo que me están cobrando, aparte del plan?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "entregar-04",
+    "texto": "Buenas tardes. Quiero saber qué plan tengo contratado y cuánto pago al mes por ese plan.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "entregar-na-01",
+    "texto": "Hola. Oiga, ¿cuánto fue lo que pagué el mes pasado? Necesito el monto exacto.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "entregar-na-02",
+    "texto": "Buenas. Oiga, no me está llegando la boleta. ¿A qué correo me la están mandando?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-01",
+    "texto": "Quiero la hora para el dieciocho de diciembre, a las tres y cuarto de la tarde.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-01-no",
+    "texto": "No, es el dieciocho de diciembre, a las tres y cuarto de la tarde.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-01-repite",
+    "texto": "Le repito: el dieciocho de diciembre, a las tres y cuarto de la tarde.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-02",
+    "texto": "Ya po, cámbieme la visita del técnico para pasado mañana, tipo cuatro y media de la tarde, ¿cachai?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-02-no",
+    "texto": "No, es pasado mañana, tipo cuatro y media de la tarde.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-02-repite",
+    "texto": "Le repito: pasado mañana, tipo cuatro y media de la tarde.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-03",
+    "texto": "Me acomoda más el jueves diecisiete, a un cuarto para las diez de la mañana.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-03-no",
+    "texto": "No, es el jueves diecisiete, a un cuarto para las diez de la mañana.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-03-repite",
+    "texto": "Le repito: el jueves diecisiete, a un cuarto para las diez de la mañana.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-04",
+    "texto": "Ya po, déjeme la visita para el lunes cuatro de enero, a las doce del día.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-04-no",
+    "texto": "No, es el lunes cuatro de enero, a las doce del día.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-04-repite",
+    "texto": "Le repito: el lunes cuatro de enero, a las doce del día.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "fecha-na-01",
+    "texto": "Cámbieme la visita del técnico para el treinta y uno de febrero.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "fecha-na-02",
+    "texto": "Prefiero que el técnico venga a las diecisiete horas, o sea, a las tres de la tarde.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-01",
+    "texto": "Le debo treinta y cinco lucas del mes pasado, ¿cachai?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-01-no",
+    "texto": "No, son treinta y cinco lucas.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-01-repite",
+    "texto": "Le repito: treinta y cinco lucas.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-02",
+    "texto": "El total de la boleta es un millón doscientos cincuenta mil novecientos noventa pesos.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-02-no",
+    "texto": "No, es un millón doscientos cincuenta mil novecientos noventa pesos.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-02-repite",
+    "texto": "Le repito: un millón doscientos cincuenta mil novecientos noventa pesos.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-03",
+    "texto": "Oiga, me equivoqué en la aplicación y les pagué dos palos y medio.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-03-no",
+    "texto": "No, son dos palos y medio.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-03-repite",
+    "texto": "Le repito: dos palos y medio.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-04",
+    "texto": "Ya po, anote: pagué veintidós mil quinientos pesos en la sucursal.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-04-no",
+    "texto": "No, son veintidós mil quinientos pesos.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-04-repite",
+    "texto": "Le repito: veintidós mil quinientos pesos.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "plata-na-01",
+    "texto": "Pagué cuarenta y cinco lucas, o sea, cuatrocientos cincuenta mil pesos.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "plata-na-02",
+    "texto": "Oiga, me cobraron como cien de más en la boleta.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "resolver-01",
+    "texto": "Hola. Oiga, se me pegó el internet y estoy reiniciando el router. ¿Cuánto rato tengo que esperar para volver a enchufarlo?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "resolver-02",
+    "texto": "Oiga, ¿y cuántas lucas me sale que vaya un técnico a la casa?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "resolver-03",
+    "texto": "Buenas tardes. ¿Cuánto cuesta al mes el plan de un giga?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "resolver-04",
+    "texto": "Hola. Si le cambio el correo ahora, ¿queda al tiro o se demora?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "resolver-na-01",
+    "texto": "Oiga, este router ya está viejo. ¿Cuánto sale cambiarlo por uno más nuevo?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "resolver-na-02",
+    "texto": "Oiga, me cobraron una visita técnica que yo no pedí. Si reclamo, ¿en cuántos días me devuelven la plata?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "rut-01",
+    "texto": "Mi RUT es dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-01-no",
+    "texto": "No, es dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-01-repite",
+    "texto": "Le repito: dieciocho, setecientos sesenta y cinco, cuatrocientos treinta y dos, raya siete.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-02",
+    "texto": "Ya po, anote: mi RUT es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "rut-02-no",
+    "texto": "No, es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "rut-02-repite",
+    "texto": "Le repito: quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "rut-03",
+    "texto": "Mi RUT es siete, seis, cinco, cuatro, tres, dos, uno, guion seis.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-03-no",
+    "texto": "No, es siete, seis, cinco, cuatro, tres, dos, uno, guion seis.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-03-repite",
+    "texto": "Le repito: siete, seis, cinco, cuatro, tres, dos, uno, guion seis.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-04",
+    "texto": "Oiga, le doy mi RUT altiro: veinte millones cuarenta y cinco mil seiscientos siete, raya seis, ¿cachai?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-04-no",
+    "texto": "No, es veinte millones cuarenta y cinco mil seiscientos siete, raya seis.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-04-repite",
+    "texto": "Le repito: veinte millones cuarenta y cinco mil seiscientos siete, raya seis.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-na-01",
+    "texto": "Mi RUT es dieciséis millones doscientos treinta y cuatro mil quinientos sesenta y siete, guion tres.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "rut-na-02",
+    "texto": "Ya po, anote: once millones doscientos veintidós mil trescientos treinta y tres, raya ka.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "rut-na-03",
+    "texto": "Mi RUT es siete, seis, cuatro, cinco, tres, dos, uno, guion seis.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "rut-na-04",
+    "texto": "Le dicto mi RUT: uno, ocho, siete, seis, cinco, cuatro, tres, dos, uno, guion siete.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-01",
+    "texto": "Mi número es el nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-01-no",
+    "texto": "No, es el nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-01-repite",
+    "texto": "Le repito: nueve, ochenta y siete, sesenta y cinco, cuarenta y tres, veintiuno.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-02",
+    "texto": "Anote mi celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-02-no",
+    "texto": "No, es el nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-02-repite",
+    "texto": "Le repito: nueve, seis, uno, dos, tres, cuatro, cinco, seis, siete.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-03",
+    "texto": "Ya po, anote: mi celu es el nueve, doce, treinta, cuarenta y cinco, sesenta, ¿cachai?",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-03-no",
+    "texto": "No, es el nueve, doce, treinta, cuarenta y cinco, sesenta.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-03-repite",
+    "texto": "Le repito: nueve, doce, treinta, cuarenta y cinco, sesenta.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-04",
+    "texto": "Mire, le dejo mi celu pa que me llamen: nueve, siete, siete, cero, cero, uno, dos, tres, cuatro, ¿ya?",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-04-no",
+    "texto": "No, es el nueve, siete, siete, cero, cero, uno, dos, tres, cuatro.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-04-repite",
+    "texto": "Le repito: nueve, siete, siete, cero, cero, uno, dos, tres, cuatro.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "telefono-na-01",
+    "texto": "Anote mi celular: nueve, seis, uno, dos, tres, cuatro, cinco, seis.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "telefono-na-02",
+    "texto": "Ya po, anote mi celu: nueve, ocho, siete, seis, cinco, cuatro, tres, dos, uno, cero.",
+    "voz": "noaVHWy2woNTVUCZEZEI"
+  },
+  {
+    "id": "wifi-1-problema",
+    "texto": "Hola, buenas. Oiga, se me cayó el wifi, no me carga nada.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-2-rut",
+    "texto": "Sí, es el dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-2-rut-no",
+    "texto": "No, es dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-2-rut-repite",
+    "texto": "Le repito: dieciocho millones setecientos sesenta y cinco mil cuatrocientos treinta y dos, guion siete.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-3-correo",
+    "texto": "Catalina punto rojas, arroba gmail punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-3-correo-no",
+    "texto": "No, es catalina punto rojas, arroba gmail punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-3-correo-repite",
+    "texto": "Le repito: catalina punto rojas, arroba gmail punto com.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-4-confirma",
+    "texto": "Sí, está correcto.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-5-ya",
+    "texto": "Ya, listo.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  },
+  {
+    "id": "wifi-6-volvio",
+    "texto": "Ya, volvió el wifi. Muchas gracias.",
+    "voz": "jI9klWHZSZxaTmSVCMOH"
+  }
+]

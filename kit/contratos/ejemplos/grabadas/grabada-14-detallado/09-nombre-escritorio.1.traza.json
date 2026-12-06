@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "09-nombre-escritorio",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 12560,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "09-nombre.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 341,
+      "dur_ms": 8591.375,
+      "fin_voz_ms": 8210.375,
+      "transcrito": "Mi nombre es Ignacio Yáñez Etxeberri. Etxeberri se escribe con E-T-C-H-E-V-E-R-R-Y.",
+      "respuesta": "Entonces su nombre es Ignacio Yáñez Etxeberri, con la E T C H E V E R R Y al final del apellido Etxeberri. ¿Está correcto?",
+      "primer_audio_t_ms": 11103,
+      "adelantado": false,
+      "rapidez_ms": 2551.625
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 340,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 341,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 341,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 8591.375
+      }
+    },
+    {
+      "t_ms": 8949,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 8608
+      }
+    },
+    {
+      "t_ms": 11103,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi nombre es Ignacio Yáñez Etxeberri. Etxeberri se escribe con E-T-C-H-E-V-E-R-R-Y.",
+      "detalle": {
+        "t_audio_ms": 10762
+      }
+    },
+    {
+      "t_ms": 11103,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10762
+      }
+    },
+    {
+      "t_ms": 11109,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 10768
+      }
+    },
+    {
+      "t_ms": 11121,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 10780
+      }
+    },
+    {
+      "t_ms": 11128,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 10787
+      }
+    },
+    {
+      "t_ms": 11143,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 10802
+      }
+    },
+    {
+      "t_ms": 11212,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entonces su nombre es Ignacio Yáñez Etxeberri, con la E T C H E V E R R Y al final del apellido Etxeberri. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 10871
+      }
+    },
+    {
+      "t_ms": 11234,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 10893
+      }
+    },
+    {
+      "t_ms": 11321,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 10980
+      }
+    },
+    {
+      "t_ms": 11333,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "detalle": {
+        "t_audio_ms": 10992
+      }
+    },
+    {
+      "t_ms": 11411,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 569,
+      "detalle": {
+        "t_audio_ms": 11070
+      }
+    },
+    {
+      "t_ms": 11503,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 11162
+      }
+    },
+    {
+      "t_ms": 11566,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 11225
+      }
+    },
+    {
+      "t_ms": 11570,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "detalle": {
+        "t_audio_ms": 11229
+      }
+    },
+    {
+      "t_ms": 11648,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 11307
+      }
+    },
+    {
+      "t_ms": 11725,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 995,
+      "detalle": {
+        "t_audio_ms": 11384
+      }
+    },
+    {
+      "t_ms": 11767,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 11426
+      }
+    },
+    {
+      "t_ms": 11863,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 11522
+      }
+    },
+    {
+      "t_ms": 11948,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 995,
+      "detalle": {
+        "t_audio_ms": 11607
+      }
+    },
+    {
+      "t_ms": 11990,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 616,
+      "detalle": {
+        "t_audio_ms": 11649
+      }
+    },
+    {
+      "t_ms": 12094,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 11753
+      }
+    },
+    {
+      "t_ms": 12176,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 11835
+      }
+    },
+    {
+      "t_ms": 12231,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 764,
+      "detalle": {
+        "t_audio_ms": 11890
+      }
+    },
+    {
+      "t_ms": 16252,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 15911
+      }
+    },
+    {
+      "t_ms": 16414,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 16073,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 16252
+  }
+}

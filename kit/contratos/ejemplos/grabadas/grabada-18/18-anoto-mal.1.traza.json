@@ -1,0 +1,370 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "18-anoto-mal",
+  "configuracion": "grabada-18",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 17280,
+  "turnos": [
+    {
+      "turno": 1,
+      "turno_del_caso": 1,
+      "audio": "01-rut-grupos.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 337,
+      "dur_ms": 7198.1875,
+      "fin_voz_ms": 6660,
+      "transcrito": "Mi RUT es 187065432-7.",
+      "respuesta": "Entendí su RUT: uno, ocho, siete, cero, seis, cinco, cuatro, tres, dos, guion, siete. ¿Es correcto?",
+      "primer_audio_t_ms": 10127,
+      "adelantado": false,
+      "rapidez_ms": 3130
+    },
+    {
+      "turno": 2,
+      "turno_del_caso": 1,
+      "audio": "no-mas-03.pcm",
+      "variante": "corregir",
+      "envio_inicio_t_ms": 19350,
+      "dur_ms": 6359.25,
+      "fin_voz_ms": 5800,
+      "transcrito": "No, mi RUT es 7654321-6.",
+      "respuesta": "Entendí su RUT: siete, seis, cinco, cuatro, tres, dos, uno, guion, seis. ¿Es correcto?",
+      "primer_audio_t_ms": 26900,
+      "adelantado": false,
+      "rapidez_ms": 1750
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 336,
+      "tipo": "abierto"
+    },
+    {
+      "t_ms": 337,
+      "tipo": "metadata",
+      "detalle": {
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 337,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "archivo": "01-rut-grupos.pcm",
+        "dur_ms": 7198.1875,
+        "fin_voz_ms": 6660
+      }
+    },
+    {
+      "t_ms": 7543,
+      "tipo": "envio_fin",
+      "turno": 1
+    },
+    {
+      "t_ms": 10126,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi RUT es 187065432-7."
+    },
+    {
+      "t_ms": 10127,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 10174
+    },
+    {
+      "t_ms": 10133,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 10222
+    },
+    {
+      "t_ms": 10147,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "fin_reproduccion_t_ms": 10411
+    },
+    {
+      "t_ms": 10153,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 10459
+    },
+    {
+      "t_ms": 10157,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entendí su RUT: uno, ocho, siete, cero, seis, cinco, cuatro, tres, dos, guion, siete. ¿Es correcto?"
+    },
+    {
+      "t_ms": 10200,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 10696
+    },
+    {
+      "t_ms": 10301,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "fin_reproduccion_t_ms": 11359
+    },
+    {
+      "t_ms": 10423,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 12259
+    },
+    {
+      "t_ms": 10435,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 379,
+      "fin_reproduccion_t_ms": 12638
+    },
+    {
+      "t_ms": 10522,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "fin_reproduccion_t_ms": 13349
+    },
+    {
+      "t_ms": 10621,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 14249
+    },
+    {
+      "t_ms": 10649,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "fin_reproduccion_t_ms": 14391
+    },
+    {
+      "t_ms": 10741,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 15196
+    },
+    {
+      "t_ms": 10831,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 16096
+    },
+    {
+      "t_ms": 10893,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 758,
+      "fin_reproduccion_t_ms": 16854
+    },
+    {
+      "t_ms": 10965,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 17660
+    },
+    {
+      "t_ms": 10966,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "fin_reproduccion_t_ms": 17754
+    },
+    {
+      "t_ms": 11097,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "fin_reproduccion_t_ms": 18607
+    },
+    {
+      "t_ms": 19350,
+      "tipo": "envio_inicio",
+      "turno": 2,
+      "fin_reproduccion_t_ms": 18607,
+      "detalle": {
+        "archivo": "no-mas-03.pcm",
+        "dur_ms": 6359.25,
+        "fin_voz_ms": 5800,
+        "parte_t_ms": 19337
+      }
+    },
+    {
+      "t_ms": 25741,
+      "tipo": "envio_fin",
+      "turno": 2
+    },
+    {
+      "t_ms": 26900,
+      "tipo": "user_transcript",
+      "turno": 2,
+      "texto": "No, mi RUT es 7654321-6."
+    },
+    {
+      "t_ms": 26900,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 26947
+    },
+    {
+      "t_ms": 26903,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 26995
+    },
+    {
+      "t_ms": 26905,
+      "tipo": "agent_response",
+      "turno": 2,
+      "texto": "Entendí su RUT: siete, seis, cinco, cuatro, tres, dos, uno, guion, seis. ¿Es correcto?"
+    },
+    {
+      "t_ms": 26914,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 190,
+      "fin_reproduccion_t_ms": 27184
+    },
+    {
+      "t_ms": 26920,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 47,
+      "fin_reproduccion_t_ms": 27232
+    },
+    {
+      "t_ms": 26957,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 237,
+      "fin_reproduccion_t_ms": 27469
+    },
+    {
+      "t_ms": 27060,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 663,
+      "fin_reproduccion_t_ms": 28132
+    },
+    {
+      "t_ms": 27133,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 948,
+      "fin_reproduccion_t_ms": 29079
+    },
+    {
+      "t_ms": 27145,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 332,
+      "fin_reproduccion_t_ms": 29411
+    },
+    {
+      "t_ms": 27233,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 30311
+    },
+    {
+      "t_ms": 27316,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 948,
+      "fin_reproduccion_t_ms": 31259
+    },
+    {
+      "t_ms": 27348,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 711,
+      "fin_reproduccion_t_ms": 31969
+    },
+    {
+      "t_ms": 27438,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 948,
+      "fin_reproduccion_t_ms": 32917
+    },
+    {
+      "t_ms": 27518,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 711,
+      "fin_reproduccion_t_ms": 33627
+    },
+    {
+      "t_ms": 27580,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 805,
+      "fin_reproduccion_t_ms": 34433
+    },
+    {
+      "t_ms": 27584,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 95,
+      "fin_reproduccion_t_ms": 34527
+    },
+    {
+      "t_ms": 27677,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 900,
+      "fin_reproduccion_t_ms": 35428
+    },
+    {
+      "t_ms": 27685,
+      "tipo": "audio",
+      "turno": 2,
+      "ms": 273,
+      "fin_reproduccion_t_ms": 35700
+    },
+    {
+      "t_ms": 36052,
+      "tipo": "cuelga",
+      "turno": 2,
+      "detalle": {
+        "motivo": "fin",
+        "desde_fin_reproduccion_ms": 352
+      }
+    },
+    {
+      "t_ms": 36229,
+      "tipo": "cerrado",
+      "turno": 2,
+      "detalle": {
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 36052
+  }
+}

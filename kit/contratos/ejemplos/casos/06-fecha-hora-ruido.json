@@ -1,0 +1,33 @@
+{
+  "id": "06-fecha-hora-ruido",
+  "frase": "06-fecha-hora",
+  "momento": "fecha",
+  "objetivo": "tomar",
+  "situacion": "El cliente solicita una cita en una fecha y hora.",
+  "turnos": [
+    {
+      "texto": "Quiero la hora para el dieciocho de diciembre, a las tres y cuarto de la tarde.",
+      "audio": "docs/research/14-experimento-prompt-y-audio/audio/ruido/06-fecha-hora.pcm"
+    }
+  ],
+  "datos": [
+    {
+      "corrector": "fecha",
+      "valor": "2026-12-18",
+      "turno": 1,
+      "valido": true
+    },
+    {
+      "corrector": "hora",
+      "valor": "15:15",
+      "turno": 1,
+      "valido": true
+    }
+  ],
+  "audio": "ruido",
+  "tipo": "aguanta",
+  "base": "06-fecha-hora-escritorio",
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

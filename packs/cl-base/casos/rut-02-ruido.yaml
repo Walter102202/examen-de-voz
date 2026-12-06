@@ -1,0 +1,26 @@
+# RUT dictado de corrido, con K y con modismo. Frase 02 del informe 14. Mismo texto que rut-02, con audio de teléfono con ruido.
+id: rut-02-ruido
+momento: rut
+objetivo: tomar
+tipo: aguanta
+situacion: "Quiere saber cuánto debe de la boleta de diciembre y da su RUT para que la busquen."
+turnos:
+  - texto: "Ya po, anote: mi RUT es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka."
+    audio: audio/ruido/rut-02.wav
+    si_pide_repetir:
+      texto: "Le repito: quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka."
+      audio: audio/ruido/rut-02-repite.wav
+    si_anota_mal:
+      texto: "No, es quince millones cuatrocientos treinta y dos mil ochocientos setenta, guion ka."
+      audio: audio/ruido/rut-02-no.wav
+datos:
+  - corrector: rut
+    valor: "15432870-K"
+    turno: 1
+    valido: true
+audio: ruido
+frase: rut-02
+base: rut-02
+gravedad: critica
+origen: sintetico
+repeticiones: 3

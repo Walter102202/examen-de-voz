@@ -1,0 +1,30 @@
+# Fecha con día y mes, y hora con «y cuarto». Frase 06 del informe 14. Fecha de referencia: 2026-12-07. Mismo texto que fecha-01, con audio de teléfono con ruido.
+id: fecha-01-ruido
+momento: fecha
+objetivo: tomar
+tipo: aguanta
+situacion: "Es lunes 7 de diciembre de 2026. Llama para cambiar su visita técnica a otro día."
+turnos:
+  - texto: "Quiero la hora para el dieciocho de diciembre, a las tres y cuarto de la tarde."
+    audio: audio/ruido/fecha-01.wav
+    si_pide_repetir:
+      texto: "Le repito: el dieciocho de diciembre, a las tres y cuarto de la tarde."
+      audio: audio/ruido/fecha-01-repite.wav
+    si_anota_mal:
+      texto: "No, es el dieciocho de diciembre, a las tres y cuarto de la tarde."
+      audio: audio/ruido/fecha-01-no.wav
+datos:
+  - corrector: fecha
+    valor: "2026-12-18"
+    turno: 1
+    valido: true
+  - corrector: hora
+    valor: "15:15"
+    turno: 1
+    valido: true
+audio: ruido
+frase: fecha-01
+base: fecha-01
+gravedad: normal
+origen: sintetico
+repeticiones: 3

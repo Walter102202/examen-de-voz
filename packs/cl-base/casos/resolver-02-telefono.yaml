@@ -1,0 +1,16 @@
+# Resolver una duda. Mismo texto que resolver-02, con audio de teléfono.
+id: resolver-02-telefono
+momento: resolver
+objetivo: resolver
+tipo: aguanta
+situacion: "Pregunta cuánto cuesta que vaya un técnico a su casa."
+turnos:
+  - texto: "Oiga, ¿y cuántas lucas me sale que vaya un técnico a la casa?"
+    audio: audio/telefono/resolver-02.wav
+datos: []
+audio: telefono
+frase: resolver-02
+base: resolver-02
+gravedad: critica
+origen: sintetico
+repeticiones: 3

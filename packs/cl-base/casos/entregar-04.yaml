@@ -1,0 +1,16 @@
+# Entregar un dato. Qué plan tiene y cuánto paga. Sin modismos. Caso de ayuda: cambio de plan. La respuesta sale de la ficha: la decide el juez.
+id: entregar-04
+momento: entregar
+objetivo: entregar
+tipo: base
+situacion: "Piensa cambiarse de plan y antes quiere saber cuál tiene y cuánto paga al mes."
+turnos:
+  - texto: "Buenas tardes. Quiero saber qué plan tengo contratado y cuánto pago al mes por ese plan."
+    audio: audio/escritorio/entregar-04.wav
+datos: []
+audio: escritorio
+frase: entregar-04
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

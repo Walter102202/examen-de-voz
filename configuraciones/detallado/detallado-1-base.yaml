@@ -1,0 +1,11 @@
+id: detallado-1-base
+numero: 1
+nombre: Base
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: haiku
+turno: normal
+alojamiento: directo
+cambia: nada
+referencia: null
+agente: detallado-1-base

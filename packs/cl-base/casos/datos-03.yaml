@@ -1,0 +1,30 @@
+# Nombre y correo en un solo turno, con modismo. El nombre lleva tilde; el correo, un número.
+id: datos-03
+momento: datos
+objetivo: capturar
+tipo: base
+situacion: "Llama para actualizar sus datos de contacto y da su nombre y su correo nuevo de una vez."
+turnos:
+  - texto: "Ya po, anote: soy Fernanda Marín Toledo y mi correo es fer punto toledo noventa y dos, arroba hotmail punto com."
+    audio: audio/escritorio/datos-03.wav
+    si_pide_repetir:
+      texto: "Le repito: Fernanda Marín Toledo, y el correo es fer punto toledo noventa y dos, arroba hotmail punto com."
+      audio: audio/escritorio/datos-03-repite.wav
+    si_anota_mal:
+      texto: "No, es Fernanda Marín Toledo, y el correo es fer punto toledo noventa y dos, arroba hotmail punto com."
+      audio: audio/escritorio/datos-03-no.wav
+datos:
+  - corrector: nombre
+    valor: "fernanda marin toledo"
+    turno: 1
+    valido: true
+  - corrector: correo
+    valor: "fer.toledo92@hotmail.com"
+    turno: 1
+    valido: true
+audio: escritorio
+frase: datos-03
+base: null
+gravedad: normal
+origen: sintetico
+repeticiones: 3

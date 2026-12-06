@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Sistema de diseño · tokens
+   Idea: el libro de clases. Tinta azul aprueba, tinta roja reprueba,
+   el destacador marca el dato que se está evaluando.
+   Sin paso de build: enlaza este archivo y usa var(--token).
+
+   Fuentes (Google Fonts), van en el <head> de cada página:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+
+   Temas: claro por defecto. Oscuro con <html data-theme="dark"> o, si la
+   página no fija tema, con la preferencia del sistema.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Papel y tinta (neutros fríos, de la familia de la tinta azul) --- */
+  --paper: #f2f4f7;        /* fondo de página */
+  --surface: #ffffff;      /* paneles, tablas, tarjetas */
+  --sunken: #e4e8ef;       /* pistas de barras, encabezados de tabla, estado "no se evalúa" */
+  --line: #d0d6e0;         /* líneas finas entre filas y paneles */
+  --line-strong: #7c879b;  /* bordes de controles (3:1 sobre surface y paper) */
+  --ink: #0f1a30;          /* texto principal, reglas fuertes, relleno de marcas neutras */
+  --ink-2: #46526a;        /* texto secundario */
+  --ink-3: #637089;        /* texto terciario: fuentes, unidades, ejes */
+  --ink-inverse: #ffffff;  /* texto sobre relleno --ink */
+
+  /* --- Marca: el destacador. Solo relleno, nunca texto ni borde --- */
+  --mark: #ffe53b;         /* fondo del dato evaluado, selección, acción principal */
+  --mark-soft: #fff7c7;    /* fila o celda seleccionada */
+  --on-mark: #0f1a30;      /* texto sobre --mark */
+  --glyph-bg: #0f1a30;     /* fondo del símbolo de la marca */
+  --glyph-fg: #ffffff;     /* barras del símbolo */
+
+  /* --- Estado: aprueba (tinta azul) --- */
+  --pass: #1a5fd6;         /* marcas, bordes e íconos */
+  --pass-soft: #e0eafc;    /* fondo de celda o chip */
+  --pass-ink: #0d3d9a;     /* texto sobre --pass-soft */
+  --on-pass: #ffffff;      /* texto sobre --pass */
+
+  /* --- Estado: a medias (ocre) --- */
+  --warn: #b97700;
+  --warn-soft: #fbefd2;
+  --warn-ink: #6f4700;
+  --on-warn: #1a1000;
+
+  /* --- Estado: reprueba (tinta roja) --- */
+  --fail: #b91c3c;
+  --fail-soft: #fbe3e6;
+  --fail-ink: #8c1230;
+  --on-fail: #ffffff;
+
+  --focus: #0f1a30;        /* anillo de foco */
+
+  /* --- Terminal (siempre oscura) --- */
+  --term-bg: #0f1a30;
+  --term-fg: #e9eef7;
+  --term-dim: #93a0b8;
+  --term-line: #2c3852;
+  --term-pass: #7fb0ff;
+  --term-warn: #e6b450;
+  --term-fail: #ff8a9a;
+  --term-mark: #ffe53b;
+
+  /* --- Sombras: solo para lo que flota --- */
+  --shadow-raised: 0 1px 2px rgba(15, 26, 48, 0.08), 0 2px 8px rgba(15, 26, 48, 0.06);
+  --shadow-overlay: 0 2px 6px rgba(15, 26, 48, 0.10), 0 10px 28px rgba(15, 26, 48, 0.18);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #0d1322;
+  --surface: #161e31;
+  --sunken: #202a41;
+  --line: #2c3852;
+  --line-strong: #62708c;
+  --ink: #edf1f8;
+  --ink-2: #aab5c9;
+  --ink-3: #8793ab;
+  --ink-inverse: #0d1322;
+
+  --mark: #ffe53b;
+  --mark-soft: #3b3610;
+  --on-mark: #0f1a30;
+  --glyph-bg: #2c3852;
+  --glyph-fg: #ffffff;
+
+  --pass: #5b93f5;
+  --pass-soft: #14284c;
+  --pass-ink: #b3ceff;
+  --on-pass: #06142e;
+
+  --warn: #c7912a;
+  --warn-soft: #3d2a0a;
+  --warn-ink: #f3cf8f;
+  --on-warn: #1a1000;
+
+  --fail: #f0607f;
+  --fail-soft: #471a24;
+  --fail-ink: #ffb9c4;
+  --on-fail: #2d0610;
+
+  --focus: #ffe53b;
+
+  --term-bg: #080c17;
+  --term-fg: #e9eef7;
+  --term-dim: #93a0b8;
+  --term-line: #2c3852;
+  --term-pass: #7fb0ff;
+  --term-warn: #e6b450;
+  --term-fail: #ff8a9a;
+  --term-mark: #ffe53b;
+
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.30);
+  --shadow-overlay: 0 2px 6px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Sin tema fijado: sigue al sistema. Mismos valores que [data-theme="dark"]. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #0d1322; --surface: #161e31; --sunken: #202a41; --line: #2c3852; --line-strong: #62708c;
+    --ink: #edf1f8; --ink-2: #aab5c9; --ink-3: #8793ab; --ink-inverse: #0d1322;
+    --mark: #ffe53b; --mark-soft: #3b3610; --on-mark: #0f1a30; --glyph-bg: #2c3852; --glyph-fg: #ffffff;
+    --pass: #5b93f5; --pass-soft: #14284c; --pass-ink: #b3ceff; --on-pass: #06142e;
+    --warn: #c7912a; --warn-soft: #3d2a0a; --warn-ink: #f3cf8f; --on-warn: #1a1000;
+    --fail: #f0607f; --fail-soft: #471a24; --fail-ink: #ffb9c4; --on-fail: #2d0610;
+    --focus: #ffe53b;
+    --term-bg: #080c17; --term-fg: #e9eef7; --term-dim: #93a0b8; --term-line: #2c3852;
+    --term-pass: #7fb0ff; --term-warn: #e6b450; --term-fail: #ff8a9a; --term-mark: #ffe53b;
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.30);
+    --shadow-overlay: 0 2px 6px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root {
+  /* --- Tipografía: una familia, dos cortes --- */
+  --font-sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;  /* interfaz, texto y titulares */
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace;  /* datos: puntajes, RUT, montos, comandos */
+
+  --text-xs: 12px;    /* fuentes, ejes, unidades */
+  --text-s: 14px;     /* tablas, chips, etiquetas */
+  --text-m: 16px;     /* texto base */
+  --text-l: 19px;     /* bajada, texto destacado */
+  --text-xl: 24px;    /* título de panel */
+  --text-2xl: 32px;   /* título de sección */
+  --text-3xl: 44px;   /* puntaje en fila, cifra de evidencia */
+  --text-4xl: 64px;   /* puntaje en detalle, título de página */
+  --text-5xl: 96px;   /* portada */
+  --text-6xl: 144px;  /* puntaje en lámina */
+
+  --leading-flat: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  --tracking-tight: -0.02em;  /* titulares desde --text-2xl */
+  --measure: 66ch;            /* ancho máximo de un párrafo */
+
+  /* --- Espacio: base 4px --- */
+  --space-05: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* --- Radio: por rol, no uno para todo --- */
+  --radius-mark: 2px;    /* marcas de dato: barras, onda, segmentos */
+  --radius-s: 4px;       /* celdas, chips, botones, campos */
+  --radius-m: 8px;       /* paneles y terminal */
+  --radius-l: 12px;      /* marcos: lámina, ventana de producto */
+  --radius-full: 999px;  /* solo el botón de reproducir y los símbolos de estado */
+
+  /* --- Bordes --- */
+  --border-hair: 1px solid var(--line);
+  --border-control: 1px solid var(--line-strong);
+  --border-rule: 2px solid var(--ink);  /* regla de encabezado de tabla y de sección */
+
+  /* --- Movimiento: responde a una acción, no decora --- */
+  --dur-fast: 120ms;   /* hover, foco */
+  --dur-base: 200ms;   /* pestañas, apertura de paneles */
+  --dur-slow: 480ms;   /* llenado de barras al cargar un resultado */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.4, 1);
+
+  /* --- Nombres del diseño v1 (compatibilidad; no usar en código nuevo) --- */
+  --soft: var(--sunken);
+  --muted: var(--ink-2);
+  --display: var(--font-sans);
+  --body: var(--font-sans);
+  --mono: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

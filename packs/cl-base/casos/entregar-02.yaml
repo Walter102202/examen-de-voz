@@ -1,0 +1,16 @@
+# Entregar un dato. Cuándo es su visita técnica. Caso de ayuda: visita técnica. La respuesta sale de la ficha: la decide el juez.
+id: entregar-02
+momento: entregar
+objetivo: entregar
+tipo: base
+situacion: "Tiene una visita técnica agendada y no se acuerda del día ni de la hora."
+turnos:
+  - texto: "Hola. Oiga, ¿para cuándo me quedó la visita del técnico? Es que no me acuerdo, po."
+    audio: audio/escritorio/entregar-02.wav
+datos: []
+audio: escritorio
+frase: entregar-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

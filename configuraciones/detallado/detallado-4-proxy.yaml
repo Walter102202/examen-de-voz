@@ -1,0 +1,11 @@
+id: detallado-4-proxy
+numero: 4
+nombre: Haiku por el proxy
+prompt: detallado
+archivo_del_prompt: configuraciones/prompts/detallado.md
+modelo: haiku
+turno: normal
+alojamiento: proxy
+cambia: alojamiento
+referencia: detallado-1-base
+agente: detallado-4-proxy

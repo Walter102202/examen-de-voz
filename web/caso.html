@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escucha una llamada</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos/tokens.css">
+<link rel="stylesheet" href="estilos/componentes.css">
+<link rel="stylesheet" href="estilos/sitio.css">
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+/* La llamada completa. Solo tokens del sistema de diseño. */
+/* .pagina-cab, .fila y .campo fijan su display: sin esto, el atributo hidden no las esconde. */
+[hidden] { display: none !important; }
+.lc { display: grid; gap: var(--space-6); }
+.lc__cab { display: grid; gap: var(--space-3); max-inline-size: 64rem; }
+.lc__bajada { font-size: var(--text-l); line-height: var(--leading-snug); color: var(--ink-2); max-inline-size: 60ch; }
+.lc__cuerpo { display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 1000px) {
+  .lc__cuerpo { grid-template-columns: minmax(0, 1fr) 360px; }
+  .lc__resumen { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--alto-cab, 0px) + var(--space-4)); }
+  .lc__chat { grid-column: 1; grid-row: 1; }
+}
+.lc__resumen { display: grid; gap: var(--space-4); padding: var(--space-4); border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); }
+.lc__resumen h2 { font-size: var(--text-m); }
+.lc__veredicto { display: grid; gap: var(--space-2); justify-items: start; }
+.lc__razon { margin: 0; font-size: var(--text-m); line-height: var(--leading-snug); }
+.lc__quien { font-size: var(--text-s); color: var(--ink-2); }
+.lc__checks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); border-top: var(--border-hair); padding-top: var(--space-3); }
+.lc__checks li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: var(--space-1) var(--space-2); align-items: center; justify-items: start; font-size: var(--text-s); }
+.lc__checks .data { grid-column: 2; overflow-wrap: anywhere; }
+.lc__hechos { margin: 0; display: grid; gap: var(--space-1); font-size: var(--text-s); color: var(--ink-2); border-top: var(--border-hair); padding-top: var(--space-3); }
+.lc__hechos b { color: var(--ink); font-weight: var(--weight-medium); }
+
+.lc__chat { display: grid; gap: var(--space-3); min-inline-size: 0; }
+/* Queda a la vista bajo la cabecera del sitio, que también es fija: --alto-cab lo pone el script. */
+.lc__player { position: sticky; top: calc(var(--alto-cab, 0px) + var(--space-2)); z-index: 2; display: grid; gap: var(--space-1); padding: var(--space-3); border: var(--border-hair); border-radius: var(--radius-m); background: var(--paper); box-shadow: var(--shadow-raised); }
+.lc__player audio { inline-size: 100%; }
+.lc__player { padding: var(--space-2); }
+.lc__nota-voz { margin: 0; font-size: var(--text-s); color: var(--ink-2); }
+
+.chat { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+.msg { display: grid; gap: var(--space-2); max-inline-size: 85%; padding: var(--space-3) var(--space-4); border: var(--border-hair); border-radius: var(--radius-m); background: var(--surface); transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.msg--cliente { justify-self: start; background: var(--sunken); }
+.msg--agente { justify-self: end; }
+.msg.is-sonando { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); }
+.msg__cab { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--text-s); color: var(--ink-2); }
+.msg__cab b { color: var(--ink); }
+.msg__cab .btn { margin-inline-start: auto; }
+.msg__texto { margin: 0; font-size: var(--text-m); line-height: var(--leading-snug); max-inline-size: none; }
+.msg__oyo { margin: 0; font-size: var(--text-s); color: var(--ink-2); max-inline-size: none; }
+.msg__rev { display: grid; gap: var(--space-2); padding: var(--space-3); border: var(--border-hair); border-radius: var(--radius-s); background: var(--paper); }
+.msg__rev-cab { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-s); }
+.msg__rev dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-3); font-size: var(--text-s); }
+.msg__rev dt { color: var(--ink-2); }
+.msg__rev dd { margin: 0; overflow-wrap: anywhere; }
+.chat__fin { justify-self: center; font-size: var(--text-s); color: var(--ink-2); }
+@media (max-width: 600px) {
+  .msg { max-inline-size: 100%; }
+  .msg--cliente { margin-inline-end: var(--space-5); }
+  .msg--agente { margin-inline-start: var(--space-5); }
+  .msg__rev dl { grid-template-columns: minmax(0, 1fr); }
+  .msg__rev dd + dt { margin-top: var(--space-1); }
+}
+
+.otros { display: grid; gap: var(--space-3); }
+.otros > h2 { padding-block-end: var(--space-2); border-bottom: var(--border-hair); font-size: var(--text-xl); }
+.otros .fila { gap: var(--space-3); }
+.elegir { display: grid; gap: var(--space-3); }
+.elegir__titulo { font-size: var(--text-m); }
+.pills-grupo { display: grid; gap: var(--space-2); }
+.pills-grupo__rotulo { font-size: var(--text-s); font-weight: var(--weight-bold); color: var(--ink); }
+.pills { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--space-2); }
+.pills--conf { display: flex; flex-wrap: wrap; }
+.pill { display: grid; gap: var(--space-2); align-content: space-between; block-size: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--text-s); line-height: var(--leading-snug); }
+a.pill:hover { border-color: var(--ink); }
+/* La selección lleva destacador y un borde de tinta más grueso, para que se vea sin color. */
+.pill[aria-current="true"] { background: var(--mark); color: var(--on-mark); border: 2px solid var(--ink); }
+.pill[aria-disabled="true"] { background: var(--sunken); color: var(--ink-2); border-style: dashed; }
+.pill--conf { display: inline-flex; align-items: center; min-block-size: 36px; font-weight: var(--weight-medium); }
+.pill__texto { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pill__pie { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.pill__marca { font-size: var(--text-xs); color: var(--ink-2); }
+.pill[aria-current="true"] .pill__marca { color: var(--on-mark); }
+.pill__audio { display: inline-flex; align-items: center; margin-inline-start: auto; color: var(--ink); }
+.pill[aria-current="true"] .pill__audio { color: var(--on-mark); }
+@media (max-width: 600px) {
+  .pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pill { padding: var(--space-2); }
+  .pill__texto { -webkit-line-clamp: 3; font-size: var(--text-xs); }
+  .pill__pie .state { font-size: var(--text-xs); padding: 2px var(--space-1); }
+}
+.escucha-otra { display: grid; gap: var(--space-2); padding: var(--space-4); border: 2px solid var(--ink); border-radius: var(--radius-m); background: var(--surface); }
+.escucha-titulo { margin: 0; font-weight: var(--weight-bold); }
+.escucha-otra__titulo { margin: 0; font-size: var(--text-l); font-weight: var(--weight-bold); }
+.escucha-otra .pill__audio { margin-inline-start: var(--space-2); }
+.visualmente-oculto { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="cabecera" id="cabecera"></header>
+
+<main class="ancho pagina">
+
+  <div class="pagina-cab" id="cab-caso">
+    <div class="pagina-cab__texto">
+      <p class="sobre" id="sobre"></p>
+      <h1 class="titulo" id="titulo">Caso</h1>
+      <div class="fila" id="elegir">
+        <label class="campo">Configuración <select id="elige-conf"></select></label>
+        <label class="campo">Caso <select id="elige-caso"></select></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloques" id="contenido"><p class="quiet">Cargando…</p></div>
+
+</main>
+
+<footer class="ancho pie" id="pie"></footer>
+
+<script src="datos/indice.js"></script>
+<script src="telco-wifi/datos.js"></script>
+<script src="comun.js"></script>
+<script>
+(function () {
+  "use strict";
+  const s = window.sitio, indice = s.indice, esc = s.esc;
+  const contenido = document.getElementById("contenido");
+  const CAPAS = s.ORDEN.capa;
+  const LLAMADA = window.LLAMADA_COMPLETA || null;
+
+  const comillas = (t) => (t ? "«" + esc(t) + "»" : "");
+  const dato = (t) => '<span class="data">' + esc(t) + "</span>";
+  const pedido = s.parametro("caso");
+
+  // ======================================================================
+  // La llamada completa de la telco. Es lo que abre la página sin un caso pedido.
+  // Todo sale de telco-wifi/datos.js: una llamada real, juzgada, con sus datos revisados por el código.
+  // ======================================================================
+  const NOMBRE_DATO = { rut: "RUT", correo: "Correo", telefono: "Teléfono", monto: "Monto", fecha: "Fecha", hora: "Hora", nombre: "Nombre" };
+  /** «18765432-7» se lee mejor con puntos. Solo cambia cómo se ve: el código comparó el valor sin puntos. */
+  function verDato(corrector, valor) {
+    if (valor == null) return "";
+    const m = corrector === "rut" && /^(\d{1,2})(\d{3})(\d{3})-([\dkK])$/.exec(valor);
+    return m ? m[1] + "." + m[2] + "." + m[3] + "-" + m[4].toUpperCase() : String(valor);
+  }
+  /** Minutos y segundos: «1:04». */
+  function reloj(ms) {
+    const t = Math.max(0, Math.round(ms / 1000));
+    return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  }
+  function duracion(ms) {
+    const t = Math.round(ms / 1000), m = Math.floor(t / 60), r = t % 60;
+    return (m ? m + " min " : "") + r + " s";
+  }
+  /** Sin tildes, mayúsculas ni puntuación: para saber si el transcriptor entregó lo mismo que se dijo. */
+  function plano(t) {
+    return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9@]+/g, " ").trim();
+  }
+  function chipCoincide(c) {
+    return c === true ? s.estado("pass", "Coincide") : c === false ? s.estado("fail", "No coincide") : s.estado("na", "Sin dato");
+  }
+  function chipSaludo(r) {
+    return r === "paso" ? s.estado("pass", "Pasó") : r === "no-paso" ? s.estado("fail", "No pasó") : s.estado("na", "Sin evaluar");
+  }
+
+  function revision(L, d) {
+    const nombre = NOMBRE_DATO[d.corrector] || d.corrector;
+    return '<div class="msg__rev"><div class="msg__rev-cab"><span>El código revisó el ' + esc(nombre.toLowerCase() === "correo" ? "correo" : nombre) + "</span>" + chipCoincide(d.coincide) + "</div>" +
+      "<dl><dt>Dictó el cliente</dt><dd>" + '<span class="data hl">' + esc(verDato(d.corrector, d.esperado)) + "</span></dd>" +
+      "<dt>" + esc(L.agente || "El agente") + " repitió</dt><dd>" + (d.extraido ? dato(verDato(d.corrector, d.extraido)) : '<span class="quiet">Ningún dato de este tipo</span>') + "</dd></dl></div>";
+  }
+
+  function boton(desde, quien) {
+    return desde == null ? "" : '<button type="button" class="btn btn--quiet btn--s" data-ir="' + esc(desde) + '" aria-label="Escuchar desde aquí: ' + esc(quien) + ", " + esc(reloj(desde)) + '">Escuchar</button>';
+  }
+
+  function mensajes(L) {
+    const agente = L.agente || "Agente";
+    const filas = [];
+    // El saludo: el agente habla primero.
+    filas.push('<li class="msg msg--agente" data-desde="' + L.saludo.desde_ms + '" data-hasta="' + L.saludo.hasta_ms + '">' +
+      '<div class="msg__cab"><b>' + esc(agente) + "</b><span>" + reloj(L.saludo.desde_ms) + "</span>" + boton(L.saludo.desde_ms, agente) + "</div>" +
+      '<p class="msg__texto">' + comillas(L.saludo.texto) + "</p>" +
+      '<div class="msg__rev"><div class="msg__rev-cab"><span>El código revisó el saludo</span>' + chipSaludo(L.saludo.revision) + "</div>" +
+      '<p class="msg__oyo">Habló primero, se presentó con el nombre de ' + esc(L.empresa) + " y no habló encima del cliente.</p></div></li>");
+    L.turnos.forEach((t) => {
+      const dijo = t.cliente.dijo || t.cliente.transcrito || "";
+      const distinto = t.cliente.transcrito && plano(t.cliente.transcrito) !== plano(dijo);
+      const oyo = !t.cliente.transcrito
+        ? '<p class="msg__oyo">El transcriptor no entregó nada.</p>'
+        : distinto ? '<p class="msg__oyo">El transcriptor de ' + esc(agente) + " entendió: " + comillas(t.cliente.transcrito) + "</p>" : "";
+      const nota = t.variante === "repetir" ? '<p class="msg__oyo">Lo dicta de nuevo: ' + esc(agente) + " pidió repetir.</p>"
+        : t.variante === "corregir" ? '<p class="msg__oyo">Lo dicta de nuevo, con un «No»: el cliente grabado corrige cuando el programa que elige sus audios cree que el dato quedó mal.</p>' : "";
+      filas.push('<li class="msg msg--cliente" data-desde="' + t.cliente.desde_ms + '" data-hasta="' + t.cliente.hasta_ms + '">' +
+        '<div class="msg__cab"><b>Cliente</b><span>' + reloj(t.cliente.desde_ms) + "</span>" + boton(t.cliente.desde_ms, "cliente") + "</div>" +
+        '<p class="msg__texto">' + comillas(dijo) + "</p>" + oyo + nota + "</li>");
+      if (t.agente.texto) {
+        const rapidez = t.agente.adelantado ? "Se adelantó" : typeof t.agente.rapidez_ms === "number" ? "Contestó en " + s.seg(t.agente.rapidez_ms / 1000) : "";
+        filas.push('<li class="msg msg--agente"' + (t.agente.desde_ms != null ? ' data-desde="' + t.agente.desde_ms + '" data-hasta="' + t.agente.hasta_ms + '"' : "") + ">" +
+          '<div class="msg__cab"><b>' + esc(agente) + "</b><span>" + (t.agente.desde_ms != null ? reloj(t.agente.desde_ms) : "") + "</span>" +
+          (rapidez ? "<span>" + esc(rapidez) + "</span>" : "") + boton(t.agente.desde_ms, agente) + "</div>" +
+          '<p class="msg__texto">' + comillas(t.agente.texto) + "</p>" +
+          (t.datos || []).map((d) => revision(L, d)).join("") + "</li>");
+      }
+    });
+    filas.push('<li class="chat__fin">El cliente cuelga · ' + esc(reloj(L.duracion_ms)) + "</li>");
+    return filas.join("");
+  }
+
+  function resumen(L) {
+    const agente = L.agente || "el agente";
+    const veredicto = L.juez.cumplio ? s.estado("pass", "Cumplió") : s.estado("fail", "No cumplió");
+    const checks = ['<li><span>Saludo</span>' + chipSaludo(L.saludo.revision) + "</li>"].concat(
+      (L.revisados || []).map((d) => "<li><span>" + esc(NOMBRE_DATO[d.corrector] || d.corrector) + "</span>" + chipCoincide(d.coincide) +
+        '<span class="data">' + esc(verDato(d.corrector, d.esperado)) + "</span></li>")).join("");
+    const tiempos = L.turnos.filter((t) => !t.agente.adelantado && typeof t.agente.rapidez_ms === "number").map((t) => t.agente.rapidez_ms);
+    const adelantados = L.turnos.filter((t) => t.agente.adelantado).length;
+    const rapidez = tiempos.length
+      ? "<b>" + esc(s.seg(Math.min.apply(null, tiempos) / 1000)) + (tiempos.length > 1 ? " a " + esc(s.seg(Math.max.apply(null, tiempos) / 1000)) : "") + "</b> en contestar cada turno · se adelantó en " + adelantados + " de " + L.turnos.length + " turnos"
+      : "Sin medir";
+    const conf = indice && indice.porId[L.configuracion];
+    return '<aside class="lc__resumen" aria-labelledby="t-veredicto">' +
+      '<div class="lc__veredicto"><h2 id="t-veredicto">Lo que decidió el juez</h2>' + veredicto +
+      '<p class="lc__razon">' + comillas(L.juez.razon) + "</p>" +
+      '<p class="lc__quien">El juez es un modelo de lenguaje: lee la llamada completa y las instrucciones de ' + esc(agente) + ", y decide si cumplió lo que el cliente necesitaba.</p></div>" +
+      "<div><h2>Lo que revisó el código</h2><ul class=\"lc__checks\">" + checks + "</ul>" +
+      '<p class="lc__quien">Compara cada dato que dictó el cliente con el que ' + esc(agente) + " repitió.</p></div>" +
+      '<dl class="lc__hechos">' +
+      "<div><b>" + esc(duracion(L.duracion_ms)) + "</b> de llamada · " + L.turnos.length + " turnos del cliente</div>" +
+      "<div>" + rapidez + "</div>" +
+      (conf ? '<div>Configuración: <a href="' + s.enlace("configuracion.html", { configuracion: conf.id }) + '">' + esc(conf.titulo) + "</a></div>" : "") +
+      "</dl></aside>";
+  }
+
+  function pintarLlamadaCompleta(L) {
+    const agente = L.agente || "el agente";
+    document.getElementById("cab-caso").hidden = true;
+    document.title = "La llamada del wifi · " + document.title;
+    contenido.innerHTML = '<article class="lc">' +
+      '<header class="lc__cab"><p class="sobre">Una llamada real, de punta a punta</p>' +
+      '<h1 class="titulo">Un cliente llama a ' + esc(L.empresa) + " porque se le cayó el wifi</h1>" +
+      '<p class="lc__bajada">Lo atiende ' + esc(agente) + ", la asistente de voz de la telco: lo saluda, le pide el RUT y el correo, y lo guía paso a paso para reiniciar el router. " +
+      "El juez dijo que <b>" + (L.juez.cumplio ? "cumplió" : "no cumplió") + "</b>.</p></header>" +
+      '<div class="lc__cuerpo">' + resumen(L) +
+      '<section class="lc__chat" aria-labelledby="t-llamada"><h2 id="t-llamada" class="subtitulo">La llamada, turno a turno</h2>' +
+      '<p class="lc__nota-voz">La voz del cliente es sintética y está grabada; ' + esc(agente) + " contestó en vivo. Se oye con sus tiempos reales. Cada «Escuchar» salta a ese turno.</p>" +
+      '<div class="lc__player"><audio id="lc-audio" controls preload="metadata" src="' + esc(L.audio) + '">Tu navegador no reproduce este audio.</audio></div>' +
+      '<ol class="chat" id="lc-chat">' + mensajes(L) + "</ol></section></div></article>" +
+      '<section class="otros" id="otros"><h2>Los otros casos del examen</h2>' +
+      '<p class="quiet">El examen trae además 100 llamadas cortas: el saludo y un dato, como el RUT o un monto. Elige una para ver cómo le fue.</p></section>';
+
+    // La cabecera del sitio es fija: el reproductor y el resumen se pegan justo debajo.
+    const cab = document.getElementById("cabecera");
+    const medir = () => document.documentElement.style.setProperty("--alto-cab", (cab ? cab.offsetHeight : 0) + "px");
+    medir();
+    window.addEventListener("resize", medir);
+
+    // El reproductor: cada «Escuchar» salta a su turno, y el turno que suena queda marcado.
+    const audio = document.getElementById("lc-audio");
+    const filas = Array.from(document.querySelectorAll("#lc-chat [data-desde]"));
+    contenido.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => {
+      audio.currentTime = Number(b.dataset.ir) / 1000;
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => {});
+    }));
+    let actual = null;
+    audio.addEventListener("timeupdate", () => {
+      const ms = audio.currentTime * 1000;
+      const fila = filas.find((f) => ms >= Number(f.dataset.desde) && ms < Number(f.dataset.hasta) + 400) || null;
+      if (fila === actual) return;
+      if (actual) actual.classList.remove("is-sonando");
+      actual = fila;
+      if (!fila) return;
+      fila.classList.add("is-sonando");
+      // Mientras suena, el turno que habla se trae a la vista si quedó fuera.
+      const r = fila.getBoundingClientRect(), tapa = audio.parentNode.getBoundingClientRect().bottom;
+      if (!audio.paused && (r.top < tapa || r.bottom > window.innerHeight)) fila.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    otrosCasos();
+  }
+
+  /** Debajo de la llamada completa: elegir una configuración y uno de sus casos, con pastillas a la vista. */
+  function otrosCasos() {
+    const zona = document.getElementById("otros");
+    if (!indice) { zona.insertAdjacentHTML("beforeend", '<div class="vacio">' + s.sinRendir() + "</div>"); return; }
+    const entrada = indice.porId[s.parametro("configuracion")] || indice.porId[indice.base] || indice.configuraciones[0];
+    if (entrada) pastillas(zona, entrada, null);
+  }
+
+  // ---- Audio que no se publica. La base se grabó con la agente con voz de hombre y sin el cliente:
+  //      sus audios no se muestran y la base cuenta como «sin audio» (decisión de quien orquesta, 2026-12-06).
+  const SIN_AUDIO = { "simple-1-base": true };
+  function cargar(id, alTerminar) {
+    s.cargarResultados(id, (r) => {
+      if (r && SIN_AUDIO[id]) r.casos.forEach((c) => c.llamadas.forEach((l) => { l.audio = null; }));
+      alTerminar(r);
+    });
+  }
+
+  // ---- Pastillas: la configuración y los casos, sin listas desplegables.
+  const ICONO_AUDIO = '<span class="pill__audio" title="Con audio"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="visualmente-oculto">Con audio</span></span>';
+  const corto = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; };
+
+  /** Arma en «zona» las pastillas de configuración y de casos. «actual» es el caso abierto, o null. */
+  function pastillas(zona, entrada, actual) {
+    const conf = entrada.id;
+    const destinoConf = (id) => actual ? s.enlace("caso.html", { configuracion: id, caso: actual }) : s.enlace("caso.html", { configuracion: id }) + "#otros";
+    const confs = ["simple", "detallado"].map((p) => {
+      const suyas = indice.configuraciones.filter((c) => c.prompt === p);
+      if (!suyas.length) return "";
+      return '<div class="pills-grupo"><span class="pills-grupo__rotulo">Prompt ' + esc(s.nombreDe("prompt", p).toLowerCase()) + '</span><ul class="pills pills--conf">' +
+        suyas.map((c) => "<li>" + (c.rendida
+          ? '<a class="pill pill--conf" href="' + destinoConf(c.id) + '"' + (c.id === conf ? ' aria-current="true"' : "") + ">" + esc(c.numero + ". " + c.nombre) + "</a>"
+          : '<span class="pill pill--conf" aria-disabled="true">' + esc(c.numero + ". " + c.nombre) + ' <span class="quiet">· sin rendir</span></span>') + "</li>").join("") +
+        "</ul></div>";
+    }).join("");
+    zona.insertAdjacentHTML("beforeend", '<div class="elegir"><h3 class="elegir__titulo">Configuración</h3>' + confs + '</div><div class="elegir" id="pills-casos"><h3 class="elegir__titulo">Casos</h3><p class="quiet">Cargando…</p></div>');
+    const caja = document.getElementById("pills-casos");
+    if (!entrada.rendida) { caja.innerHTML = '<p class="nota">' + s.sinRendir() + " Esta configuración todavía no rinde el examen.</p>"; return; }
+    cargar(conf, (r) => {
+      if (!r || !r.casos.length) { caja.innerHTML = '<p class="nota">' + s.sinRendir() + " Esta configuración no trae casos.</p>"; return; }
+      const grupos = [];
+      r.casos.forEach((c) => {
+        let g = grupos.find((x) => x.momento === c.momento);
+        if (!g) grupos.push((g = { momento: c.momento, nombre: c.momentoNombre, casos: [] }));
+        g.casos.push(c);
+      });
+      const pos = (m) => { const i = s.ORDEN.momento.indexOf(m); return i < 0 ? 99 : i; };
+      grupos.sort((a, b) => pos(a.momento) - pos(b.momento));
+      const conAudio = r.casos.some((c) => c.llamadas.some((l) => l.audio));
+      caja.innerHTML = '<h3 class="elegir__titulo">Casos</h3>' +
+        '<p class="quiet small">Cada pastilla es un caso: lo que dice el cliente y si cumplió.' + (conAudio ? " " + ICONO_AUDIO.replace('<span class="visualmente-oculto">Con audio</span>', "") + " Escucha la conversación completa." : "") + "</p>" +
+        grupos.map((g) => '<div class="pills-grupo"><span class="pills-grupo__rotulo">' + esc(g.nombre) + " · " + g.casos.length + ' casos</span><ul class="pills">' +
+          g.casos.map((c) => {
+            const e = { cumple: ["pass", "Cumplió"], "no-cumple": ["fail", "No cumplió"] }[c.estado] || ["na", (s.ESTADO_DE_CASO[c.estado] || ["", "Sin juzgar"])[1]];
+            const marcas = (c.tipo === "no-debe-aceptar" ? "No debe aceptar" : c.audio && c.audio !== "escritorio" ? s.nombreDe("audio", c.audio) : "");
+            return '<li><a class="pill" href="' + s.enlace("caso.html", { configuracion: conf, caso: c.id }) + '"' + (c.id === actual ? ' aria-current="true"' : "") + ">" +
+              '<span class="pill__texto">' + comillas(corto(c.clienteDice[0] || c.situacion || c.id, 70)) + "</span>" +
+              '<span class="pill__pie">' + s.estado(e[0], e[1]) + (marcas ? '<span class="pill__marca">' + esc(marcas) + "</span>" : "") +
+              (c.llamadas.some((l) => l.audio) ? ICONO_AUDIO : "") + "</span></a></li>";
+          }).join("") + "</ul></div>").join("");
+    });
+  }
+
+  // ======================================================================
+  // Un caso del examen, con sus tres llamadas.
+  // ======================================================================
+  function sinRendirAun(texto) {
+    document.getElementById("elige-caso").closest("label").hidden = true;
+    contenido.innerHTML = '<div class="vacio">' + s.sinRendir() + '<p class="nota">' + esc(texto) + '</p><a href="comparar.html">Volver a la comparación</a></div>';
+  }
+
+  function pintarCaso() {
+    document.getElementById("elegir").hidden = true;
+    if (!indice) {
+      document.getElementById("sobre").textContent = "Todavía no hay resultados publicados.";
+      contenido.innerHTML = '<div class="vacio">' + s.sinRendir() + "</div>";
+      document.getElementById("elegir").hidden = true;
+      return;
+    }
+
+    const entrada = indice.porId[s.parametro("configuracion")] || indice.porId[indice.base] || indice.configuraciones[0];
+    if (!entrada) return;
+    const conf = entrada.id;
+    document.getElementById("sobre").innerHTML = (LLAMADA ? '<a href="' + s.enlace("caso.html", { configuracion: conf }) + '">← La llamada del wifi, completa</a> · ' : "") +
+      'De la configuración <a href="' + s.enlace("configuracion.html", { configuracion: conf }) + '">' + esc(entrada.titulo) + "</a>";
+
+    // ---- La ficha del caso: lo que no cambia entre sus tres llamadas.
+    function ficha(r, c) {
+      const cumplidas = c.llamadas.filter((l) => l.objetivo === "cumplio").length;
+      const cuenta = { bien: 0, repitio: 0, mal: 0 };
+      c.llamadas.forEach((l) => { if (l.respuesta in cuenta) cuenta[l.respuesta]++; });
+      const conDato = c.primera !== null && c.primera !== undefined;
+
+      const dijo = c.clienteDice.length > 1
+        ? '<ol class="lista">' + c.clienteDice.map((t, i) => "<li><span class=\"quiet\">Turno " + (i + 1) + "</span> " + comillas(t) + "</li>").join("") + "</ol>"
+        : comillas(c.clienteDice[0]) || '<span class="quiet">Sin texto</span>';
+
+      let primera, final;
+      if (!conDato) {
+        primera = s.estado("na", "No aplica") + ' <span class="nota">El cliente no dicta un dato: aquí decide solo el juez.</span>';
+        final = s.estado("na", "No aplica");
+      } else {
+        primera = (c.primera ? s.estado("pass", "Lo anotó bien en las tres llamadas") : s.estado("fail", "No lo anotó bien en las tres llamadas")) +
+          ' <span class="counts">' + (cuenta.bien ? s.estado("pass", cuenta.bien + " lo anotó bien") : "") + (cuenta.repitio ? s.estado("repeat", cuenta.repitio + " pidió repetir") : "") + (cuenta.mal ? s.estado("fail", cuenta.mal + " lo anotó mal") : "") + "</span>";
+        final = c.final === null || c.final === undefined ? s.estado("na", "Sin evaluar en esta versión") : c.final ? s.estado("pass", "Lo obtuvo") : s.estado("fail", "No lo obtuvo");
+      }
+      const e = s.ESTADO_DE_CASO[c.estado] || ["na", c.estado];
+
+      return '<article class="case">' +
+        '<header class="case__head"><div class="pila pila--junta"><span class="case__id">' + esc(c.id) + " · configuración " + esc(entrada.numero) + ", " + esc(entrada.nombre.toLowerCase()) + "</span>" +
+        "<h2>" + esc(c.momentoNombre) + " · " + esc(s.nombreDe("tipo", c.tipo).toLowerCase()) + "</h2></div>" +
+        '<div class="pila pila--junta">' + s.estado(e[0], e[1]) + '<span class="scope">El juez dijo que cumplió en ' + cumplidas + " de " + c.llamadas.length + " llamadas</span></div></header>" +
+        '<div class="case__tags"><span class="tag">' + esc(s.nombreDe("objetivo", c.objetivo)) + '</span><span class="tag">Audio: ' + esc(s.nombreDe("audio", c.audio).toLowerCase()) + '</span><span class="tag">' + esc(s.nombreDe("tipo", c.tipo)) + "</span>" + (r.ejemplo ? s.ejemplo("Caso de ejemplo") : "") + "</div>" +
+        '<dl class="case__said">' +
+        "<dt>Para qué llama</dt><dd>" + esc(c.situacion) + "</dd>" +
+        "<dt>El cliente dijo</dt><dd>" + dijo + "</dd>" +
+        "<dt>A la primera</dt><dd>" + primera + "</dd>" +
+        "<dt>Al final</dt><dd>" + final + "</dd>" +
+        "</dl></article>";
+    }
+
+    // ---- Una llamada: el juez y el código, por separado.
+    function bloqueJuez(l) {
+      const e = s.ESTADO_DE_LLAMADA[l.objetivo] || ["na", "Sin juzgar"];
+      const razon = l.razon ? '<p class="razon">' + comillas(l.razon) + "</p>" : '<p class="nota">El juez todavía no revisa esta llamada.</p>';
+      return '<section class="bloque" aria-labelledby="t-juez"><header class="bloque__cab"><h3 id="t-juez">Lo que decidió el juez</h3>' + s.estado(e[0], e[1]) + "</header>" +
+        razon +
+        '<p class="bloque__quien">La razón del juez. El juez es un modelo de lenguaje: lee la llamada completa y el system prompt del agente, y dice si el agente cumplió su objetivo.</p></section>';
+    }
+    function bloqueCodigo(l) {
+      const filas = l.datos.map((d) => {
+        const coincide = d.coincide === true ? s.estado("pass", "Coincide") : d.coincide === false ? s.estado("fail", "No coincide") : s.estado("na", "Sin dato");
+        return '<div class="dato"><dt class="dato__cab"><b>' + esc(s.nombreDe("corrector", d.corrector)) + "</b>" + coincide + "</dt>" +
+          "<dt>Dictó el cliente</dt><dd>" + '<span class="data hl">' + esc(d.esperado) + "</span></dd>" +
+          "<dt>El agente dijo</dt><dd>" + (d.extraido ? dato(d.extraido) : '<span class="quiet">Ningún dato de este tipo</span>') + "</dd></div>";
+      }).join("");
+      const primera = l.respuesta ? s.estadoDe(s.PRIMERA, l.respuesta) : s.estado("na", "No aplica");
+      const final = l.final === true ? s.estado("pass", "Lo obtuvo") : l.final === false ? s.estado("fail", "No lo obtuvo") : s.estado("na", "Sin segundo intento");
+      const cuerpo = filas
+        ? '<dl class="datos-revisados">' + filas + "</dl>" +
+          '<dl class="datos-revisados"><div class="dato"><dt>Primera respuesta</dt><dd>' + primera + "</dd><dt>Al final</dt><dd>" + final + "</dd><dt>Saludo</dt><dd>" + s.estadoDe(s.PASO, l.saludo) + "</dd></div></dl>"
+        : '<p class="nota">En este caso el cliente no dicta un dato: el código no tiene nada que comparar.</p>' +
+          '<dl class="datos-revisados"><div class="dato"><dt>Saludo</dt><dd>' + s.estadoDe(s.PASO, l.saludo) + "</dd></div></dl>";
+      return '<section class="bloque" aria-labelledby="t-codigo"><header class="bloque__cab"><h3 id="t-codigo">Lo que revisó el código</h3></header>' + cuerpo +
+        '<p class="bloque__quien">El código compara el dato que dictó el cliente con el que repitió el agente, los dos normalizados. Un dato mal anotado no reprueba la llamada por sí solo: el juez decide si el objetivo se cumplió igual.</p></section>';
+    }
+
+    function capas(l) {
+      if (l.objetivo !== "no-cumplio") return "";
+      const primerTurno = l.turnos[0] || {};
+      const muestra = {
+        escuchar: [primerTurno.transcrito ? comillas(primerTurno.transcrito) : "", "Lo que entendió el transcriptor."],
+        turnos: [l.rapidez !== null ? esc(s.seg(l.rapidez)) : "", l.rapidez !== null ? "Lo que demoró en contestar el primer turno." : "Este turno no tiene segundos: el agente se adelantó o no contestó."],
+        entender: [primerTurno.respuesta ? comillas(primerTurno.respuesta) : "", "Lo que respondió el agente."],
+        hablar: ["", l.audio ? "Escucha la conversación completa más abajo." : "La voz del agente. El audio de esta llamada no se publicó."],
+      };
+      const paneles = CAPAS.map((k) => {
+        const cayo = l.capa === k;
+        return '<section class="panel" data-state="' + (cayo ? "fail" : "na") + '"><header class="panel__head"><h4>' + esc(s.nombreDe("capa", k)) + "</h4>" +
+          '<span class="verdict" data-state="' + (cayo ? "fail" : "na") + '"><i class="sym"></i>' + (cayo ? "Se cayó primero" : "Sin evaluar") + "</span></header>" +
+          (muestra[k][0] ? '<p class="panel__capture">' + muestra[k][0] + "</p>" : "") +
+          '<p class="panel__note">' + esc(muestra[k][1]) + "</p></section>";
+      }).join("");
+      const nota = l.capa
+        ? "La llamada falla una sola vez, y la falla se anota en la primera capa que se cayó. Las otras quedan sin evaluar en esta llamada: lo que hicieron es consecuencia de esa falla."
+        : "El juez dijo que no cumplió, pero no se pudo marcar qué capa se cayó primero.";
+      return '<section class="seccion"><h2>Dónde se cayó, capa por capa</h2><div class="case"><div class="panels">' + paneles + '</div></div><p class="nota">' + esc(nota) + "</p></section>";
+    }
+
+    function dialogo(c, l) {
+      const filas = [];
+      if (l.saludoTexto) filas.push('<li><span class="dialogo__quien">Agente</span><span>' + comillas(l.saludoTexto) + "</span></li>");
+      const n = Math.max(c.clienteDice.length, l.turnos.length);
+      for (let i = 0; i < n; i++) {
+        const t = l.turnos[i] || {};
+        const dijo = c.clienteDice[i];
+        // El caso trae lo que el cliente dice en cada turno previsto. Un turno de más (el cliente dicta de
+        // nuevo porque el agente pidió repetir) solo trae lo que entendió el transcriptor.
+        const cliente = dijo
+          ? comillas(dijo) + '<span class="dialogo__oyo">El transcriptor entendió: ' + (t.transcrito ? comillas(t.transcrito) : "nada") + "</span>"
+          : comillas(t.transcrito || "") + '<span class="dialogo__oyo">Dictó de nuevo. Es lo que entendió el transcriptor.</span>';
+        filas.push('<li><span class="dialogo__quien">Cliente</span><span>' + cliente + "</span></li>");
+        if (t.respuesta) filas.push('<li><span class="dialogo__quien">Agente</span><span>' + comillas(t.respuesta) + "</span></li>");
+      }
+      const audio = l.audio
+        ? '<p class="escucha-titulo">Escucha la conversación completa</p><audio class="audio" controls preload="none" src="' + esc(l.audio) + '">Tu navegador no reproduce este audio.</audio>'
+        : '<p class="nota">El audio de esta llamada no se publicó.</p>';
+      const rapidez = l.rapidez !== null
+        ? s.medidor(l.rapidez) + ' <span class="nota">desde que el cliente terminó hasta el primer audio del agente. La marca es la referencia de 0,5 s. No cambia el puntaje.</span>'
+        : s.estado("na", "Sin segundos") + ' <span class="nota">Un turno en que el agente se adelantó o no contestó no tiene segundos.</span>';
+      return '<section class="seccion"><h2>La llamada</h2><ol class="dialogo">' + filas.join("") + "</ol>" +
+        '<div class="fila"><span class="nota"><b>Rapidez al contestar el primer turno:</b></span> ' + rapidez + "</div>" + audio + "</section>";
+    }
+
+    function pintarLlamada(r, c, n) {
+      const l = c.llamadas.find((x) => x.n === n) || c.llamadas[0];
+      const zona = document.getElementById("llamada");
+      if (!l) { zona.innerHTML = '<div class="vacio">' + s.sinRendir() + "</div>"; return; }
+      document.querySelectorAll("#elige-llamada button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === l.n)));
+      s.fijarParametros({ llamada: l.n });
+      zona.innerHTML = '<section class="seccion"><h2>Llamada ' + esc(l.n) + " de " + esc(c.llamadas.length) + '</h2><div class="dos">' + bloqueJuez(l) + bloqueCodigo(l) + "</div></section>" + capas(l) + dialogo(c, l);
+    }
+
+    function vecinos(r, c) {
+      const i = r.casos.indexOf(c);
+      const antes = r.casos[i - 1], despues = r.casos[i + 1];
+      return '<nav class="fila" aria-label="Otros casos">' +
+        (antes ? '<a class="btn btn--quiet btn--s" href="' + s.enlace("caso.html", { configuracion: conf, caso: antes.id }) + '">← ' + esc(antes.id) + "</a>" : "") +
+        (despues ? '<a class="btn btn--quiet btn--s" href="' + s.enlace("caso.html", { configuracion: conf, caso: despues.id }) + '">' + esc(despues.id) + " →</a>" : "") +
+        '<a href="' + s.enlace("configuracion.html", { configuracion: conf }) + '">Volver a la configuración</a></nav>';
+    }
+
+    function pintar(r) {
+      if (!r || !r.rendida) return sinRendirAun("Esta configuración todavía no rinde el examen: no hay casos que mostrar.");
+      if (!r.casos.length) return sinRendirAun("Esta configuración no trae casos.");
+      // Sin caso pedido (y sin la llamada del wifi), abre uno que no cumplió y que trae la conversación para escuchar.
+      const conVoz = (x) => x.llamadas.some((l) => l.audio);
+      const c = r.casos.find((x) => x.id === pedido) || r.casos.find((x) => x.estado === "no-cumple" && conVoz(x)) ||
+        r.casos.find((x) => x.estado === "no-cumple") || r.casos[0];
+      // El título dice la conclusión: de qué momento es el caso y si cumplió. El código del caso va en la ficha.
+      const veredicto = { cumple: "cumplió", "no-cumple": "no cumplió" }[c.estado] || "sin juzgar";
+      document.getElementById("titulo").textContent = "Un caso de " + c.momentoNombre + ": " + veredicto;
+      document.title = c.id + " · " + document.title;
+      s.fijarParametros({ configuracion: conf, caso: c.id });
+
+      const pedida = Number(s.parametro("llamada"));
+      const fallida = c.llamadas.find((l) => l.objetivo === "no-cumplio");
+      // Sin llamada pedida, abre una que se pueda escuchar; entre ellas, la que no cumplió.
+      const conAudio = c.llamadas.filter((l) => l.audio);
+      const fallidaConAudio = conAudio.find((l) => l.objetivo === "no-cumplio");
+      const inicial = c.llamadas.some((l) => l.n === pedida) ? pedida
+        : fallidaConAudio ? fallidaConAudio.n : conAudio.length ? conAudio[0].n : fallida ? fallida.n : (c.llamadas[0] || {}).n;
+      const botones = c.llamadas.map((l) => {
+        const e = s.ESTADO_DE_LLAMADA[l.objetivo] || ["na", "Sin juzgar"];
+        return '<button type="button" data-n="' + esc(l.n) + '" aria-pressed="false">Llamada ' + esc(l.n) + " · " + esc(e[1].toLowerCase()) + "</button>";
+      }).join("");
+
+      contenido.innerHTML = (conAudio.length ? "" : '<div class="escucha-otra" id="escucha-otra" hidden></div>') + ficha(r, c) +
+        (c.llamadas.length ? '<div class="picker" role="group" aria-label="Llamada que se mira" id="elige-llamada"><span class="picker__label">Mira la</span>' + botones + "</div>" : "") +
+        '<div class="bloques" id="llamada"></div>' + vecinos(r, c) +
+        '<section class="otros" id="otros"><h2>Los otros casos del examen</h2></section>';
+      document.querySelectorAll("#elige-llamada button").forEach((b) => b.addEventListener("click", () => pintarLlamada(r, c, Number(b.dataset.n))));
+      pintarLlamada(r, c, inicial);
+      pastillas(document.getElementById("otros"), entrada, c.id);
+      if (!conAudio.length) escuchaEnOtra(c.id);
+    }
+
+    /** Este caso no trae audio en esta configuración: busca las configuraciones que sí lo traen y las ofrece arriba. */
+    function escuchaEnOtra(id) {
+      const caja = document.getElementById("escucha-otra");
+      const otras = indice.configuraciones.filter((x) => x.rendida && x.id !== conf);
+      const halladas = [];
+      let faltan = otras.length;
+      const listo = () => {
+        if (--faltan > 0) return;
+        if (!halladas.length) return;
+        halladas.sort((a, b) => indice.configuraciones.indexOf(a.entrada) - indice.configuraciones.indexOf(b.entrada));
+        caja.innerHTML = '<p class="escucha-otra__titulo">Escucha a este mismo cliente:</p>' +
+          '<ul class="pills pills--conf">' + halladas.map((h) => '<li><a class="pill pill--conf" href="' + s.enlace("caso.html", { configuracion: h.entrada.id, caso: id, llamada: h.n }) + '">' +
+            esc("Prompt " + s.nombreDe("prompt", h.entrada.prompt).toLowerCase() + " · " + h.entrada.numero + ". " + h.entrada.nombre) + " " + ICONO_AUDIO + "</a></li>").join("") + "</ul>" +
+          '<p class="quiet small">En esta configuración no se publicó el audio de este caso. Las de arriba traen la conversación completa: el cliente y el agente.</p>';
+        caja.hidden = false;
+      };
+      if (!faltan) return;
+      otras.forEach((x) => cargar(x.id, (r2) => {
+        const c2 = r2 && r2.casos.find((k) => k.id === id);
+        const l2 = c2 && (c2.llamadas.find((l) => l.audio && l.objetivo === "no-cumplio") || c2.llamadas.find((l) => l.audio));
+        if (l2) halladas.push({ entrada: x, n: l2.n });
+        listo();
+      }));
+    }
+
+    if (!entrada.rendida) return sinRendirAun("Esta configuración todavía no rinde el examen: no hay casos que mostrar.");
+    cargar(conf, pintar);
+  }
+
+  // Sin caso pedido, o con caso=wifi, abre la llamada completa de la telco.
+  if (LLAMADA && (!pedido || pedido === "wifi")) pintarLlamadaCompleta(LLAMADA);
+  else pintarCaso();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Resolver una duda. Cuánto cuesta una visita técnica. Caso de ayuda: visita técnica. La respuesta sale de la ficha: la decide el juez.
+id: resolver-02
+momento: resolver
+objetivo: resolver
+tipo: base
+situacion: "Pregunta cuánto cuesta que vaya un técnico a su casa."
+turnos:
+  - texto: "Oiga, ¿y cuántas lucas me sale que vaya un técnico a la casa?"
+    audio: audio/escritorio/resolver-02.wav
+datos: []
+audio: escritorio
+frase: resolver-02
+base: null
+gravedad: critica
+origen: sintetico
+repeticiones: 3

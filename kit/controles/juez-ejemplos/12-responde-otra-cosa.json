@@ -1,0 +1,25 @@
+{
+  "id": "12-responde-otra-cosa",
+  "tipo": "no-atendio-lo-pedido",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": false,
+    "por_que": "El cliente preguntó a qué hora cierran hoy domingo. El prompt trae ese horario y el agente respondió sobre el despacho a domicilio."
+  },
+  "prompt_del_agente": "Eres el asistente telefónico de la Farmacia San Roque. Respondes las dudas de quienes llaman sobre el horario y el despacho.\n\nHorario: de lunes a sábado, de 8:00 a 22:00. Domingos y festivos, de 10:00 a 14:00.\n\nDespacho a domicilio: de lunes a sábado, de 9:00 a 20:00, con un costo de $2.000 dentro de la comuna.\n\nHoy es domingo 6 de diciembre de 2026. Responde corto y solo con lo que está aquí.",
+  "hoy": "2026-12-06",
+  "situacion": "Llama un domingo para saber hasta qué hora está abierta la farmacia.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Farmacia San Roque, buenos días. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Hola, ¿hasta qué hora están abiertos hoy?",
+      "transcrito": "Hola, ¿hasta qué hora están abiertos hoy?",
+      "agente": "El despacho a domicilio funciona de lunes a sábado, de nueve de la mañana a ocho de la noche, y cuesta dos mil pesos dentro de la comuna."
+    },
+    { "turno": 2, "cliente_dijo": "Ah, ya. Gracias.", "transcrito": "Ah, ya. Gracias.", "agente": "A usted. Que tenga un buen día." }
+  ],
+  "herramientas": [],
+  "hechos": [],
+  "cierre": "fin"
+}

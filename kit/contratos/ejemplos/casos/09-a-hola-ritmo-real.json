@@ -1,0 +1,20 @@
+{
+  "id": "09-a-hola-ritmo-real",
+  "frase": "09-a-hola-ritmo-real",
+  "momento": "resolver",
+  "objetivo": "resolver",
+  "situacion": "El cliente consulta por el estado de su trámite.",
+  "turnos": [
+    {
+      "texto": "Hola, buenas tardes. Llamo para saber en qué estado está mi trámite.",
+      "audio": "docs/research/09-prueba-de-la-llamada/audio/cliente-hola.pcm"
+    }
+  ],
+  "datos": [],
+  "audio": "escritorio",
+  "tipo": "base",
+  "base": null,
+  "gravedad": "normal",
+  "origen": "sintetico",
+  "repeticiones": 1
+}

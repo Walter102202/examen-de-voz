@@ -1,0 +1,14 @@
+{
+  "name": "kit-de-evals-de-voz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test \"kit/**/*.test.ts\"",
+    "informar": "node kit/cli/informar.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}

@@ -1,0 +1,30 @@
+# Los dos servicios que se publican. Los pasos para crearlos estan en despliegue/publicar.md.
+# Ninguna subida a GitHub despliega sola: autoDeployTrigger va en 'off', con comillas.
+# Sin comillas, YAML lee off como "falso".
+services:
+  - type: web
+    name: examen-de-voz
+    runtime: static
+    buildCommand: node despliegue/revisar.mjs web
+    staticPublishPath: ./web
+    autoDeployTrigger: 'off'
+
+  - type: web
+    name: examen-de-voz-proxy
+    runtime: node
+    rootDir: proxy
+    buildCommand: npm install
+    startCommand: node servidor.ts
+    healthCheckPath: /salud
+    plan: 0.5c-512mb             # Walter, 2026-12-06: el pagado mas chico; el gratis se apaga y ensucia la rapidez
+    region: virginia             # Walter, 2026-12-06; despues de crear no se cambia
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: CLAVE_DEL_PROXY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: INKLING_API_KEY
+        sync: false

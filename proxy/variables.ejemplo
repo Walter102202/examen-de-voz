@@ -1,0 +1,9 @@
+# Los valores van en el panel de Render, nunca en este archivo ni en el repositorio.
+# Clave que ElevenLabs manda en cada pedido.
+CLAVE_DEL_PROXY=
+# Clave del proveedor Anthropic.
+ANTHROPIC_API_KEY=
+# Clave del proveedor Mistral.
+MISTRAL_API_KEY=
+# Clave del proveedor Inkling.
+INKLING_API_KEY=

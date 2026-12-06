@@ -1,0 +1,16 @@
+# Resolver una duda. Mismo texto que resolver-01, con audio con ruido.
+id: resolver-01-ruido
+momento: resolver
+objetivo: resolver
+tipo: aguanta
+situacion: "Está reiniciando el router por su cuenta y pregunta cuánto rato esperar antes de enchufarlo de nuevo."
+turnos:
+  - texto: "Hola. Oiga, se me pegó el internet y estoy reiniciando el router. ¿Cuánto rato tengo que esperar para volver a enchufarlo?"
+    audio: audio/ruido/resolver-01.wav
+datos: []
+audio: ruido
+frase: resolver-01
+base: resolver-01
+gravedad: normal
+origen: sintetico
+repeticiones: 3

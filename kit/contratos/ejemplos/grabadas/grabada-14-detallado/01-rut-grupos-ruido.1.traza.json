@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "01-rut-grupos-ruido",
+  "configuracion": "grabada-14-detallado",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 7600,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "01-rut-grupos.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 343,
+      "dur_ms": 7198.25,
+      "fin_voz_ms": 6660.25,
+      "transcrito": "Mi RUT es 18765432-7.",
+      "respuesta": "Entonces su RUT es uno ocho siete seis cinco cuatro tres dos, guion, siete. ¿Está correcto?",
+      "primer_audio_t_ms": 9191,
+      "adelantado": false,
+      "rapidez_ms": 2187.75
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 342,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 343,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 343,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 7198.25
+      }
+    },
+    {
+      "t_ms": 7550,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 7207
+      }
+    },
+    {
+      "t_ms": 9191,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi RUT es 18765432-7.",
+      "detalle": {
+        "t_audio_ms": 8848
+      }
+    },
+    {
+      "t_ms": 9191,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8848
+      }
+    },
+    {
+      "t_ms": 9196,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 8853
+      }
+    },
+    {
+      "t_ms": 9225,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 8882
+      }
+    },
+    {
+      "t_ms": 9249,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 8906
+      }
+    },
+    {
+      "t_ms": 9272,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 8929
+      }
+    },
+    {
+      "t_ms": 9438,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 9095
+      }
+    },
+    {
+      "t_ms": 9572,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 948,
+      "detalle": {
+        "t_audio_ms": 9229
+      }
+    },
+    {
+      "t_ms": 9601,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 9258
+      }
+    },
+    {
+      "t_ms": 9668,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 9325
+      }
+    },
+    {
+      "t_ms": 9733,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 9390
+      }
+    },
+    {
+      "t_ms": 9790,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 9447
+      }
+    },
+    {
+      "t_ms": 9822,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 9479
+      }
+    },
+    {
+      "t_ms": 9834,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 9491
+      }
+    },
+    {
+      "t_ms": 9870,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 9527
+      }
+    },
+    {
+      "t_ms": 9927,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 683,
+      "detalle": {
+        "t_audio_ms": 9584
+      }
+    },
+    {
+      "t_ms": 9928,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Entonces su RUT es uno ocho siete seis cinco cuatro tres dos, guion, siete. ¿Está correcto?",
+      "detalle": {
+        "t_audio_ms": 9585
+      }
+    },
+    {
+      "t_ms": 13961,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 13618
+      }
+    },
+    {
+      "t_ms": 14137,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 13794,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 13961
+  }
+}

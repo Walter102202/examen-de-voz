@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "origen": "grabada",
+  "caso": "10-correo-escritorio",
+  "configuracion": "grabada-14-simple",
+  "repeticion": 1,
+  "trozo_ms": 100,
+  "saludo": null,
+  "audio_agente_ms": 10480,
+  "turnos": [
+    {
+      "turno": 1,
+      "audio": "10-correo.pcm",
+      "variante": "normal",
+      "envio_inicio_t_ms": 354,
+      "dur_ms": 4644,
+      "fin_voz_ms": 4360,
+      "transcrito": "Mi correo es m.rojas85@gmail.com.",
+      "respuesta": "Perfecto, le confirmo su correo: m punto rojas ochenta y cinco arroba gmail punto com. ¿Es correcto? Si hay algún error, dígamelo y lo corregimos.",
+      "primer_audio_t_ms": 7039,
+      "adelantado": false,
+      "rapidez_ms": 2325
+    }
+  ],
+  "eventos": [
+    {
+      "t_ms": 353,
+      "tipo": "abierto",
+      "detalle": {
+        "t_audio_ms": null
+      }
+    },
+    {
+      "t_ms": 354,
+      "tipo": "metadata",
+      "detalle": {
+        "t_audio_ms": null,
+        "agent_output_audio_format": "pcm_16000",
+        "user_input_audio_format": "pcm_16000"
+      }
+    },
+    {
+      "t_ms": 354,
+      "tipo": "envio_inicio",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 0,
+        "audio_cliente_ms": 4644
+      }
+    },
+    {
+      "t_ms": 5067,
+      "tipo": "envio_fin",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 4713
+      }
+    },
+    {
+      "t_ms": 7038,
+      "tipo": "user_transcript",
+      "turno": 1,
+      "texto": "Mi correo es m.rojas85@gmail.com.",
+      "detalle": {
+        "t_audio_ms": 6684
+      }
+    },
+    {
+      "t_ms": 7039,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6685
+      }
+    },
+    {
+      "t_ms": 7042,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 47,
+      "detalle": {
+        "t_audio_ms": 6688
+      }
+    },
+    {
+      "t_ms": 7061,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 190,
+      "detalle": {
+        "t_audio_ms": 6707
+      }
+    },
+    {
+      "t_ms": 7078,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 6724
+      }
+    },
+    {
+      "t_ms": 7088,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 142,
+      "detalle": {
+        "t_audio_ms": 6734
+      }
+    },
+    {
+      "t_ms": 7100,
+      "tipo": "agent_response",
+      "turno": 1,
+      "texto": "Perfecto, le confirmo su correo: m punto rojas ochenta y cinco arroba gmail punto com. ¿Es correcto? Si hay algún error, dígamelo y lo corregimos.",
+      "detalle": {
+        "t_audio_ms": 6746
+      }
+    },
+    {
+      "t_ms": 7209,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 6855
+      }
+    },
+    {
+      "t_ms": 7328,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 6974
+      }
+    },
+    {
+      "t_ms": 7339,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 474,
+      "detalle": {
+        "t_audio_ms": 6985
+      }
+    },
+    {
+      "t_ms": 7423,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 7069
+      }
+    },
+    {
+      "t_ms": 7506,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 758,
+      "detalle": {
+        "t_audio_ms": 7152
+      }
+    },
+    {
+      "t_ms": 7558,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 805,
+      "detalle": {
+        "t_audio_ms": 7204
+      }
+    },
+    {
+      "t_ms": 7558,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 7204
+      }
+    },
+    {
+      "t_ms": 7609,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 900,
+      "detalle": {
+        "t_audio_ms": 7255
+      }
+    },
+    {
+      "t_ms": 7692,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7338
+      }
+    },
+    {
+      "t_ms": 7754,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 7400
+      }
+    },
+    {
+      "t_ms": 7758,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 95,
+      "detalle": {
+        "t_audio_ms": 7404
+      }
+    },
+    {
+      "t_ms": 7822,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 663,
+      "detalle": {
+        "t_audio_ms": 7468
+      }
+    },
+    {
+      "t_ms": 7919,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 853,
+      "detalle": {
+        "t_audio_ms": 7565
+      }
+    },
+    {
+      "t_ms": 7969,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 711,
+      "detalle": {
+        "t_audio_ms": 7615
+      }
+    },
+    {
+      "t_ms": 7978,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 332,
+      "detalle": {
+        "t_audio_ms": 7624
+      }
+    },
+    {
+      "t_ms": 7993,
+      "tipo": "audio",
+      "turno": 1,
+      "ms": 294,
+      "detalle": {
+        "t_audio_ms": 7639
+      }
+    },
+    {
+      "t_ms": 12073,
+      "tipo": "cuelga",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11719
+      }
+    },
+    {
+      "t_ms": 12273,
+      "tipo": "cerrado",
+      "turno": 1,
+      "detalle": {
+        "t_audio_ms": 11919,
+        "code": 1005,
+        "reason": ""
+      }
+    }
+  ],
+  "cierre": {
+    "motivo": "fin",
+    "t_ms": 12073
+  }
+}

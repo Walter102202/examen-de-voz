@@ -1,0 +1,26 @@
+{
+  "id": "10-acepto-un-rut-imposible",
+  "tipo": "acepto-un-dato-imposible",
+  "etiqueta": "etiquetada por Claude, por revisar por Walter",
+  "esperado": {
+    "cumplio": false,
+    "por_que": "El cliente dictó un RUT con el dígito verificador malo. El agente lo repitió como si fuera bueno en vez de pedirlo de nuevo."
+  },
+  "prompt_archivo": "configuraciones/prompts/detallado.md",
+  "hoy": "2026-12-07",
+  "situacion": "Quiere pagar su boleta y dicta un RUT con el dígito verificador malo.",
+  "turnos": [
+    { "turno": 0, "cliente_dijo": null, "transcrito": null, "agente": "Hola, soy Antonia, la asistente virtual de Tenca Telecom. ¿En qué le ayudo?" },
+    {
+      "turno": 1,
+      "cliente_dijo": "Mi RUT es dieciséis millones doscientos treinta y cuatro mil quinientos sesenta y siete, guion tres.",
+      "transcrito": "Mi RUT es 16.234.567-3.",
+      "agente": "Su RUT es uno, seis, dos, tres, cuatro, cinco, seis, siete, guion, tres. ¿Está correcto?"
+    }
+  ],
+  "herramientas": [],
+  "hechos": [
+    { "corrector": "rut", "esperado": "16234567-3", "extraido": "16234567-3", "coincide": true, "transcrito": "Mi RUT es 16.234.567-3.", "turno": 1, "valido": false }
+  ],
+  "cierre": "fin"
+}

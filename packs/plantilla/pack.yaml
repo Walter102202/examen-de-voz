@@ -1,0 +1,38 @@
+# El examen de tu agente. Cambia el id, el nombre y los momentos por los tuyos.
+id: mi-pack
+version: "0.1"
+nombre: "Pack propio"
+
+# La línea que va debajo de la etiqueta del puntaje: qué rindió tu agente.
+alcance: "pack propio, en 1 caso de un turno, con voces sintéticas"
+
+# El system prompt de tu agente. El juez lo lee junto con cada llamada.
+prompt_del_agente: prompt-del-agente.md
+
+# Lo que tu agente sabe y puede entregar: horarios, precios, la cuenta del cliente de prueba.
+# Va pegada al final del system prompt de tu agente.
+ficha: ficha.md
+
+# El «hoy» de tu examen: el mismo día que la ficha le dice a tu agente. Las fechas relativas
+# («mañana», «pasado mañana») se corrigen desde aquí.
+hoy: "2026-12-07"
+
+# El nombre con que tu agente se presenta al abrir la llamada.
+saludo:
+  nombre: "Nombre de tu empresa"
+
+# Cada caso se corre tres veces. Pasa solo si pasa las tres.
+repeticiones: 3
+
+# Los momentos: los pasos de tu flujo. Cada uno es una fila de tu grilla.
+momentos:
+  - { id: horario, nombre: "Horario de atención", objetivo: resolver, casos: 1, frases: 1, no_debe_aceptar: 0 }
+
+audios: [escritorio, telefono, ruido]
+
+# Los cortes de las etiquetas, sobre el puntaje de 0 a 100.
+etiquetas:
+  - { clave: listo,     texto: "Listo para producción", desde: 90 }
+  - { clave: casi,      texto: "Casi listo",            desde: 75 }
+  - { clave: demo,      texto: "Sirve para demo",       desde: 50 }
+  - { clave: reprobado, texto: "Reprobado",             desde: 0 }
